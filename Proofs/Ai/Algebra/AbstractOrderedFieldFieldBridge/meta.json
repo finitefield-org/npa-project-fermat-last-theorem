@@ -1,0 +1,25 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge",
+  "source": "Proofs/Ai/Algebra/AbstractOrderedFieldFieldBridge/source.npa",
+  "certificate": "Proofs/Ai/Algebra/AbstractOrderedFieldFieldBridge/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:72243ebdf7d538404a698933e038e163336f9d4f3e876acc0c451999c7b35356",
+  "certificate_file_sha256": "sha256:12fc3c7bd17d501ad950eda58fc74bc43894720c30a8fe53a76ab7c69cbe06a4",
+  "export_hash": "sha256:2cfad94757f4b31fd00bf6e4aaa9f18a8542aae21bee2fab71dae2d78d310e5d",
+  "axiom_report_hash": "sha256:5179d6cbb5510b049ee53c122a9481529db7972f0da0ff0a594070d1d8106526",
+  "certificate_hash": "sha256:ad5e3bd817d0c097f1b9478f2d4da24164879626e9bbe3ccf26ef7c003effc2c",
+  "imports": ["Std.Logic.Eq", "Proofs.Ai.Algebra.AbstractRing", "Proofs.Ai.Algebra.AbstractField", "Proofs.Ai.Algebra.AbstractOrderedField"],
+  "axioms": [],
+  "declarations": [
+    { "name": "OrderedFieldFieldBridgeArgs", "kind": "def" },
+    { "name": "ordered_field_field_laws", "kind": "theorem" },
+    { "name": "ordered_field_nonzero_of_positive", "kind": "theorem" },
+    { "name": "ordered_field_inv_positive", "kind": "theorem" },
+    { "name": "ordered_field_div_positive", "kind": "theorem" },
+    { "name": "ordered_field_mul_pos", "kind": "theorem" },
+    { "name": "ordered_field_sq_pos_of_nonzero", "kind": "theorem" }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

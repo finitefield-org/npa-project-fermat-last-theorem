@@ -1,0 +1,25 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.Modularity.Ribet",
+  "source": "Proofs/Ai/Modularity/Ribet/source.npa",
+  "certificate": "Proofs/Ai/Modularity/Ribet/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:65f097b18105e80c0de15b668a7bfc4584766fab08eccccf8597796aa7f94c77",
+  "certificate_file_sha256": "sha256:d4b7a3f7892aee75b2e52d5bdddef63888d38d04b6dcd38cbfb30893cd31faf1",
+  "export_hash": "sha256:ec15b676de17f1924f30726cd3c608a02ecd33ce75363723866eb65d0889b7a2",
+  "axiom_report_hash": "sha256:5179d6cbb5510b049ee53c122a9481529db7972f0da0ff0a594070d1d8106526",
+  "certificate_hash": "sha256:55084599314eb206260767e2f2c6b8d688eaaa09a7391085fe92a27c633c54b9",
+  "imports": ["Std.Logic.Eq", "Proofs.Ai.Modularity.LevelLowering"],
+  "axioms": [],
+  "declarations": [
+    { "name": "RibetBridgeData", "kind": "def" },
+    { "name": "ribet_bridge_axiom_data_intro", "kind": "theorem" },
+    { "name": "ribet_level_lowering_general_package_surface", "kind": "theorem" },
+    { "name": "ribet_hecke_package_input_surface", "kind": "theorem" },
+    { "name": "ribet_modular_curve_package_input_surface", "kind": "theorem" },
+    { "name": "ribet_level_lowering_statement_surface", "kind": "theorem" },
+    { "name": "ribet_bridge_axiom_not_completed_proof_boundary", "kind": "theorem" }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

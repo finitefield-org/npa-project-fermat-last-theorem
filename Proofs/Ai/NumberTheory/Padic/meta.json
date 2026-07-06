@@ -1,0 +1,19 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.Padic",
+  "source": "Proofs/Ai/NumberTheory/Padic/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/Padic/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:740f1744698955e891f4b1b028b14132c87a04c0a0dc95be40d936bb22052250",
+  "certificate_file_sha256": "sha256:20ca009cb989340187af7a02a2e79d34c0c44809fba6964651600016eef6df8d",
+  "export_hash": "sha256:cd76c90dc427b8c31ed478fabf45e0756ffbc8784cf9ef62d8c6eb341496c2ea",
+  "axiom_report_hash": "sha256:aad3c18a2a48df3540656cff72996e840fb5a4d28553a123a86438cca98b5a49",
+  "certificate_hash": "sha256:cbe1ef08dd5225882ce5887ddf67c1da7d0febab2ad70f6d878f2c09f9a575c8",
+  "imports": ["Std.Logic.Eq"],
+  "axioms": [],
+  "declarations": [
+
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

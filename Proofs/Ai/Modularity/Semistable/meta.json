@@ -1,0 +1,27 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.Modularity.Semistable",
+  "source": "Proofs/Ai/Modularity/Semistable/source.npa",
+  "certificate": "Proofs/Ai/Modularity/Semistable/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:959eaff52801765d0f12e1be8f5f81371cf34ee277992db2349bc0a1089e273c",
+  "certificate_file_sha256": "sha256:015e44169d8940845d54b0fc2b673cdb4c65a7d65c93224c84d7f20e175e8516",
+  "export_hash": "sha256:eee61a4b35a929d0fc6d8f60a630d5913e32da766a79a8a2cfec6d0bd4e6c2f6",
+  "axiom_report_hash": "sha256:c94182a358767e0d7e1bb5c488e82696570a5f6d442295c34fe105cf99c73a36",
+  "certificate_hash": "sha256:fa8cd09ab1b3831032f29b1c3834f3470885fa4c77658134e0acb42c49444070",
+  "imports": ["Std.Logic.Eq", "Proofs.Ai.EllipticCurve.Reduction", "Proofs.Ai.EllipticCurve.Semistable", "Proofs.Ai.Modularity.LevelLowering", "Proofs.Ai.Modularity.Ribet", "Proofs.Ai.Modularity.Lifting"],
+  "axioms": [],
+  "declarations": [
+    { "name": "SemistableModularityData", "kind": "def" },
+    { "name": "semistable_modularity_data_intro", "kind": "theorem" },
+    { "name": "semistable_modularity_lifting_input_surface", "kind": "theorem" },
+    { "name": "semistable_reusable_assumptions_surface", "kind": "theorem" },
+    { "name": "semistable_modularity_conclusion_surface", "kind": "theorem" },
+    { "name": "semistable_modularity_route_surface", "kind": "theorem" },
+    { "name": "semistable_modularity_no_BridgeAxiom_dependency", "kind": "theorem" },
+    { "name": "semistable_modularity_route_from_data", "kind": "theorem" },
+    { "name": "semistable_modularity_no_BridgeAxiom_dependency_from_data", "kind": "theorem" }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

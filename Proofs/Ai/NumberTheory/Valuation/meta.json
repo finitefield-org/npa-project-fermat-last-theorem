@@ -1,0 +1,22 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.Valuation",
+  "source": "Proofs/Ai/NumberTheory/Valuation/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/Valuation/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:c00ba43861cb90de3d37290f76919de4bdb30706d1346dabc1091148dffd3c85",
+  "certificate_file_sha256": "sha256:9e63f313cc0482dc19d8e7b1ac707474d00aa931c1670c26069a5b0d1aa79e9e",
+  "export_hash": "sha256:5c05ce4de7b20a0643be91b60ce97fdc01d8696147dedfe636bba41c0d4cfc76",
+  "axiom_report_hash": "sha256:16be3046bd83f6856ba02a01a12b646d57e5464b93d6e650d3b54987962eae49",
+  "certificate_hash": "sha256:0b4ec9dbd37fa1f504837e9649c6bbd1eaa0a1efbd45a3dd5e7c3f15b6fbc1a9",
+  "imports": ["Std.Logic.Eq", "Proofs.Ai.EqReasoning", "Proofs.Ai.Analysis.AbstractMetricTopology", "Proofs.Ai.Vector.AbstractSpace", "Proofs.Ai.Analysis.AbstractNormedSpace", "Proofs.Ai.Analysis.AbstractFixedPoint"],
+  "axioms": [],
+  "declarations": [
+    { "name": "non_Archimedean_metric_from_valuation_surface", "kind": "theorem" },
+    { "name": "p_adic_valuation_algebra_before_completion_boundary", "kind": "theorem" },
+    { "name": "p_adic_completion_topology_dependency_surface", "kind": "theorem" },
+    { "name": "no_local_field_for_basic_valuation_boundary", "kind": "theorem" }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

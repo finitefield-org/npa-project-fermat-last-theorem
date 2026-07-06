@@ -1,0 +1,543 @@
+import Std.Logic.Eq
+import Std.Nat.Basic
+import Proofs.Ai.EqReasoning
+import Proofs.Ai.Algebra.AbstractRing
+import Proofs.Ai.NumberTheory.StdNatArithmetic
+
+inductive StdInt :
+  Type where
+| nonneg : forall (n : Nat), StdInt
+| neg_succ : forall (n : Nat), StdInt
+
+inductive StdIntPositive :
+  forall (value : StdInt), Prop where
+| positive_nonneg_succ : forall (n : Nat), StdIntPositive (StdInt.nonneg (Nat.succ n))
+
+inductive StdIntNonzero :
+  forall (value : StdInt), Prop where
+| nonzero_nonneg_succ : forall (n : Nat), StdIntNonzero (StdInt.nonneg (Nat.succ n))
+| nonzero_neg_succ : forall (n : Nat), StdIntNonzero (StdInt.neg_succ n)
+
+def std_int_zero :
+  StdInt :=
+  StdInt.nonneg Nat.zero
+
+def std_int_one :
+  StdInt :=
+  StdInt.nonneg (Nat.succ Nat.zero)
+
+def std_int_of_nat :
+  forall (n : Nat), StdInt :=
+  fun n => StdInt.nonneg n
+
+def std_int_neg_nonneg :
+  forall (n : Nat), StdInt :=
+  fun n => @Nat.rec.{1} (fun (k : Nat) => StdInt) std_int_zero (fun (k : Nat) => fun (ih : StdInt) => StdInt.neg_succ k) n
+
+def std_int_neg :
+  forall (value : StdInt), StdInt :=
+  fun value => @StdInt.rec.{1} (fun (i : StdInt) => StdInt) (fun (n : Nat) => std_int_neg_nonneg n) (fun (n : Nat) => StdInt.nonneg (Nat.succ n)) value
+
+def std_int_succ :
+  forall (value : StdInt), StdInt :=
+  fun value => @StdInt.rec.{1} (fun (i : StdInt) => StdInt) (fun (n : Nat) => StdInt.nonneg (Nat.succ n)) (fun (n : Nat) => @Nat.rec.{1} (fun (k : Nat) => StdInt) std_int_zero (fun (k : Nat) => fun (ih : StdInt) => StdInt.neg_succ k) n) value
+
+def std_int_pred :
+  forall (value : StdInt), StdInt :=
+  fun value => @StdInt.rec.{1} (fun (i : StdInt) => StdInt) (fun (n : Nat) => @Nat.rec.{1} (fun (k : Nat) => StdInt) (StdInt.neg_succ Nat.zero) (fun (k : Nat) => fun (ih : StdInt) => StdInt.nonneg k) n) (fun (n : Nat) => StdInt.neg_succ (Nat.succ n)) value
+
+def std_int_add_nat_left :
+  forall (n : Nat), forall (value : StdInt), StdInt :=
+  fun n => fun value => @Nat.rec.{1} (fun (k : Nat) => StdInt) value (fun (k : Nat) => fun (ih : StdInt) => std_int_succ ih) n
+
+def std_int_add_neg_succ_left :
+  forall (n : Nat), forall (value : StdInt), StdInt :=
+  fun n => fun value => @Nat.rec.{1} (fun (k : Nat) => StdInt) (std_int_pred value) (fun (k : Nat) => fun (ih : StdInt) => std_int_pred ih) n
+
+def std_int_add :
+  forall (left : StdInt), forall (right : StdInt), StdInt :=
+  fun left => fun right => @StdInt.rec.{1} (fun (i : StdInt) => StdInt) (fun (n : Nat) => std_int_add_nat_left n right) (fun (n : Nat) => std_int_add_neg_succ_left n right) left
+
+def std_int_sub :
+  forall (left : StdInt), forall (right : StdInt), StdInt :=
+  fun left => fun right => std_int_add left (std_int_neg right)
+
+def std_int_mul_nat_left :
+  forall (n : Nat), forall (value : StdInt), StdInt :=
+  fun n => fun value => @Nat.rec.{1} (fun (k : Nat) => StdInt) std_int_zero (fun (k : Nat) => fun (ih : StdInt) => std_int_add value ih) n
+
+def std_int_mul_neg_succ_left :
+  forall (n : Nat), forall (value : StdInt), StdInt :=
+  fun n => fun value => @Nat.rec.{1} (fun (k : Nat) => StdInt) (std_int_neg value) (fun (k : Nat) => fun (ih : StdInt) => std_int_add (std_int_neg value) ih) n
+
+def std_int_mul :
+  forall (left : StdInt), forall (right : StdInt), StdInt :=
+  fun left => fun right => @StdInt.rec.{1} (fun (i : StdInt) => StdInt) (fun (n : Nat) => std_int_mul_nat_left n right) (fun (n : Nat) => std_int_mul_neg_succ_left n right) left
+
+def std_int_pow :
+  forall (base : StdInt), forall (exponent : Nat), StdInt :=
+  fun base => fun exponent => @Nat.rec.{1} (fun (n : Nat) => StdInt) std_int_one (fun (n : Nat) => fun (ih : StdInt) => std_int_mul base ih) exponent
+
+theorem std_int_of_nat_zero :
+  @Eq.{1} StdInt (std_int_of_nat Nat.zero) std_int_zero :=
+  @Eq.refl.{1} StdInt std_int_zero
+
+theorem std_int_of_nat_succ :
+  forall (n : Nat), @Eq.{1} StdInt (std_int_of_nat (Nat.succ n)) (StdInt.nonneg (Nat.succ n)) :=
+  fun n => @Eq.refl.{1} StdInt (StdInt.nonneg (Nat.succ n))
+
+theorem std_int_one_positive :
+  StdIntPositive std_int_one :=
+  StdIntPositive.positive_nonneg_succ Nat.zero
+
+theorem std_int_one_nonzero :
+  StdIntNonzero std_int_one :=
+  StdIntNonzero.nonzero_nonneg_succ Nat.zero
+
+theorem std_int_of_nat_succ_positive :
+  forall (n : Nat), StdIntPositive (std_int_of_nat (Nat.succ n)) :=
+  fun n => StdIntPositive.positive_nonneg_succ n
+
+theorem std_int_of_nat_succ_nonzero :
+  forall (n : Nat), StdIntNonzero (std_int_of_nat (Nat.succ n)) :=
+  fun n => StdIntNonzero.nonzero_nonneg_succ n
+
+theorem std_int_of_nat_positive :
+  forall (n : Nat), StdNatPositive n -> StdIntPositive (std_int_of_nat n) :=
+  fun n => fun positive_n => @StdNatPositive.rec (fun (n : Nat) => fun (positive_n : StdNatPositive n) => StdIntPositive (std_int_of_nat n)) (fun (k : Nat) => StdIntPositive.positive_nonneg_succ k) n positive_n
+
+theorem std_int_of_nat_nonzero :
+  forall (n : Nat), StdNatPositive n -> StdIntNonzero (std_int_of_nat n) :=
+  fun n => fun positive_n => @StdNatPositive.rec (fun (n : Nat) => fun (positive_n : StdNatPositive n) => StdIntNonzero (std_int_of_nat n)) (fun (k : Nat) => StdIntNonzero.nonzero_nonneg_succ k) n positive_n
+
+theorem std_int_of_nat_pow_positive :
+  forall (base : Nat), forall (exponent : Nat), StdNatPositive base -> StdIntPositive (std_int_of_nat (std_nat_pow base exponent)) :=
+  fun base => fun exponent => fun positive_base => std_int_of_nat_positive (std_nat_pow base exponent) (std_nat_pow_positive base exponent positive_base)
+
+theorem std_int_of_nat_pow_nonzero :
+  forall (base : Nat), forall (exponent : Nat), StdNatPositive base -> StdIntNonzero (std_int_of_nat (std_nat_pow base exponent)) :=
+  fun base => fun exponent => fun positive_base => std_int_of_nat_nonzero (std_nat_pow base exponent) (std_nat_pow_positive base exponent positive_base)
+
+theorem std_int_of_nat_pow_succ_base_positive :
+  forall (base : Nat), forall (exponent : Nat), StdIntPositive (std_int_of_nat (std_nat_pow (Nat.succ base) exponent)) :=
+  fun base => fun exponent => std_int_of_nat_pow_positive (Nat.succ base) exponent (std_nat_positive_succ base)
+
+theorem std_int_of_nat_pow_succ_base_nonzero :
+  forall (base : Nat), forall (exponent : Nat), StdIntNonzero (std_int_of_nat (std_nat_pow (Nat.succ base) exponent)) :=
+  fun base => fun exponent => std_int_of_nat_pow_nonzero (Nat.succ base) exponent (std_nat_positive_succ base)
+
+theorem std_int_neg_zero :
+  @Eq.{1} StdInt (std_int_neg std_int_zero) std_int_zero :=
+  @Eq.refl.{1} StdInt std_int_zero
+
+theorem std_int_neg_one :
+  @Eq.{1} StdInt (std_int_neg std_int_one) (StdInt.neg_succ Nat.zero) :=
+  @Eq.refl.{1} StdInt (StdInt.neg_succ Nat.zero)
+
+theorem std_int_neg_of_nat_succ :
+  forall (n : Nat), @Eq.{1} StdInt (std_int_neg (std_int_of_nat (Nat.succ n))) (StdInt.neg_succ n) :=
+  fun n => @Eq.refl.{1} StdInt (StdInt.neg_succ n)
+
+theorem std_int_neg_neg_succ :
+  forall (n : Nat), @Eq.{1} StdInt (std_int_neg (StdInt.neg_succ n)) (std_int_of_nat (Nat.succ n)) :=
+  fun n => @Eq.refl.{1} StdInt (std_int_of_nat (Nat.succ n))
+
+theorem std_int_neg_neg :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_neg (std_int_neg value)) value :=
+  fun value => @StdInt.rec.{0} (fun (value : StdInt) => @Eq.{1} StdInt (std_int_neg (std_int_neg value)) value) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_neg (std_int_neg (StdInt.nonneg n))) (StdInt.nonneg n)) (@Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_neg (std_int_neg (StdInt.nonneg n))) (StdInt.nonneg n)) => @Eq.refl.{1} StdInt (StdInt.nonneg (Nat.succ n)))) (fun (n : Nat) => @Eq.refl.{1} StdInt (StdInt.neg_succ n)) value
+
+theorem std_int_neg_succ :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_neg (std_int_succ value)) (std_int_pred (std_int_neg value)) :=
+  fun value => @StdInt.rec.{0} (fun (value : StdInt) => @Eq.{1} StdInt (std_int_neg (std_int_succ value)) (std_int_pred (std_int_neg value))) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_neg (std_int_succ (StdInt.nonneg n))) (std_int_pred (std_int_neg (StdInt.nonneg n)))) (@Eq.refl.{1} StdInt (StdInt.neg_succ Nat.zero)) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_neg (std_int_succ (StdInt.nonneg n))) (std_int_pred (std_int_neg (StdInt.nonneg n)))) => @Eq.refl.{1} StdInt (StdInt.neg_succ (Nat.succ n)))) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_neg (std_int_succ (StdInt.neg_succ n))) (std_int_pred (std_int_neg (StdInt.neg_succ n)))) (@Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_neg (std_int_succ (StdInt.neg_succ n))) (std_int_pred (std_int_neg (StdInt.neg_succ n)))) => @Eq.refl.{1} StdInt (StdInt.nonneg (Nat.succ n)))) value
+
+theorem std_int_neg_pred :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_neg (std_int_pred value)) (std_int_succ (std_int_neg value)) :=
+  fun value => @StdInt.rec.{0} (fun (value : StdInt) => @Eq.{1} StdInt (std_int_neg (std_int_pred value)) (std_int_succ (std_int_neg value))) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_neg (std_int_pred (StdInt.nonneg n))) (std_int_succ (std_int_neg (StdInt.nonneg n)))) (@Eq.refl.{1} StdInt std_int_one) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_neg (std_int_pred (StdInt.nonneg n))) (std_int_succ (std_int_neg (StdInt.nonneg n)))) => @Eq.refl.{1} StdInt (std_int_neg_nonneg n))) (fun (n : Nat) => @Eq.refl.{1} StdInt (StdInt.nonneg (Nat.succ (Nat.succ n)))) value
+
+theorem std_int_succ_nonneg :
+  forall (n : Nat), @Eq.{1} StdInt (std_int_succ (StdInt.nonneg n)) (StdInt.nonneg (Nat.succ n)) :=
+  fun n => @Eq.refl.{1} StdInt (StdInt.nonneg (Nat.succ n))
+
+theorem std_int_succ_neg_one :
+  @Eq.{1} StdInt (std_int_succ (StdInt.neg_succ Nat.zero)) std_int_zero :=
+  @Eq.refl.{1} StdInt std_int_zero
+
+theorem std_int_succ_neg_succ_succ :
+  forall (n : Nat), @Eq.{1} StdInt (std_int_succ (StdInt.neg_succ (Nat.succ n))) (StdInt.neg_succ n) :=
+  fun n => @Eq.refl.{1} StdInt (StdInt.neg_succ n)
+
+theorem std_int_pred_zero :
+  @Eq.{1} StdInt (std_int_pred std_int_zero) (StdInt.neg_succ Nat.zero) :=
+  @Eq.refl.{1} StdInt (StdInt.neg_succ Nat.zero)
+
+theorem std_int_pred_nonneg_succ :
+  forall (n : Nat), @Eq.{1} StdInt (std_int_pred (StdInt.nonneg (Nat.succ n))) (StdInt.nonneg n) :=
+  fun n => @Eq.refl.{1} StdInt (StdInt.nonneg n)
+
+theorem std_int_pred_neg_succ :
+  forall (n : Nat), @Eq.{1} StdInt (std_int_pred (StdInt.neg_succ n)) (StdInt.neg_succ (Nat.succ n)) :=
+  fun n => @Eq.refl.{1} StdInt (StdInt.neg_succ (Nat.succ n))
+
+theorem std_int_pred_succ :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_pred (std_int_succ value)) value :=
+  fun value => @StdInt.rec.{0} (fun (value : StdInt) => @Eq.{1} StdInt (std_int_pred (std_int_succ value)) value) (fun (n : Nat) => @Eq.refl.{1} StdInt (StdInt.nonneg n)) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_pred (std_int_succ (StdInt.neg_succ n))) (StdInt.neg_succ n)) (@Eq.refl.{1} StdInt (StdInt.neg_succ Nat.zero)) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_pred (std_int_succ (StdInt.neg_succ n))) (StdInt.neg_succ n)) => @Eq.refl.{1} StdInt (StdInt.neg_succ (Nat.succ n)))) value
+
+theorem std_int_succ_pred :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_succ (std_int_pred value)) value :=
+  fun value => @StdInt.rec.{0} (fun (value : StdInt) => @Eq.{1} StdInt (std_int_succ (std_int_pred value)) value) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_succ (std_int_pred (StdInt.nonneg n))) (StdInt.nonneg n)) (@Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_succ (std_int_pred (StdInt.nonneg n))) (StdInt.nonneg n)) => @Eq.refl.{1} StdInt (StdInt.nonneg (Nat.succ n)))) (fun (n : Nat) => @Eq.refl.{1} StdInt (StdInt.neg_succ n)) value
+
+theorem std_int_add_zero_left :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_add std_int_zero value) value :=
+  fun value => @Eq.refl.{1} StdInt value
+
+theorem std_int_add_succ_left :
+  forall (n : Nat), forall (value : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.nonneg (Nat.succ n)) value) (std_int_succ (std_int_add (StdInt.nonneg n) value)) :=
+  fun n => fun value => @Eq.refl.{1} StdInt (std_int_succ (std_int_add (StdInt.nonneg n) value))
+
+theorem std_int_add_neg_one_left :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.neg_succ Nat.zero) value) (std_int_pred value) :=
+  fun value => @Eq.refl.{1} StdInt (std_int_pred value)
+
+theorem std_int_add_neg_succ_succ_left :
+  forall (n : Nat), forall (value : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.neg_succ (Nat.succ n)) value) (std_int_pred (std_int_add (StdInt.neg_succ n) value)) :=
+  fun n => fun value => @Eq.refl.{1} StdInt (std_int_pred (std_int_add (StdInt.neg_succ n) value))
+
+theorem std_int_add_zero_right :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_add value std_int_zero) value :=
+  fun value => @StdInt.rec.{0} (fun (value : StdInt) => @Eq.{1} StdInt (std_int_add value std_int_zero) value) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_add (StdInt.nonneg n) std_int_zero) (StdInt.nonneg n)) (@Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_add (StdInt.nonneg n) std_int_zero) (StdInt.nonneg n)) => @Eq.rec.{1,0} StdInt (std_int_add (StdInt.nonneg n) std_int_zero) (fun (tail : StdInt) => fun (h : @Eq.{1} StdInt (std_int_add (StdInt.nonneg n) std_int_zero) tail) => @Eq.{1} StdInt (std_int_succ (std_int_add (StdInt.nonneg n) std_int_zero)) (std_int_succ tail)) (@Eq.refl.{1} StdInt (std_int_succ (std_int_add (StdInt.nonneg n) std_int_zero))) (StdInt.nonneg n) ih)) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) std_int_zero) (StdInt.neg_succ n)) (@Eq.refl.{1} StdInt (StdInt.neg_succ Nat.zero)) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) std_int_zero) (StdInt.neg_succ n)) => @Eq.rec.{1,0} StdInt (std_int_add (StdInt.neg_succ n) std_int_zero) (fun (tail : StdInt) => fun (h : @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) std_int_zero) tail) => @Eq.{1} StdInt (std_int_pred (std_int_add (StdInt.neg_succ n) std_int_zero)) (std_int_pred tail)) (@Eq.refl.{1} StdInt (std_int_pred (std_int_add (StdInt.neg_succ n) std_int_zero))) (StdInt.neg_succ n) ih)) value
+
+theorem std_int_add_succ_right :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add left (std_int_succ right)) (std_int_succ (std_int_add left right)) :=
+  fun left => @StdInt.rec.{0} (fun (left : StdInt) => forall (right : StdInt), @Eq.{1} StdInt (std_int_add left (std_int_succ right)) (std_int_succ (std_int_add left right))) (@Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.nonneg n) (std_int_succ right)) (std_int_succ (std_int_add (StdInt.nonneg n) right))) (fun (right : StdInt) => @Eq.refl.{1} StdInt (std_int_succ right)) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.nonneg n) (std_int_succ right)) (std_int_succ (std_int_add (StdInt.nonneg n) right))) => fun (right : StdInt) => @eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_succ value) (std_int_add (StdInt.nonneg n) (std_int_succ right)) (std_int_succ (std_int_add (StdInt.nonneg n) right)) (ih right))) (@Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) (std_int_succ right)) (std_int_succ (std_int_add (StdInt.neg_succ n) right))) (fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_pred (std_int_succ right)) right (std_int_succ (std_int_pred right)) (std_int_pred_succ right) (@eq_symm.{1} StdInt (std_int_succ (std_int_pred right)) right (std_int_succ_pred right))) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) (std_int_succ right)) (std_int_succ (std_int_add (StdInt.neg_succ n) right))) => fun (right : StdInt) => @eq_calc3.{1} StdInt (std_int_pred (std_int_add (StdInt.neg_succ n) (std_int_succ right))) (std_int_pred (std_int_succ (std_int_add (StdInt.neg_succ n) right))) (std_int_add (StdInt.neg_succ n) right) (std_int_succ (std_int_pred (std_int_add (StdInt.neg_succ n) right))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_pred value) (std_int_add (StdInt.neg_succ n) (std_int_succ right)) (std_int_succ (std_int_add (StdInt.neg_succ n) right)) (ih right)) (std_int_pred_succ (std_int_add (StdInt.neg_succ n) right)) (@eq_symm.{1} StdInt (std_int_succ (std_int_pred (std_int_add (StdInt.neg_succ n) right))) (std_int_add (StdInt.neg_succ n) right) (std_int_succ_pred (std_int_add (StdInt.neg_succ n) right))))) left
+
+theorem std_int_add_pred_right :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add left (std_int_pred right)) (std_int_pred (std_int_add left right)) :=
+  fun left => @StdInt.rec.{0} (fun (left : StdInt) => forall (right : StdInt), @Eq.{1} StdInt (std_int_add left (std_int_pred right)) (std_int_pred (std_int_add left right))) (@Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.nonneg n) (std_int_pred right)) (std_int_pred (std_int_add (StdInt.nonneg n) right))) (fun (right : StdInt) => @Eq.refl.{1} StdInt (std_int_pred right)) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.nonneg n) (std_int_pred right)) (std_int_pred (std_int_add (StdInt.nonneg n) right))) => fun (right : StdInt) => @eq_calc3.{1} StdInt (std_int_succ (std_int_add (StdInt.nonneg n) (std_int_pred right))) (std_int_succ (std_int_pred (std_int_add (StdInt.nonneg n) right))) (std_int_add (StdInt.nonneg n) right) (std_int_pred (std_int_succ (std_int_add (StdInt.nonneg n) right))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_succ value) (std_int_add (StdInt.nonneg n) (std_int_pred right)) (std_int_pred (std_int_add (StdInt.nonneg n) right)) (ih right)) (std_int_succ_pred (std_int_add (StdInt.nonneg n) right)) (@eq_symm.{1} StdInt (std_int_pred (std_int_succ (std_int_add (StdInt.nonneg n) right))) (std_int_add (StdInt.nonneg n) right) (std_int_pred_succ (std_int_add (StdInt.nonneg n) right))))) (@Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) (std_int_pred right)) (std_int_pred (std_int_add (StdInt.neg_succ n) right))) (fun (right : StdInt) => @Eq.refl.{1} StdInt (std_int_pred (std_int_pred right))) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) (std_int_pred right)) (std_int_pred (std_int_add (StdInt.neg_succ n) right))) => fun (right : StdInt) => @eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_pred value) (std_int_add (StdInt.neg_succ n) (std_int_pred right)) (std_int_pred (std_int_add (StdInt.neg_succ n) right)) (ih right))) left
+
+theorem std_int_add_comm :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add left right) (std_int_add right left) :=
+  fun left => @StdInt.rec.{0} (fun (left : StdInt) => forall (right : StdInt), @Eq.{1} StdInt (std_int_add left right) (std_int_add right left)) (@Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.nonneg n) right) (std_int_add right (StdInt.nonneg n))) (fun (right : StdInt) => @eq_symm.{1} StdInt (std_int_add right std_int_zero) right (std_int_add_zero_right right)) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.nonneg n) right) (std_int_add right (StdInt.nonneg n))) => fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_succ (std_int_add (StdInt.nonneg n) right)) (std_int_succ (std_int_add right (StdInt.nonneg n))) (std_int_add right (StdInt.nonneg (Nat.succ n))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_succ value) (std_int_add (StdInt.nonneg n) right) (std_int_add right (StdInt.nonneg n)) (ih right)) (@eq_symm.{1} StdInt (std_int_add right (std_int_succ (StdInt.nonneg n))) (std_int_succ (std_int_add right (StdInt.nonneg n))) (std_int_add_succ_right right (StdInt.nonneg n))))) (@Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) right) (std_int_add right (StdInt.neg_succ n))) (fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_pred right) (std_int_pred (std_int_add right std_int_zero)) (std_int_add right (StdInt.neg_succ Nat.zero)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_pred value) right (std_int_add right std_int_zero) (@eq_symm.{1} StdInt (std_int_add right std_int_zero) right (std_int_add_zero_right right))) (@eq_symm.{1} StdInt (std_int_add right (std_int_pred std_int_zero)) (std_int_pred (std_int_add right std_int_zero)) (std_int_add_pred_right right std_int_zero))) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) right) (std_int_add right (StdInt.neg_succ n))) => fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_pred (std_int_add (StdInt.neg_succ n) right)) (std_int_pred (std_int_add right (StdInt.neg_succ n))) (std_int_add right (StdInt.neg_succ (Nat.succ n))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_pred value) (std_int_add (StdInt.neg_succ n) right) (std_int_add right (StdInt.neg_succ n)) (ih right)) (@eq_symm.{1} StdInt (std_int_add right (std_int_pred (StdInt.neg_succ n))) (std_int_pred (std_int_add right (StdInt.neg_succ n))) (std_int_add_pred_right right (StdInt.neg_succ n))))) left
+
+theorem std_int_add_succ_left_general :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add (std_int_succ left) right) (std_int_succ (std_int_add left right)) :=
+  fun left => fun right => @eq_calc3.{1} StdInt (std_int_add (std_int_succ left) right) (std_int_add right (std_int_succ left)) (std_int_succ (std_int_add right left)) (std_int_succ (std_int_add left right)) (std_int_add_comm (std_int_succ left) right) (std_int_add_succ_right right left) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_succ value) (std_int_add right left) (std_int_add left right) (std_int_add_comm right left))
+
+theorem std_int_add_pred_left_general :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add (std_int_pred left) right) (std_int_pred (std_int_add left right)) :=
+  fun left => fun right => @eq_calc3.{1} StdInt (std_int_add (std_int_pred left) right) (std_int_add right (std_int_pred left)) (std_int_pred (std_int_add right left)) (std_int_pred (std_int_add left right)) (std_int_add_comm (std_int_pred left) right) (std_int_add_pred_right right left) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_pred value) (std_int_add right left) (std_int_add left right) (std_int_add_comm right left))
+
+theorem std_int_add_assoc :
+  forall (left : StdInt), forall (middle : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add left middle) right) (std_int_add left (std_int_add middle right)) :=
+  fun left => @StdInt.rec.{0} (fun (left : StdInt) => forall (middle : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add left middle) right) (std_int_add left (std_int_add middle right))) (@Nat.rec.{0} (fun (n : Nat) => forall (middle : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add (StdInt.nonneg n) middle) right) (std_int_add (StdInt.nonneg n) (std_int_add middle right))) (fun (middle : StdInt) => fun (right : StdInt) => @Eq.refl.{1} StdInt (std_int_add middle right)) (fun (n : Nat) => fun (ih : forall (middle : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add (StdInt.nonneg n) middle) right) (std_int_add (StdInt.nonneg n) (std_int_add middle right))) => fun (middle : StdInt) => fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_add (std_int_succ (std_int_add (StdInt.nonneg n) middle)) right) (std_int_succ (std_int_add (std_int_add (StdInt.nonneg n) middle) right)) (std_int_succ (std_int_add (StdInt.nonneg n) (std_int_add middle right))) (std_int_add_succ_left_general (std_int_add (StdInt.nonneg n) middle) right) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_succ value) (std_int_add (std_int_add (StdInt.nonneg n) middle) right) (std_int_add (StdInt.nonneg n) (std_int_add middle right)) (ih middle right)))) (@Nat.rec.{0} (fun (n : Nat) => forall (middle : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add (StdInt.neg_succ n) middle) right) (std_int_add (StdInt.neg_succ n) (std_int_add middle right))) (fun (middle : StdInt) => fun (right : StdInt) => std_int_add_pred_left_general middle right) (fun (n : Nat) => fun (ih : forall (middle : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add (StdInt.neg_succ n) middle) right) (std_int_add (StdInt.neg_succ n) (std_int_add middle right))) => fun (middle : StdInt) => fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_add (std_int_pred (std_int_add (StdInt.neg_succ n) middle)) right) (std_int_pred (std_int_add (std_int_add (StdInt.neg_succ n) middle) right)) (std_int_pred (std_int_add (StdInt.neg_succ n) (std_int_add middle right))) (std_int_add_pred_left_general (std_int_add (StdInt.neg_succ n) middle) right) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_pred value) (std_int_add (std_int_add (StdInt.neg_succ n) middle) right) (std_int_add (StdInt.neg_succ n) (std_int_add middle right)) (ih middle right)))) left
+
+theorem std_int_add_left_comm :
+  forall (left : StdInt), forall (middle : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add left (std_int_add middle right)) (std_int_add middle (std_int_add left right)) :=
+  fun left => fun middle => fun right => @eq_calc3.{1} StdInt (std_int_add left (std_int_add middle right)) (std_int_add (std_int_add left middle) right) (std_int_add (std_int_add middle left) right) (std_int_add middle (std_int_add left right)) (@eq_symm.{1} StdInt (std_int_add (std_int_add left middle) right) (std_int_add left (std_int_add middle right)) (std_int_add_assoc left middle right)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_add value right) (std_int_add left middle) (std_int_add middle left) (std_int_add_comm left middle)) (std_int_add_assoc middle left right)
+
+theorem std_int_add_right_comm :
+  forall (left : StdInt), forall (middle : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add left middle) right) (std_int_add (std_int_add left right) middle) :=
+  fun left => fun middle => fun right => @eq_calc3.{1} StdInt (std_int_add (std_int_add left middle) right) (std_int_add left (std_int_add middle right)) (std_int_add left (std_int_add right middle)) (std_int_add (std_int_add left right) middle) (std_int_add_assoc left middle right) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_add left value) (std_int_add middle right) (std_int_add right middle) (std_int_add_comm middle right)) (@eq_symm.{1} StdInt (std_int_add (std_int_add left right) middle) (std_int_add left (std_int_add right middle)) (std_int_add_assoc left right middle))
+
+theorem std_int_add_pair_reassoc :
+  forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), forall (d : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add a b) (std_int_add c d)) (std_int_add (std_int_add a c) (std_int_add b d)) :=
+  fun a => fun b => fun c => fun d => @eq_calc3.{1} StdInt (std_int_add (std_int_add a b) (std_int_add c d)) (std_int_add a (std_int_add b (std_int_add c d))) (std_int_add a (std_int_add c (std_int_add b d))) (std_int_add (std_int_add a c) (std_int_add b d)) (std_int_add_assoc a b (std_int_add c d)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add a tail) (std_int_add b (std_int_add c d)) (std_int_add c (std_int_add b d)) (std_int_add_left_comm b c d)) (@eq_symm.{1} StdInt (std_int_add (std_int_add a c) (std_int_add b d)) (std_int_add a (std_int_add c (std_int_add b d))) (std_int_add_assoc a c (std_int_add b d)))
+
+theorem std_int_add_neg_succ_cancel :
+  forall (n : Nat), @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ n))) std_int_zero :=
+  @Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ n))) std_int_zero) (@Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_add (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ n))) std_int_zero) => @eq_calc3.{1} StdInt (std_int_pred (std_int_add (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ (Nat.succ n))))) (std_int_pred (std_int_succ (std_int_add (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ n))))) (std_int_add (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ n))) std_int_zero (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_pred value) (std_int_add (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ (Nat.succ n)))) (std_int_succ (std_int_add (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ n)))) (std_int_add_succ_right (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ n)))) (std_int_pred_succ (std_int_add (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ n)))) ih)
+
+theorem std_int_add_neg_left :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_add (std_int_neg value) value) std_int_zero :=
+  fun value => @StdInt.rec.{0} (fun (value : StdInt) => @Eq.{1} StdInt (std_int_add (std_int_neg value) value) std_int_zero) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_add (std_int_neg (StdInt.nonneg n)) (StdInt.nonneg n)) std_int_zero) (@Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_add (std_int_neg (StdInt.nonneg n)) (StdInt.nonneg n)) std_int_zero) => std_int_add_neg_succ_cancel n)) (fun (n : Nat) => @eq_trans.{1} StdInt (std_int_add (StdInt.nonneg (Nat.succ n)) (StdInt.neg_succ n)) (std_int_add (StdInt.neg_succ n) (StdInt.nonneg (Nat.succ n))) std_int_zero (std_int_add_comm (StdInt.nonneg (Nat.succ n)) (StdInt.neg_succ n)) (std_int_add_neg_succ_cancel n)) value
+
+theorem std_int_add_neg_right :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_add value (std_int_neg value)) std_int_zero :=
+  fun value => @eq_trans.{1} StdInt (std_int_add value (std_int_neg value)) (std_int_add (std_int_neg value) value) std_int_zero (std_int_add_comm value (std_int_neg value)) (std_int_add_neg_left value)
+
+theorem std_int_add_neg_left_cancel :
+  forall (value : StdInt), forall (tail : StdInt), @Eq.{1} StdInt (std_int_add (std_int_neg value) (std_int_add value tail)) tail :=
+  fun value => fun tail => @eq_trans.{1} StdInt (std_int_add (std_int_neg value) (std_int_add value tail)) (std_int_add (std_int_add (std_int_neg value) value) tail) tail (@eq_symm.{1} StdInt (std_int_add (std_int_add (std_int_neg value) value) tail) (std_int_add (std_int_neg value) (std_int_add value tail)) (std_int_add_assoc (std_int_neg value) value tail)) (@eq_trans.{1} StdInt (std_int_add (std_int_add (std_int_neg value) value) tail) (std_int_add std_int_zero tail) tail (@eq_congr_arg.{1,1} StdInt StdInt (fun (head : StdInt) => std_int_add head tail) (std_int_add (std_int_neg value) value) std_int_zero (std_int_add_neg_left value)) (std_int_add_zero_left tail))
+
+theorem std_int_add_neg_right_cancel :
+  forall (value : StdInt), forall (tail : StdInt), @Eq.{1} StdInt (std_int_add value (std_int_add (std_int_neg value) tail)) tail :=
+  fun value => fun tail => @eq_trans.{1} StdInt (std_int_add value (std_int_add (std_int_neg value) tail)) (std_int_add (std_int_neg value) (std_int_add value tail)) tail (std_int_add_left_comm value (std_int_neg value) tail) (std_int_add_neg_left_cancel value tail)
+
+theorem std_int_add_left_cancel :
+  forall (value : StdInt), forall (left_tail : StdInt), forall (right_tail : StdInt), @Eq.{1} StdInt (std_int_add value left_tail) (std_int_add value right_tail) -> @Eq.{1} StdInt left_tail right_tail :=
+  fun value => fun left_tail => fun right_tail => fun h => @eq_trans.{1} StdInt left_tail (std_int_add (std_int_neg value) (std_int_add value left_tail)) right_tail (@eq_symm.{1} StdInt (std_int_add (std_int_neg value) (std_int_add value left_tail)) left_tail (std_int_add_neg_left_cancel value left_tail)) (@eq_trans.{1} StdInt (std_int_add (std_int_neg value) (std_int_add value left_tail)) (std_int_add (std_int_neg value) (std_int_add value right_tail)) right_tail (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_neg value) tail) (std_int_add value left_tail) (std_int_add value right_tail) h) (std_int_add_neg_left_cancel value right_tail))
+
+theorem std_int_add_right_cancel :
+  forall (value : StdInt), forall (left_head : StdInt), forall (right_head : StdInt), @Eq.{1} StdInt (std_int_add left_head value) (std_int_add right_head value) -> @Eq.{1} StdInt left_head right_head :=
+  fun value => fun left_head => fun right_head => fun h => std_int_add_left_cancel value left_head right_head (@eq_trans.{1} StdInt (std_int_add value left_head) (std_int_add left_head value) (std_int_add value right_head) (std_int_add_comm value left_head) (@eq_trans.{1} StdInt (std_int_add left_head value) (std_int_add right_head value) (std_int_add value right_head) h (std_int_add_comm right_head value)))
+
+theorem std_int_add_neg_right_unique :
+  forall (value : StdInt), forall (candidate : StdInt), @Eq.{1} StdInt (std_int_add value candidate) std_int_zero -> @Eq.{1} StdInt candidate (std_int_neg value) :=
+  fun value => fun candidate => fun h => std_int_add_left_cancel value candidate (std_int_neg value) (@eq_trans.{1} StdInt (std_int_add value candidate) std_int_zero (std_int_add value (std_int_neg value)) h (@eq_symm.{1} StdInt (std_int_add value (std_int_neg value)) std_int_zero (std_int_add_neg_right value)))
+
+theorem std_int_add_neg_left_unique :
+  forall (value : StdInt), forall (candidate : StdInt), @Eq.{1} StdInt (std_int_add candidate value) std_int_zero -> @Eq.{1} StdInt candidate (std_int_neg value) :=
+  fun value => fun candidate => fun h => std_int_add_neg_right_unique value candidate (@eq_trans.{1} StdInt (std_int_add value candidate) (std_int_add candidate value) std_int_zero (std_int_add_comm value candidate) h)
+
+theorem std_int_neg_add :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_neg (std_int_add left right)) (std_int_add (std_int_neg left) (std_int_neg right)) :=
+  fun left => fun right => @eq_symm.{1} StdInt (std_int_add (std_int_neg left) (std_int_neg right)) (std_int_neg (std_int_add left right)) (std_int_add_neg_right_unique (std_int_add left right) (std_int_add (std_int_neg left) (std_int_neg right)) (@eq_trans.{1} StdInt (std_int_add (std_int_add left right) (std_int_add (std_int_neg left) (std_int_neg right))) (std_int_add left (std_int_add right (std_int_add (std_int_neg left) (std_int_neg right)))) std_int_zero (std_int_add_assoc left right (std_int_add (std_int_neg left) (std_int_neg right))) (@eq_trans.{1} StdInt (std_int_add left (std_int_add right (std_int_add (std_int_neg left) (std_int_neg right)))) (std_int_add left (std_int_add (std_int_neg left) (std_int_add right (std_int_neg right)))) std_int_zero (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add left tail) (std_int_add right (std_int_add (std_int_neg left) (std_int_neg right))) (std_int_add (std_int_neg left) (std_int_add right (std_int_neg right))) (std_int_add_left_comm right (std_int_neg left) (std_int_neg right))) (@eq_trans.{1} StdInt (std_int_add left (std_int_add (std_int_neg left) (std_int_add right (std_int_neg right)))) (std_int_add right (std_int_neg right)) std_int_zero (std_int_add_neg_right_cancel left (std_int_add right (std_int_neg right))) (std_int_add_neg_right right)))))
+
+theorem std_int_sub_eq_add_neg :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_sub left right) (std_int_add left (std_int_neg right)) :=
+  fun left => fun right => @Eq.refl.{1} StdInt (std_int_add left (std_int_neg right))
+
+theorem std_int_sub_zero_right :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_sub value std_int_zero) value :=
+  fun value => std_int_add_zero_right value
+
+theorem std_int_sub_zero_left :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_sub std_int_zero value) (std_int_neg value) :=
+  fun value => std_int_add_zero_left (std_int_neg value)
+
+theorem std_int_sub_self :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_sub value value) std_int_zero :=
+  fun value => std_int_add_neg_right value
+
+theorem std_int_sub_neg_right :
+  forall (value : StdInt), forall (tail : StdInt), @Eq.{1} StdInt (std_int_sub value (std_int_neg tail)) (std_int_add value tail) :=
+  fun value => fun tail => @eq_congr_arg.{1,1} StdInt StdInt (fun (rhs : StdInt) => std_int_add value rhs) (std_int_neg (std_int_neg tail)) tail (std_int_neg_neg tail)
+
+theorem std_int_sub_add_cancel :
+  forall (value : StdInt), forall (tail : StdInt), @Eq.{1} StdInt (std_int_add (std_int_sub value tail) tail) value :=
+  fun value => fun tail => @eq_trans.{1} StdInt (std_int_add (std_int_sub value tail) tail) (std_int_add value (std_int_add (std_int_neg tail) tail)) value (std_int_add_assoc value (std_int_neg tail) tail) (@eq_trans.{1} StdInt (std_int_add value (std_int_add (std_int_neg tail) tail)) (std_int_add value std_int_zero) value (@eq_congr_arg.{1,1} StdInt StdInt (fun (rhs : StdInt) => std_int_add value rhs) (std_int_add (std_int_neg tail) tail) std_int_zero (std_int_add_neg_left tail)) (std_int_add_zero_right value))
+
+theorem std_int_add_sub_cancel :
+  forall (value : StdInt), forall (tail : StdInt), @Eq.{1} StdInt (std_int_sub (std_int_add value tail) tail) value :=
+  fun value => fun tail => @eq_trans.{1} StdInt (std_int_sub (std_int_add value tail) tail) (std_int_add value (std_int_add tail (std_int_neg tail))) value (std_int_add_assoc value tail (std_int_neg tail)) (@eq_trans.{1} StdInt (std_int_add value (std_int_add tail (std_int_neg tail))) (std_int_add value std_int_zero) value (@eq_congr_arg.{1,1} StdInt StdInt (fun (rhs : StdInt) => std_int_add value rhs) (std_int_add tail (std_int_neg tail)) std_int_zero (std_int_add_neg_right tail)) (std_int_add_zero_right value))
+
+theorem std_int_sub_eq_zero_of_eq :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt left right -> @Eq.{1} StdInt (std_int_sub left right) std_int_zero :=
+  fun left => fun right => fun h => @eq_trans.{1} StdInt (std_int_sub left right) (std_int_sub right right) std_int_zero (@eq_congr_arg.{1,1} StdInt StdInt (fun (head : StdInt) => std_int_sub head right) left right h) (std_int_sub_self right)
+
+theorem std_int_eq_of_sub_eq_zero :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_sub left right) std_int_zero -> @Eq.{1} StdInt left right :=
+  fun left => fun right => fun h => @eq_trans.{1} StdInt left (std_int_add (std_int_sub left right) right) right (@eq_symm.{1} StdInt (std_int_add (std_int_sub left right) right) left (std_int_sub_add_cancel left right)) (@eq_trans.{1} StdInt (std_int_add (std_int_sub left right) right) (std_int_add std_int_zero right) right (@eq_congr_arg.{1,1} StdInt StdInt (fun (head : StdInt) => std_int_add head right) (std_int_sub left right) std_int_zero h) (std_int_add_zero_left right))
+
+theorem std_int_neg_sub :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_neg (std_int_sub left right)) (std_int_sub right left) :=
+  fun left => fun right => @eq_calc3.{1} StdInt (std_int_neg (std_int_sub left right)) (std_int_add (std_int_neg left) (std_int_neg (std_int_neg right))) (std_int_add (std_int_neg left) right) (std_int_sub right left) (std_int_neg_add left (std_int_neg right)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_neg left) tail) (std_int_neg (std_int_neg right)) right (std_int_neg_neg right)) (std_int_add_comm (std_int_neg left) right)
+
+theorem std_int_sub_add_sub_cancel :
+  forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_sub (std_int_sub a c) (std_int_sub b c)) (std_int_sub a b) :=
+  fun a => fun b => fun c => std_int_add_right_cancel (std_int_sub b c) (std_int_sub (std_int_sub a c) (std_int_sub b c)) (std_int_sub a b) (@eq_trans.{1} StdInt (std_int_add (std_int_sub (std_int_sub a c) (std_int_sub b c)) (std_int_sub b c)) (std_int_sub a c) (std_int_add (std_int_sub a b) (std_int_sub b c)) (std_int_sub_add_cancel (std_int_sub a c) (std_int_sub b c)) (@eq_symm.{1} StdInt (std_int_add (std_int_sub a b) (std_int_sub b c)) (std_int_sub a c) (@eq_trans.{1} StdInt (std_int_add (std_int_sub a b) (std_int_sub b c)) (std_int_add a (std_int_add (std_int_neg b) (std_int_sub b c))) (std_int_sub a c) (std_int_add_assoc a (std_int_neg b) (std_int_sub b c)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add a tail) (std_int_add (std_int_neg b) (std_int_sub b c)) (std_int_neg c) (std_int_add_neg_left_cancel b (std_int_neg c))))))
+
+theorem std_int_mul_zero_left :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_mul std_int_zero value) std_int_zero :=
+  fun value => @Eq.refl.{1} StdInt std_int_zero
+
+theorem std_int_mul_zero_right :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_mul value std_int_zero) std_int_zero :=
+  fun value => @StdInt.rec.{0} (fun (value : StdInt) => @Eq.{1} StdInt (std_int_mul value std_int_zero) std_int_zero) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) std_int_zero) std_int_zero) (@Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) std_int_zero) std_int_zero) => ih)) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) std_int_zero) std_int_zero) (@Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) std_int_zero) std_int_zero) => ih)) value
+
+theorem std_int_mul_succ_right_nonneg_left :
+  forall (n : Nat), forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) (std_int_succ right)) (std_int_add (StdInt.nonneg n) (std_int_mul (StdInt.nonneg n) right)) :=
+  @Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) (std_int_succ right)) (std_int_add (StdInt.nonneg n) (std_int_mul (StdInt.nonneg n) right))) (fun (right : StdInt) => @Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) (std_int_succ right)) (std_int_add (StdInt.nonneg n) (std_int_mul (StdInt.nonneg n) right))) => fun (right : StdInt) => @eq_calc3.{1} StdInt (std_int_add (std_int_succ right) (std_int_mul (StdInt.nonneg n) (std_int_succ right))) (std_int_add (std_int_succ right) (std_int_add (StdInt.nonneg n) (std_int_mul (StdInt.nonneg n) right))) (std_int_succ (std_int_add right (std_int_add (StdInt.nonneg n) (std_int_mul (StdInt.nonneg n) right)))) (std_int_succ (std_int_add (StdInt.nonneg n) (std_int_add right (std_int_mul (StdInt.nonneg n) right)))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_succ right) tail) (std_int_mul (StdInt.nonneg n) (std_int_succ right)) (std_int_add (StdInt.nonneg n) (std_int_mul (StdInt.nonneg n) right)) (ih right)) (std_int_add_succ_left_general right (std_int_add (StdInt.nonneg n) (std_int_mul (StdInt.nonneg n) right))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_succ value) (std_int_add right (std_int_add (StdInt.nonneg n) (std_int_mul (StdInt.nonneg n) right))) (std_int_add (StdInt.nonneg n) (std_int_add right (std_int_mul (StdInt.nonneg n) right))) (std_int_add_left_comm right (StdInt.nonneg n) (std_int_mul (StdInt.nonneg n) right))))
+
+theorem std_int_mul_succ_right_neg_succ_left :
+  forall (n : Nat), forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) (std_int_succ right)) (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right)) :=
+  @Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) (std_int_succ right)) (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right))) (fun (right : StdInt) => std_int_neg_succ right) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) (std_int_succ right)) (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right))) => fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_add (std_int_neg (std_int_succ right)) (std_int_mul (StdInt.neg_succ n) (std_int_succ right))) (std_int_add (std_int_neg (std_int_succ right)) (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right))) (std_int_pred (std_int_add (StdInt.neg_succ n) (std_int_add (std_int_neg right) (std_int_mul (StdInt.neg_succ n) right)))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_neg (std_int_succ right)) tail) (std_int_mul (StdInt.neg_succ n) (std_int_succ right)) (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right)) (ih right)) (@eq_calc3.{1} StdInt (std_int_add (std_int_neg (std_int_succ right)) (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right))) (std_int_add (std_int_pred (std_int_neg right)) (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right))) (std_int_pred (std_int_add (std_int_neg right) (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right)))) (std_int_pred (std_int_add (StdInt.neg_succ n) (std_int_add (std_int_neg right) (std_int_mul (StdInt.neg_succ n) right)))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (head : StdInt) => std_int_add head (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right))) (std_int_neg (std_int_succ right)) (std_int_pred (std_int_neg right)) (std_int_neg_succ right)) (std_int_add_pred_left_general (std_int_neg right) (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_pred value) (std_int_add (std_int_neg right) (std_int_add (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right))) (std_int_add (StdInt.neg_succ n) (std_int_add (std_int_neg right) (std_int_mul (StdInt.neg_succ n) right))) (std_int_add_left_comm (std_int_neg right) (StdInt.neg_succ n) (std_int_mul (StdInt.neg_succ n) right)))))
+
+theorem std_int_mul_succ_right :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_mul left (std_int_succ right)) (std_int_add left (std_int_mul left right)) :=
+  fun left => @StdInt.rec.{0} (fun (left : StdInt) => forall (right : StdInt), @Eq.{1} StdInt (std_int_mul left (std_int_succ right)) (std_int_add left (std_int_mul left right))) std_int_mul_succ_right_nonneg_left std_int_mul_succ_right_neg_succ_left left
+
+theorem std_int_mul_pred_right :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_mul left (std_int_pred right)) (std_int_add (std_int_neg left) (std_int_mul left right)) :=
+  fun left => fun right => @eq_trans.{1} StdInt (std_int_mul left (std_int_pred right)) (std_int_add (std_int_neg left) (std_int_add left (std_int_mul left (std_int_pred right)))) (std_int_add (std_int_neg left) (std_int_mul left right)) (@eq_symm.{1} StdInt (std_int_add (std_int_neg left) (std_int_add left (std_int_mul left (std_int_pred right)))) (std_int_mul left (std_int_pred right)) (std_int_add_neg_left_cancel left (std_int_mul left (std_int_pred right)))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_neg left) tail) (std_int_add left (std_int_mul left (std_int_pred right))) (std_int_mul left right) (@eq_trans.{1} StdInt (std_int_add left (std_int_mul left (std_int_pred right))) (std_int_mul left (std_int_succ (std_int_pred right))) (std_int_mul left right) (@eq_symm.{1} StdInt (std_int_mul left (std_int_succ (std_int_pred right))) (std_int_add left (std_int_mul left (std_int_pred right))) (std_int_mul_succ_right left (std_int_pred right))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_mul left tail) (std_int_succ (std_int_pred right)) right (std_int_succ_pred right))))
+
+theorem std_int_mul_succ_left :
+  forall (n : Nat), forall (value : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.nonneg (Nat.succ n)) value) (std_int_add value (std_int_mul (StdInt.nonneg n) value)) :=
+  fun n => fun value => @Eq.refl.{1} StdInt (std_int_add value (std_int_mul (StdInt.nonneg n) value))
+
+theorem std_int_mul_neg_one_left :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ Nat.zero) value) (std_int_neg value) :=
+  fun value => @Eq.refl.{1} StdInt (std_int_neg value)
+
+theorem std_int_mul_neg_succ_succ_left :
+  forall (n : Nat), forall (value : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ (Nat.succ n)) value) (std_int_add (std_int_neg value) (std_int_mul (StdInt.neg_succ n) value)) :=
+  fun n => fun value => @Eq.refl.{1} StdInt (std_int_add (std_int_neg value) (std_int_mul (StdInt.neg_succ n) value))
+
+theorem std_int_mul_neg_one_right :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_mul value (StdInt.neg_succ Nat.zero)) (std_int_neg value) :=
+  fun value => @StdInt.rec.{0} (fun (value : StdInt) => @Eq.{1} StdInt (std_int_mul value (StdInt.neg_succ Nat.zero)) (std_int_neg value)) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) (StdInt.neg_succ Nat.zero)) (std_int_neg (StdInt.nonneg n))) (@Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) (StdInt.neg_succ Nat.zero)) (std_int_neg (StdInt.nonneg n))) => @eq_trans.{1} StdInt (std_int_add (StdInt.neg_succ Nat.zero) (std_int_mul (StdInt.nonneg n) (StdInt.neg_succ Nat.zero))) (std_int_add (StdInt.neg_succ Nat.zero) (std_int_neg (StdInt.nonneg n))) (std_int_neg (StdInt.nonneg (Nat.succ n))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (StdInt.neg_succ Nat.zero) tail) (std_int_mul (StdInt.nonneg n) (StdInt.neg_succ Nat.zero)) (std_int_neg (StdInt.nonneg n)) ih) (@eq_symm.{1} StdInt (std_int_neg (StdInt.nonneg (Nat.succ n))) (std_int_add (StdInt.neg_succ Nat.zero) (std_int_neg (StdInt.nonneg n))) (std_int_neg_succ (StdInt.nonneg n))))) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) (StdInt.neg_succ Nat.zero)) (std_int_neg (StdInt.neg_succ n))) (@Eq.refl.{1} StdInt std_int_one) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) (StdInt.neg_succ Nat.zero)) (std_int_neg (StdInt.neg_succ n))) => @eq_trans.{1} StdInt (std_int_add (std_int_neg (StdInt.neg_succ Nat.zero)) (std_int_mul (StdInt.neg_succ n) (StdInt.neg_succ Nat.zero))) (std_int_add (std_int_neg (StdInt.neg_succ Nat.zero)) (std_int_neg (StdInt.neg_succ n))) (std_int_neg (StdInt.neg_succ (Nat.succ n))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_neg (StdInt.neg_succ Nat.zero)) tail) (std_int_mul (StdInt.neg_succ n) (StdInt.neg_succ Nat.zero)) (std_int_neg (StdInt.neg_succ n)) ih) (@eq_symm.{1} StdInt (std_int_neg (StdInt.neg_succ (Nat.succ n))) (std_int_add (std_int_neg (StdInt.neg_succ Nat.zero)) (std_int_neg (StdInt.neg_succ n))) (std_int_neg_pred (StdInt.neg_succ n))))) value
+
+theorem std_int_mul_comm :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_mul left right) (std_int_mul right left) :=
+  fun left => @StdInt.rec.{0} (fun (left : StdInt) => forall (right : StdInt), @Eq.{1} StdInt (std_int_mul left right) (std_int_mul right left)) (@Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) right) (std_int_mul right (StdInt.nonneg n))) (fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_mul std_int_zero right) std_int_zero (std_int_mul right std_int_zero) (std_int_mul_zero_left right) (@eq_symm.{1} StdInt (std_int_mul right std_int_zero) std_int_zero (std_int_mul_zero_right right))) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) right) (std_int_mul right (StdInt.nonneg n))) => fun (right : StdInt) => @eq_calc3.{1} StdInt (std_int_mul (StdInt.nonneg (Nat.succ n)) right) (std_int_add right (std_int_mul (StdInt.nonneg n) right)) (std_int_add right (std_int_mul right (StdInt.nonneg n))) (std_int_mul right (StdInt.nonneg (Nat.succ n))) (std_int_mul_succ_left n right) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add right tail) (std_int_mul (StdInt.nonneg n) right) (std_int_mul right (StdInt.nonneg n)) (ih right)) (@eq_symm.{1} StdInt (std_int_mul right (std_int_succ (StdInt.nonneg n))) (std_int_add right (std_int_mul right (StdInt.nonneg n))) (std_int_mul_succ_right right (StdInt.nonneg n))))) (@Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) right) (std_int_mul right (StdInt.neg_succ n))) (fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_mul (StdInt.neg_succ Nat.zero) right) (std_int_neg right) (std_int_mul right (StdInt.neg_succ Nat.zero)) (std_int_mul_neg_one_left right) (@eq_symm.{1} StdInt (std_int_mul right (StdInt.neg_succ Nat.zero)) (std_int_neg right) (std_int_mul_neg_one_right right))) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) right) (std_int_mul right (StdInt.neg_succ n))) => fun (right : StdInt) => @eq_calc3.{1} StdInt (std_int_mul (StdInt.neg_succ (Nat.succ n)) right) (std_int_add (std_int_neg right) (std_int_mul (StdInt.neg_succ n) right)) (std_int_add (std_int_neg right) (std_int_mul right (StdInt.neg_succ n))) (std_int_mul right (StdInt.neg_succ (Nat.succ n))) (std_int_mul_neg_succ_succ_left n right) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_neg right) tail) (std_int_mul (StdInt.neg_succ n) right) (std_int_mul right (StdInt.neg_succ n)) (ih right)) (@eq_symm.{1} StdInt (std_int_mul right (std_int_pred (StdInt.neg_succ n))) (std_int_add (std_int_neg right) (std_int_mul right (StdInt.neg_succ n))) (std_int_mul_pred_right right (StdInt.neg_succ n))))) left
+
+theorem std_int_mul_succ_left_general :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_succ left) right) (std_int_add right (std_int_mul left right)) :=
+  fun left => fun right => @eq_calc3.{1} StdInt (std_int_mul (std_int_succ left) right) (std_int_mul right (std_int_succ left)) (std_int_add right (std_int_mul right left)) (std_int_add right (std_int_mul left right)) (std_int_mul_comm (std_int_succ left) right) (std_int_mul_succ_right right left) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add right tail) (std_int_mul right left) (std_int_mul left right) (std_int_mul_comm right left))
+
+theorem std_int_mul_pred_left_general :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_pred left) right) (std_int_add (std_int_neg right) (std_int_mul left right)) :=
+  fun left => fun right => @eq_calc3.{1} StdInt (std_int_mul (std_int_pred left) right) (std_int_mul right (std_int_pred left)) (std_int_add (std_int_neg right) (std_int_mul right left)) (std_int_add (std_int_neg right) (std_int_mul left right)) (std_int_mul_comm (std_int_pred left) right) (std_int_mul_pred_right right left) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_neg right) tail) (std_int_mul right left) (std_int_mul left right) (std_int_mul_comm right left))
+
+theorem std_int_mul_one_left :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_mul std_int_one value) value :=
+  fun value => std_int_add_zero_right value
+
+theorem std_int_mul_one_right :
+  forall (value : StdInt), @Eq.{1} StdInt (std_int_mul value std_int_one) value :=
+  fun value => @StdInt.rec.{0} (fun (value : StdInt) => @Eq.{1} StdInt (std_int_mul value std_int_one) value) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) std_int_one) (StdInt.nonneg n)) (@Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) std_int_one) (StdInt.nonneg n)) => @Eq.rec.{1,0} StdInt (std_int_mul (StdInt.nonneg n) std_int_one) (fun (tail : StdInt) => fun (h : @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) std_int_one) tail) => @Eq.{1} StdInt (std_int_add std_int_one (std_int_mul (StdInt.nonneg n) std_int_one)) (std_int_add std_int_one tail)) (@Eq.refl.{1} StdInt (std_int_add std_int_one (std_int_mul (StdInt.nonneg n) std_int_one))) (StdInt.nonneg n) ih)) (@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) std_int_one) (StdInt.neg_succ n)) (@Eq.refl.{1} StdInt (StdInt.neg_succ Nat.zero)) (fun (n : Nat) => fun (ih : @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) std_int_one) (StdInt.neg_succ n)) => @Eq.rec.{1,0} StdInt (std_int_mul (StdInt.neg_succ n) std_int_one) (fun (tail : StdInt) => fun (h : @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) std_int_one) tail) => @Eq.{1} StdInt (std_int_add (std_int_neg std_int_one) (std_int_mul (StdInt.neg_succ n) std_int_one)) (std_int_add (std_int_neg std_int_one) tail)) (@Eq.refl.{1} StdInt (std_int_add (std_int_neg std_int_one) (std_int_mul (StdInt.neg_succ n) std_int_one))) (StdInt.neg_succ n) ih)) value
+
+theorem std_int_mul_neg_nonneg_succ_left :
+  forall (n : Nat), forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) right) (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right)) :=
+  @Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) right) (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right))) (fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_mul (StdInt.neg_succ Nat.zero) right) (std_int_neg right) (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ Nat.zero)) right)) (std_int_mul_neg_one_left right) (@eq_symm.{1} StdInt (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ Nat.zero)) right)) (std_int_neg right) (@eq_congr_arg.{1,1} StdInt StdInt std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ Nat.zero)) right) right (std_int_mul_one_left right)))) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) right) (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right))) => fun (right : StdInt) => @eq_calc3.{1} StdInt (std_int_mul (StdInt.neg_succ (Nat.succ n)) right) (std_int_add (std_int_neg right) (std_int_mul (StdInt.neg_succ n) right)) (std_int_add (std_int_neg right) (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right))) (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ (Nat.succ n))) right)) (std_int_mul_neg_succ_succ_left n right) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_neg right) tail) (std_int_mul (StdInt.neg_succ n) right) (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right)) (ih right)) (@eq_symm.{1} StdInt (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ (Nat.succ n))) right)) (std_int_add (std_int_neg right) (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right))) (std_int_neg_add right (std_int_mul (StdInt.nonneg (Nat.succ n)) right))))
+
+theorem std_int_mul_neg_left :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_neg left) right) (std_int_neg (std_int_mul left right)) :=
+  fun left => @StdInt.rec.{0} (fun (left : StdInt) => forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_neg left) right) (std_int_neg (std_int_mul left right))) (@Nat.rec.{0} (fun (n : Nat) => forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_neg (StdInt.nonneg n)) right) (std_int_neg (std_int_mul (StdInt.nonneg n) right))) (fun (right : StdInt) => @Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : forall (right : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_neg (StdInt.nonneg n)) right) (std_int_neg (std_int_mul (StdInt.nonneg n) right))) => fun (right : StdInt) => std_int_mul_neg_nonneg_succ_left n right)) (fun (n : Nat) => fun (right : StdInt) => @eq_trans.{1} StdInt (std_int_mul (StdInt.nonneg (Nat.succ n)) right) (std_int_neg (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right))) (std_int_neg (std_int_mul (StdInt.neg_succ n) right)) (@eq_symm.{1} StdInt (std_int_neg (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right))) (std_int_mul (StdInt.nonneg (Nat.succ n)) right) (std_int_neg_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right))) (@eq_symm.{1} StdInt (std_int_neg (std_int_mul (StdInt.neg_succ n) right)) (std_int_neg (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right))) (@eq_congr_arg.{1,1} StdInt StdInt std_int_neg (std_int_mul (StdInt.neg_succ n) right) (std_int_neg (std_int_mul (StdInt.nonneg (Nat.succ n)) right)) (std_int_mul_neg_nonneg_succ_left n right)))) left
+
+theorem std_int_mul_neg_right :
+  forall (left : StdInt), forall (right : StdInt), @Eq.{1} StdInt (std_int_mul left (std_int_neg right)) (std_int_neg (std_int_mul left right)) :=
+  fun left => fun right => @eq_calc3.{1} StdInt (std_int_mul left (std_int_neg right)) (std_int_mul (std_int_neg right) left) (std_int_neg (std_int_mul right left)) (std_int_neg (std_int_mul left right)) (std_int_mul_comm left (std_int_neg right)) (std_int_mul_neg_left right left) (@eq_congr_arg.{1,1} StdInt StdInt std_int_neg (std_int_mul right left) (std_int_mul left right) (std_int_mul_comm right left))
+
+theorem std_int_mul_add_right :
+  forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul a (std_int_add b c)) (std_int_add (std_int_mul a b) (std_int_mul a c)) :=
+  fun a => @StdInt.rec.{0} (fun (a : StdInt) => forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul a (std_int_add b c)) (std_int_add (std_int_mul a b) (std_int_mul a c))) (@Nat.rec.{0} (fun (n : Nat) => forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) (std_int_add b c)) (std_int_add (std_int_mul (StdInt.nonneg n) b) (std_int_mul (StdInt.nonneg n) c))) (fun (b : StdInt) => fun (c : StdInt) => @Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.nonneg n) (std_int_add b c)) (std_int_add (std_int_mul (StdInt.nonneg n) b) (std_int_mul (StdInt.nonneg n) c))) => fun (b : StdInt) => fun (c : StdInt) => @eq_calc3.{1} StdInt (std_int_add (std_int_add b c) (std_int_mul (StdInt.nonneg n) (std_int_add b c))) (std_int_add (std_int_add b c) (std_int_add (std_int_mul (StdInt.nonneg n) b) (std_int_mul (StdInt.nonneg n) c))) (std_int_add (std_int_add b (std_int_mul (StdInt.nonneg n) b)) (std_int_add c (std_int_mul (StdInt.nonneg n) c))) (std_int_add (std_int_mul (StdInt.nonneg (Nat.succ n)) b) (std_int_mul (StdInt.nonneg (Nat.succ n)) c)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_add b c) tail) (std_int_mul (StdInt.nonneg n) (std_int_add b c)) (std_int_add (std_int_mul (StdInt.nonneg n) b) (std_int_mul (StdInt.nonneg n) c)) (ih b c)) (std_int_add_pair_reassoc b c (std_int_mul (StdInt.nonneg n) b) (std_int_mul (StdInt.nonneg n) c)) (@Eq.refl.{1} StdInt (std_int_add (std_int_add b (std_int_mul (StdInt.nonneg n) b)) (std_int_add c (std_int_mul (StdInt.nonneg n) c)))))) (@Nat.rec.{0} (fun (n : Nat) => forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) (std_int_add b c)) (std_int_add (std_int_mul (StdInt.neg_succ n) b) (std_int_mul (StdInt.neg_succ n) c))) (fun (b : StdInt) => fun (c : StdInt) => std_int_neg_add b c) (fun (n : Nat) => fun (ih : forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (StdInt.neg_succ n) (std_int_add b c)) (std_int_add (std_int_mul (StdInt.neg_succ n) b) (std_int_mul (StdInt.neg_succ n) c))) => fun (b : StdInt) => fun (c : StdInt) => @eq_calc3.{1} StdInt (std_int_add (std_int_neg (std_int_add b c)) (std_int_mul (StdInt.neg_succ n) (std_int_add b c))) (std_int_add (std_int_add (std_int_neg b) (std_int_neg c)) (std_int_mul (StdInt.neg_succ n) (std_int_add b c))) (std_int_add (std_int_add (std_int_neg b) (std_int_neg c)) (std_int_add (std_int_mul (StdInt.neg_succ n) b) (std_int_mul (StdInt.neg_succ n) c))) (std_int_add (std_int_mul (StdInt.neg_succ (Nat.succ n)) b) (std_int_mul (StdInt.neg_succ (Nat.succ n)) c)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (head : StdInt) => std_int_add head (std_int_mul (StdInt.neg_succ n) (std_int_add b c))) (std_int_neg (std_int_add b c)) (std_int_add (std_int_neg b) (std_int_neg c)) (std_int_neg_add b c)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_add (std_int_neg b) (std_int_neg c)) tail) (std_int_mul (StdInt.neg_succ n) (std_int_add b c)) (std_int_add (std_int_mul (StdInt.neg_succ n) b) (std_int_mul (StdInt.neg_succ n) c)) (ih b c)) (std_int_add_pair_reassoc (std_int_neg b) (std_int_neg c) (std_int_mul (StdInt.neg_succ n) b) (std_int_mul (StdInt.neg_succ n) c)))) a
+
+theorem std_int_mul_add_left :
+  forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_add a b) c) (std_int_add (std_int_mul a c) (std_int_mul b c)) :=
+  fun a => fun b => fun c => @eq_calc3.{1} StdInt (std_int_mul (std_int_add a b) c) (std_int_mul c (std_int_add a b)) (std_int_add (std_int_mul c a) (std_int_mul c b)) (std_int_add (std_int_mul a c) (std_int_mul b c)) (std_int_mul_comm (std_int_add a b) c) (std_int_mul_add_right c a b) (@eq_trans.{1} StdInt (std_int_add (std_int_mul c a) (std_int_mul c b)) (std_int_add (std_int_mul a c) (std_int_mul c b)) (std_int_add (std_int_mul a c) (std_int_mul b c)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (head : StdInt) => std_int_add head (std_int_mul c b)) (std_int_mul c a) (std_int_mul a c) (std_int_mul_comm c a)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_mul a c) tail) (std_int_mul c b) (std_int_mul b c) (std_int_mul_comm c b)))
+
+theorem std_int_mul_sub_right :
+  forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul a (std_int_sub b c)) (std_int_sub (std_int_mul a b) (std_int_mul a c)) :=
+  fun a => fun b => fun c => @eq_calc3.{1} StdInt (std_int_mul a (std_int_sub b c)) (std_int_add (std_int_mul a b) (std_int_mul a (std_int_neg c))) (std_int_add (std_int_mul a b) (std_int_neg (std_int_mul a c))) (std_int_sub (std_int_mul a b) (std_int_mul a c)) (std_int_mul_add_right a b (std_int_neg c)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_mul a b) tail) (std_int_mul a (std_int_neg c)) (std_int_neg (std_int_mul a c)) (std_int_mul_neg_right a c)) (@Eq.refl.{1} StdInt (std_int_add (std_int_mul a b) (std_int_neg (std_int_mul a c))))
+
+theorem std_int_mul_sub_left :
+  forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_sub a b) c) (std_int_sub (std_int_mul a c) (std_int_mul b c)) :=
+  fun a => fun b => fun c => @eq_calc3.{1} StdInt (std_int_mul (std_int_sub a b) c) (std_int_add (std_int_mul a c) (std_int_mul (std_int_neg b) c)) (std_int_add (std_int_mul a c) (std_int_neg (std_int_mul b c))) (std_int_sub (std_int_mul a c) (std_int_mul b c)) (std_int_mul_add_left a (std_int_neg b) c) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_mul a c) tail) (std_int_mul (std_int_neg b) c) (std_int_neg (std_int_mul b c)) (std_int_mul_neg_left b c)) (@Eq.refl.{1} StdInt (std_int_add (std_int_mul a c) (std_int_neg (std_int_mul b c))))
+
+theorem std_int_ring_normalize_add_mul3 :
+  forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add (std_int_mul a b) (std_int_mul b c)) (std_int_mul a c)) (std_int_add (std_int_add (std_int_mul a b) (std_int_mul a c)) (std_int_mul b c)) :=
+  fun a => fun b => fun c => std_int_add_right_comm (std_int_mul a b) (std_int_mul b c) (std_int_mul a c)
+
+theorem std_int_mul_assoc :
+  forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_mul a b) c) (std_int_mul a (std_int_mul b c)) :=
+  fun a => @StdInt.rec.{0} (fun (a : StdInt) => forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_mul a b) c) (std_int_mul a (std_int_mul b c))) (@Nat.rec.{0} (fun (n : Nat) => forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_mul (StdInt.nonneg n) b) c) (std_int_mul (StdInt.nonneg n) (std_int_mul b c))) (fun (b : StdInt) => fun (c : StdInt) => @Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_mul (StdInt.nonneg n) b) c) (std_int_mul (StdInt.nonneg n) (std_int_mul b c))) => fun (b : StdInt) => fun (c : StdInt) => @eq_trans.{1} StdInt (std_int_mul (std_int_add b (std_int_mul (StdInt.nonneg n) b)) c) (std_int_add (std_int_mul b c) (std_int_mul (std_int_mul (StdInt.nonneg n) b) c)) (std_int_add (std_int_mul b c) (std_int_mul (StdInt.nonneg n) (std_int_mul b c))) (std_int_mul_add_left b (std_int_mul (StdInt.nonneg n) b) c) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_mul b c) tail) (std_int_mul (std_int_mul (StdInt.nonneg n) b) c) (std_int_mul (StdInt.nonneg n) (std_int_mul b c)) (ih b c)))) (@Nat.rec.{0} (fun (n : Nat) => forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_mul (StdInt.neg_succ n) b) c) (std_int_mul (StdInt.neg_succ n) (std_int_mul b c))) (fun (b : StdInt) => fun (c : StdInt) => std_int_mul_neg_left b c) (fun (n : Nat) => fun (ih : forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_mul (StdInt.neg_succ n) b) c) (std_int_mul (StdInt.neg_succ n) (std_int_mul b c))) => fun (b : StdInt) => fun (c : StdInt) => @eq_calc3.{1} StdInt (std_int_mul (std_int_add (std_int_neg b) (std_int_mul (StdInt.neg_succ n) b)) c) (std_int_add (std_int_mul (std_int_neg b) c) (std_int_mul (std_int_mul (StdInt.neg_succ n) b) c)) (std_int_add (std_int_neg (std_int_mul b c)) (std_int_mul (std_int_mul (StdInt.neg_succ n) b) c)) (std_int_add (std_int_neg (std_int_mul b c)) (std_int_mul (StdInt.neg_succ n) (std_int_mul b c))) (std_int_mul_add_left (std_int_neg b) (std_int_mul (StdInt.neg_succ n) b) c) (@eq_congr_arg.{1,1} StdInt StdInt (fun (head : StdInt) => std_int_add head (std_int_mul (std_int_mul (StdInt.neg_succ n) b) c)) (std_int_mul (std_int_neg b) c) (std_int_neg (std_int_mul b c)) (std_int_mul_neg_left b c)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_add (std_int_neg (std_int_mul b c)) tail) (std_int_mul (std_int_mul (StdInt.neg_succ n) b) c) (std_int_mul (StdInt.neg_succ n) (std_int_mul b c)) (ih b c)))) a
+
+theorem std_int_pow_zero :
+  forall (base : StdInt), @Eq.{1} StdInt (std_int_pow base Nat.zero) std_int_one :=
+  fun base => @Eq.refl.{1} StdInt std_int_one
+
+theorem std_int_pow_succ :
+  forall (base : StdInt), forall (n : Nat), @Eq.{1} StdInt (std_int_pow base (Nat.succ n)) (std_int_mul base (std_int_pow base n)) :=
+  fun base => fun n => @Eq.refl.{1} StdInt (std_int_mul base (std_int_pow base n))
+
+theorem std_int_pow_add :
+  forall (base : StdInt), forall (n : Nat), forall (m : Nat), @Eq.{1} StdInt (std_int_pow base (std_nat_add n m)) (std_int_mul (std_int_pow base n) (std_int_pow base m)) :=
+  fun base => @Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} StdInt (std_int_pow base (std_nat_add n m)) (std_int_mul (std_int_pow base n) (std_int_pow base m))) (fun (m : Nat) => @eq_symm.{1} StdInt (std_int_mul std_int_one (std_int_pow base m)) (std_int_pow base m) (std_int_mul_one_left (std_int_pow base m))) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} StdInt (std_int_pow base (std_nat_add n m)) (std_int_mul (std_int_pow base n) (std_int_pow base m))) => fun (m : Nat) => @eq_trans.{1} StdInt (std_int_mul base (std_int_pow base (std_nat_add n m))) (std_int_mul base (std_int_mul (std_int_pow base n) (std_int_pow base m))) (std_int_mul (std_int_mul base (std_int_pow base n)) (std_int_pow base m)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_mul base tail) (std_int_pow base (std_nat_add n m)) (std_int_mul (std_int_pow base n) (std_int_pow base m)) (ih m)) (@eq_symm.{1} StdInt (std_int_mul (std_int_mul base (std_int_pow base n)) (std_int_pow base m)) (std_int_mul base (std_int_mul (std_int_pow base n) (std_int_pow base m))) (std_int_mul_assoc base (std_int_pow base n) (std_int_pow base m))))
+
+theorem std_int_pow_mul :
+  forall (base : StdInt), forall (n : Nat), forall (m : Nat), @Eq.{1} StdInt (std_int_pow base (std_nat_mul n m)) (std_int_pow (std_int_pow base n) m) :=
+  fun base => fun n => @Nat.rec.{0} (fun (m : Nat) => @Eq.{1} StdInt (std_int_pow base (std_nat_mul n m)) (std_int_pow (std_int_pow base n) m)) (@eq_trans.{1} StdInt (std_int_pow base (std_nat_mul n Nat.zero)) (std_int_pow base Nat.zero) std_int_one (@eq_congr_arg.{1,1} Nat StdInt (fun (exponent : Nat) => std_int_pow base exponent) (std_nat_mul n Nat.zero) Nat.zero (std_nat_mul_zero_right n)) (std_int_pow_zero base)) (fun (m : Nat) => fun (ih : @Eq.{1} StdInt (std_int_pow base (std_nat_mul n m)) (std_int_pow (std_int_pow base n) m)) => @eq_calc3.{1} StdInt (std_int_pow base (std_nat_mul n (Nat.succ m))) (std_int_pow base (std_nat_add n (std_nat_mul n m))) (std_int_mul (std_int_pow base n) (std_int_pow base (std_nat_mul n m))) (std_int_mul (std_int_pow base n) (std_int_pow (std_int_pow base n) m)) (@eq_congr_arg.{1,1} Nat StdInt (fun (exponent : Nat) => std_int_pow base exponent) (std_nat_mul n (Nat.succ m)) (std_nat_add n (std_nat_mul n m)) (std_nat_mul_succ_right n m)) (std_int_pow_add base n (std_nat_mul n m)) (@eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_mul (std_int_pow base n) tail) (std_int_pow base (std_nat_mul n m)) (std_int_pow (std_int_pow base n) m) ih))
+
+theorem std_int_pow_mul_commuted :
+  forall (base : StdInt), forall (n : Nat), forall (m : Nat), @Eq.{1} StdInt (std_int_pow base (std_nat_mul n m)) (std_int_pow (std_int_pow base m) n) :=
+  fun base => fun n => fun m => @eq_trans.{1} StdInt (std_int_pow base (std_nat_mul n m)) (std_int_pow base (std_nat_mul m n)) (std_int_pow (std_int_pow base m) n) (@eq_congr_arg.{1,1} Nat StdInt (fun (exponent : Nat) => std_int_pow base exponent) (std_nat_mul n m) (std_nat_mul m n) (std_nat_mul_comm n m)) (std_int_pow_mul base m n)
+
+theorem std_int_pow_one :
+  forall (base : StdInt), @Eq.{1} StdInt (std_int_pow base (Nat.succ Nat.zero)) base :=
+  fun base => std_int_mul_one_right base
+
+theorem std_int_pow_two :
+  forall (base : StdInt), @Eq.{1} StdInt (std_int_pow base (Nat.succ (Nat.succ Nat.zero))) (std_int_mul base base) :=
+  fun base => @eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_mul base tail) (std_int_mul base std_int_one) base (std_int_mul_one_right base)
+
+theorem std_int_pow_three :
+  forall (base : StdInt), @Eq.{1} StdInt (std_int_pow base (Nat.succ (Nat.succ (Nat.succ Nat.zero)))) (std_int_mul base (std_int_mul base base)) :=
+  fun base => @eq_congr_arg.{1,1} StdInt StdInt (fun (tail : StdInt) => std_int_mul base tail) (std_int_pow base (Nat.succ (Nat.succ Nat.zero))) (std_int_mul base base) (std_int_pow_two base)
+
+theorem std_int_of_nat_add :
+  forall (n : Nat), forall (m : Nat), @Eq.{1} StdInt (std_int_add (std_int_of_nat n) (std_int_of_nat m)) (std_int_of_nat (std_nat_add n m)) :=
+  @Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} StdInt (std_int_add (std_int_of_nat n) (std_int_of_nat m)) (std_int_of_nat (std_nat_add n m))) (fun (m : Nat) => @Eq.refl.{1} StdInt (std_int_of_nat m)) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} StdInt (std_int_add (std_int_of_nat n) (std_int_of_nat m)) (std_int_of_nat (std_nat_add n m))) => fun (m : Nat) => @Eq.rec.{1,0} StdInt (std_int_add (std_int_of_nat n) (std_int_of_nat m)) (fun (value : StdInt) => fun (h : @Eq.{1} StdInt (std_int_add (std_int_of_nat n) (std_int_of_nat m)) value) => @Eq.{1} StdInt (std_int_succ (std_int_add (std_int_of_nat n) (std_int_of_nat m))) (std_int_succ value)) (@Eq.refl.{1} StdInt (std_int_succ (std_int_add (std_int_of_nat n) (std_int_of_nat m)))) (std_int_of_nat (std_nat_add n m)) (ih m))
+
+theorem std_int_of_nat_mul :
+  forall (n : Nat), forall (m : Nat), @Eq.{1} StdInt (std_int_mul (std_int_of_nat n) (std_int_of_nat m)) (std_int_of_nat (std_nat_mul n m)) :=
+  @Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} StdInt (std_int_mul (std_int_of_nat n) (std_int_of_nat m)) (std_int_of_nat (std_nat_mul n m))) (fun (m : Nat) => @Eq.refl.{1} StdInt std_int_zero) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} StdInt (std_int_mul (std_int_of_nat n) (std_int_of_nat m)) (std_int_of_nat (std_nat_mul n m))) => fun (m : Nat) => @eq_trans.{1} StdInt (std_int_add (std_int_of_nat m) (std_int_mul (std_int_of_nat n) (std_int_of_nat m))) (std_int_add (std_int_of_nat m) (std_int_of_nat (std_nat_mul n m))) (std_int_of_nat (std_nat_add m (std_nat_mul n m))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_add (std_int_of_nat m) value) (std_int_mul (std_int_of_nat n) (std_int_of_nat m)) (std_int_of_nat (std_nat_mul n m)) (ih m)) (std_int_of_nat_add m (std_nat_mul n m)))
+
+theorem std_int_of_nat_pow :
+  forall (base : Nat), forall (exponent : Nat), @Eq.{1} StdInt (std_int_pow (std_int_of_nat base) exponent) (std_int_of_nat (std_nat_pow base exponent)) :=
+  fun (base : Nat) => @Nat.rec.{0} (fun (exponent : Nat) => @Eq.{1} StdInt (std_int_pow (std_int_of_nat base) exponent) (std_int_of_nat (std_nat_pow base exponent))) (@Eq.refl.{1} StdInt std_int_one) (fun (exponent : Nat) => fun (ih : @Eq.{1} StdInt (std_int_pow (std_int_of_nat base) exponent) (std_int_of_nat (std_nat_pow base exponent))) => @eq_trans.{1} StdInt (std_int_mul (std_int_of_nat base) (std_int_pow (std_int_of_nat base) exponent)) (std_int_mul (std_int_of_nat base) (std_int_of_nat (std_nat_pow base exponent))) (std_int_of_nat (std_nat_mul base (std_nat_pow base exponent))) (@eq_congr_arg.{1,1} StdInt StdInt (fun (value : StdInt) => std_int_mul (std_int_of_nat base) value) (std_int_pow (std_int_of_nat base) exponent) (std_int_of_nat (std_nat_pow base exponent)) ih) (std_int_of_nat_mul base (std_nat_pow base exponent)))
+
+theorem std_int_positive_nonneg_succ :
+  forall (n : Nat), StdIntPositive (StdInt.nonneg (Nat.succ n)) :=
+  fun n => StdIntPositive.positive_nonneg_succ n
+
+theorem std_int_nonzero_nonneg_succ :
+  forall (n : Nat), StdIntNonzero (StdInt.nonneg (Nat.succ n)) :=
+  fun n => StdIntNonzero.nonzero_nonneg_succ n
+
+theorem std_int_nonzero_neg_succ :
+  forall (n : Nat), StdIntNonzero (StdInt.neg_succ n) :=
+  fun n => StdIntNonzero.nonzero_neg_succ n
+
+theorem std_int_positive_nonzero :
+  forall (value : StdInt), StdIntPositive value -> StdIntNonzero value :=
+  fun value => fun positive => @StdIntPositive.rec (fun (value : StdInt) => fun (positive : StdIntPositive value) => StdIntNonzero value) (fun (n : Nat) => StdIntNonzero.nonzero_nonneg_succ n) value positive
+
+theorem std_int_add_positive :
+  forall (left : StdInt), forall (right : StdInt), StdIntPositive left -> StdIntPositive right -> StdIntPositive (std_int_add left right) :=
+  fun left => fun right => fun positive_left => fun positive_right => @StdIntPositive.rec (fun (left : StdInt) => fun (positive_left : StdIntPositive left) => forall (right : StdInt), StdIntPositive right -> StdIntPositive (std_int_add left right)) (fun (n : Nat) => fun (right : StdInt) => fun (positive_right : StdIntPositive right) => @StdIntPositive.rec (fun (right : StdInt) => fun (positive_right : StdIntPositive right) => StdIntPositive (std_int_add (StdInt.nonneg (Nat.succ n)) right)) (fun (m : Nat) => @eq_subst.{1} StdInt StdIntPositive (std_int_of_nat (std_nat_add (Nat.succ n) (Nat.succ m))) (std_int_add (std_int_of_nat (Nat.succ n)) (std_int_of_nat (Nat.succ m))) (@eq_symm.{1} StdInt (std_int_add (std_int_of_nat (Nat.succ n)) (std_int_of_nat (Nat.succ m))) (std_int_of_nat (std_nat_add (Nat.succ n) (Nat.succ m))) (std_int_of_nat_add (Nat.succ n) (Nat.succ m))) (std_int_of_nat_positive (std_nat_add (Nat.succ n) (Nat.succ m)) (std_nat_add_positive_left (Nat.succ n) (Nat.succ m) (std_nat_positive_succ n)))) right positive_right) left positive_left right positive_right
+
+theorem std_int_mul_positive :
+  forall (left : StdInt), forall (right : StdInt), StdIntPositive left -> StdIntPositive right -> StdIntPositive (std_int_mul left right) :=
+  fun left => fun right => fun positive_left => fun positive_right => @StdIntPositive.rec (fun (left : StdInt) => fun (positive_left : StdIntPositive left) => forall (right : StdInt), StdIntPositive right -> StdIntPositive (std_int_mul left right)) (fun (n : Nat) => fun (right : StdInt) => fun (positive_right : StdIntPositive right) => @StdIntPositive.rec (fun (right : StdInt) => fun (positive_right : StdIntPositive right) => StdIntPositive (std_int_mul (StdInt.nonneg (Nat.succ n)) right)) (fun (m : Nat) => @eq_subst.{1} StdInt StdIntPositive (std_int_of_nat (std_nat_mul (Nat.succ n) (Nat.succ m))) (std_int_mul (std_int_of_nat (Nat.succ n)) (std_int_of_nat (Nat.succ m))) (@eq_symm.{1} StdInt (std_int_mul (std_int_of_nat (Nat.succ n)) (std_int_of_nat (Nat.succ m))) (std_int_of_nat (std_nat_mul (Nat.succ n) (Nat.succ m))) (std_int_of_nat_mul (Nat.succ n) (Nat.succ m))) (std_int_of_nat_positive (std_nat_mul (Nat.succ n) (Nat.succ m)) (std_nat_mul_positive (Nat.succ n) (Nat.succ m) (std_nat_positive_succ n) (std_nat_positive_succ m)))) right positive_right) left positive_left right positive_right
+
+theorem std_int_pow_positive :
+  forall (base : StdInt), forall (exponent : Nat), StdIntPositive base -> StdIntPositive (std_int_pow base exponent) :=
+  fun base => @Nat.rec.{0} (fun (exponent : Nat) => StdIntPositive base -> StdIntPositive (std_int_pow base exponent)) (fun (positive_base : StdIntPositive base) => std_int_one_positive) (fun (exponent : Nat) => fun (ih : StdIntPositive base -> StdIntPositive (std_int_pow base exponent)) => fun (positive_base : StdIntPositive base) => std_int_mul_positive base (std_int_pow base exponent) positive_base (ih positive_base))
+
+theorem std_int_pow_nonzero :
+  forall (base : StdInt), forall (exponent : Nat), StdIntPositive base -> StdIntNonzero (std_int_pow base exponent) :=
+  fun base => fun exponent => fun positive_base => std_int_positive_nonzero (std_int_pow base exponent) (std_int_pow_positive base exponent positive_base)
+
+theorem std_int_pow_succ_base_positive :
+  forall (base : Nat), forall (exponent : Nat), StdIntPositive (std_int_pow (StdInt.nonneg (Nat.succ base)) exponent) :=
+  fun base => fun exponent => std_int_pow_positive (StdInt.nonneg (Nat.succ base)) exponent (std_int_positive_nonneg_succ base)
+
+theorem std_int_pow_succ_base_nonzero :
+  forall (base : Nat), forall (exponent : Nat), StdIntNonzero (std_int_pow (StdInt.nonneg (Nat.succ base)) exponent) :=
+  fun base => fun exponent => std_int_pow_nonzero (StdInt.nonneg (Nat.succ base)) exponent (std_int_positive_nonneg_succ base)
+
+theorem std_int_add_pows_positive :
+  forall (left : StdInt), forall (right : StdInt), forall (exponent : Nat), StdIntPositive left -> StdIntPositive right -> StdIntPositive (std_int_add (std_int_pow left exponent) (std_int_pow right exponent)) :=
+  fun left => fun right => fun exponent => fun positive_left => fun positive_right => std_int_add_positive (std_int_pow left exponent) (std_int_pow right exponent) (std_int_pow_positive left exponent positive_left) (std_int_pow_positive right exponent positive_right)
+
+theorem std_int_add_pows_nonzero :
+  forall (left : StdInt), forall (right : StdInt), forall (exponent : Nat), StdIntPositive left -> StdIntPositive right -> StdIntNonzero (std_int_add (std_int_pow left exponent) (std_int_pow right exponent)) :=
+  fun left => fun right => fun exponent => fun positive_left => fun positive_right => std_int_positive_nonzero (std_int_add (std_int_pow left exponent) (std_int_pow right exponent)) (std_int_add_pows_positive left right exponent positive_left positive_right)
+
+theorem std_int_mul_pows_positive :
+  forall (left : StdInt), forall (right : StdInt), forall (exponent : Nat), StdIntPositive left -> StdIntPositive right -> StdIntPositive (std_int_mul (std_int_pow left exponent) (std_int_pow right exponent)) :=
+  fun left => fun right => fun exponent => fun positive_left => fun positive_right => std_int_mul_positive (std_int_pow left exponent) (std_int_pow right exponent) (std_int_pow_positive left exponent positive_left) (std_int_pow_positive right exponent positive_right)
+
+theorem std_int_mul_pows_nonzero :
+  forall (left : StdInt), forall (right : StdInt), forall (exponent : Nat), StdIntPositive left -> StdIntPositive right -> StdIntNonzero (std_int_mul (std_int_pow left exponent) (std_int_pow right exponent)) :=
+  fun left => fun right => fun exponent => fun positive_left => fun positive_right => std_int_positive_nonzero (std_int_mul (std_int_pow left exponent) (std_int_pow right exponent)) (std_int_mul_pows_positive left right exponent positive_left positive_right)
+
+theorem std_int_mul_three_positive :
+  forall (left : StdInt), forall (middle : StdInt), forall (right : StdInt), StdIntPositive left -> StdIntPositive middle -> StdIntPositive right -> StdIntPositive (std_int_mul (std_int_mul left middle) right) :=
+  fun left => fun middle => fun right => fun positive_left => fun positive_middle => fun positive_right => std_int_mul_positive (std_int_mul left middle) right (std_int_mul_positive left middle positive_left positive_middle) positive_right
+
+theorem std_int_mul_three_nonzero :
+  forall (left : StdInt), forall (middle : StdInt), forall (right : StdInt), StdIntPositive left -> StdIntPositive middle -> StdIntPositive right -> StdIntNonzero (std_int_mul (std_int_mul left middle) right) :=
+  fun left => fun middle => fun right => fun positive_left => fun positive_middle => fun positive_right => std_int_positive_nonzero (std_int_mul (std_int_mul left middle) right) (std_int_mul_three_positive left middle right positive_left positive_middle positive_right)
+
+theorem std_int_mul_three_pows_positive :
+  forall (left : StdInt), forall (middle : StdInt), forall (right : StdInt), forall (exponent : Nat), StdIntPositive left -> StdIntPositive middle -> StdIntPositive right -> StdIntPositive (std_int_mul (std_int_mul (std_int_pow left exponent) (std_int_pow middle exponent)) (std_int_pow right exponent)) :=
+  fun left => fun middle => fun right => fun exponent => fun positive_left => fun positive_middle => fun positive_right => std_int_mul_three_positive (std_int_pow left exponent) (std_int_pow middle exponent) (std_int_pow right exponent) (std_int_pow_positive left exponent positive_left) (std_int_pow_positive middle exponent positive_middle) (std_int_pow_positive right exponent positive_right)
+
+theorem std_int_mul_three_pows_nonzero :
+  forall (left : StdInt), forall (middle : StdInt), forall (right : StdInt), forall (exponent : Nat), StdIntPositive left -> StdIntPositive middle -> StdIntPositive right -> StdIntNonzero (std_int_mul (std_int_mul (std_int_pow left exponent) (std_int_pow middle exponent)) (std_int_pow right exponent)) :=
+  fun left => fun middle => fun right => fun exponent => fun positive_left => fun positive_middle => fun positive_right => std_int_positive_nonzero (std_int_mul (std_int_mul (std_int_pow left exponent) (std_int_pow middle exponent)) (std_int_pow right exponent)) (std_int_mul_three_pows_positive left middle right exponent positive_left positive_middle positive_right)
+
+theorem std_int_ring_law_args :
+  @RingLawArgs.{1} StdInt std_int_zero std_int_one std_int_add std_int_neg std_int_sub std_int_mul :=
+  fun (P : Prop) => fun (mk : forall (sub_eq_add_neg_law : forall (a : StdInt), forall (b : StdInt), @Eq.{1} StdInt (std_int_sub a b) (std_int_add a (std_int_neg b))), forall (add_assoc_law : forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add a b) c) (std_int_add a (std_int_add b c))), forall (add_comm_law : forall (a : StdInt), forall (b : StdInt), @Eq.{1} StdInt (std_int_add a b) (std_int_add b a)), forall (add_zero_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_add a std_int_zero) a), forall (zero_add_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_add std_int_zero a) a), forall (neg_add_cancel_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_add (std_int_neg a) a) std_int_zero), forall (add_neg_cancel_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_add a (std_int_neg a)) std_int_zero), forall (sub_self_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_sub a a) std_int_zero), forall (mul_assoc_law : forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_mul a b) c) (std_int_mul a (std_int_mul b c))), forall (mul_comm_law : forall (a : StdInt), forall (b : StdInt), @Eq.{1} StdInt (std_int_mul a b) (std_int_mul b a)), forall (mul_one_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_mul a std_int_one) a), forall (one_mul_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_mul std_int_one a) a), forall (left_distrib_law : forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul a (std_int_add b c)) (std_int_add (std_int_mul a b) (std_int_mul a c))), forall (right_distrib_law : forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_mul (std_int_add a b) c) (std_int_add (std_int_mul a c) (std_int_mul b c))), forall (mul_zero_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_mul a std_int_zero) std_int_zero), forall (zero_mul_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_mul std_int_zero a) std_int_zero), forall (add_left_cancel_law : forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), forall (h : @Eq.{1} StdInt (std_int_add a b) (std_int_add a c)), @Eq.{1} StdInt b c), forall (ring_normalize_add_mul3_law : forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_add (std_int_add (std_int_mul a b) (std_int_mul b c)) (std_int_mul a c)) (std_int_add (std_int_add (std_int_mul a b) (std_int_mul a c)) (std_int_mul b c))), forall (add_right_cancel_law : forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), forall (h : @Eq.{1} StdInt (std_int_add b a) (std_int_add c a)), @Eq.{1} StdInt b c), forall (neg_neg_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_neg (std_int_neg a)) a), forall (sub_zero_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_sub a std_int_zero) a), forall (zero_sub_law : forall (a : StdInt), @Eq.{1} StdInt (std_int_sub std_int_zero a) (std_int_neg a)), forall (sub_add_cancel_law : forall (a : StdInt), forall (b : StdInt), @Eq.{1} StdInt (std_int_add (std_int_sub a b) b) a), forall (add_sub_cancel_law : forall (a : StdInt), forall (b : StdInt), @Eq.{1} StdInt (std_int_sub (std_int_add a b) b) a), forall (sub_add_sub_cancel_law : forall (a : StdInt), forall (b : StdInt), forall (c : StdInt), @Eq.{1} StdInt (std_int_sub (std_int_sub a c) (std_int_sub b c)) (std_int_sub a b)), P) => mk std_int_sub_eq_add_neg std_int_add_assoc std_int_add_comm std_int_add_zero_right std_int_add_zero_left std_int_add_neg_left std_int_add_neg_right std_int_sub_self std_int_mul_assoc std_int_mul_comm std_int_mul_one_right std_int_mul_one_left std_int_mul_add_right std_int_mul_add_left std_int_mul_zero_right std_int_mul_zero_left std_int_add_left_cancel std_int_ring_normalize_add_mul3 std_int_add_right_cancel std_int_neg_neg std_int_sub_zero_right std_int_sub_zero_left std_int_sub_add_cancel std_int_add_sub_cancel std_int_sub_add_sub_cancel
