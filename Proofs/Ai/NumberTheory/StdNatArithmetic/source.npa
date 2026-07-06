@@ -1,0 +1,147 @@
+import Std.Logic.Eq
+import Std.Nat.Basic
+import Proofs.Ai.EqReasoning
+
+inductive StdNatPositive :
+  forall (value : Nat), Prop where
+| positive_succ : forall (n : Nat), StdNatPositive (Nat.succ n)
+
+def std_nat_add :
+  forall (n : Nat), forall (m : Nat), Nat :=
+  fun n => fun m => @Nat.rec.{1} (fun (k : Nat) => Nat) m (fun (k : Nat) => fun (ih : Nat) => Nat.succ ih) n
+
+def std_nat_mul :
+  forall (n : Nat), forall (m : Nat), Nat :=
+  fun n => fun m => @Nat.rec.{1} (fun (k : Nat) => Nat) Nat.zero (fun (k : Nat) => fun (ih : Nat) => std_nat_add m ih) n
+
+def std_nat_pow :
+  forall (base : Nat), forall (exponent : Nat), Nat :=
+  fun base => fun exponent => @Nat.rec.{1} (fun (k : Nat) => Nat) (Nat.succ Nat.zero) (fun (k : Nat) => fun (ih : Nat) => std_nat_mul base ih) exponent
+
+theorem std_nat_add_zero_left :
+  forall (m : Nat), @Eq.{1} Nat (std_nat_add Nat.zero m) m :=
+  fun m => @Eq.refl.{1} Nat m
+
+theorem std_nat_add_succ_left :
+  forall (n : Nat), forall (m : Nat), @Eq.{1} Nat (std_nat_add (Nat.succ n) m) (Nat.succ (std_nat_add n m)) :=
+  fun n => fun m => @Eq.refl.{1} Nat (Nat.succ (std_nat_add n m))
+
+theorem std_nat_add_zero_right :
+  forall (n : Nat), @Eq.{1} Nat (std_nat_add n Nat.zero) n :=
+  @Nat.rec.{0} (fun (n : Nat) => @Eq.{1} Nat (std_nat_add n Nat.zero) n) (@Eq.refl.{1} Nat Nat.zero) (fun (n : Nat) => fun (ih : @Eq.{1} Nat (std_nat_add n Nat.zero) n) => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_add n Nat.zero) n ih)
+
+theorem std_nat_add_succ_right :
+  forall (n : Nat), forall (m : Nat), @Eq.{1} Nat (std_nat_add n (Nat.succ m)) (Nat.succ (std_nat_add n m)) :=
+  @Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} Nat (std_nat_add n (Nat.succ m)) (Nat.succ (std_nat_add n m))) (fun (m : Nat) => @Eq.refl.{1} Nat (Nat.succ m)) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} Nat (std_nat_add n (Nat.succ m)) (Nat.succ (std_nat_add n m))) => fun (m : Nat) => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_add n (Nat.succ m)) (Nat.succ (std_nat_add n m)) (ih m))
+
+theorem std_nat_add_assoc :
+  forall (a : Nat), forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_add (std_nat_add a b) c) (std_nat_add a (std_nat_add b c)) :=
+  @Nat.rec.{0} (fun (a : Nat) => forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_add (std_nat_add a b) c) (std_nat_add a (std_nat_add b c))) (fun (b : Nat) => fun (c : Nat) => @Eq.refl.{1} Nat (std_nat_add b c)) (fun (a : Nat) => fun (ih : forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_add (std_nat_add a b) c) (std_nat_add a (std_nat_add b c))) => fun (b : Nat) => fun (c : Nat) => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_add (std_nat_add a b) c) (std_nat_add a (std_nat_add b c)) (ih b c))
+
+theorem std_nat_add_comm :
+  forall (n : Nat), forall (m : Nat), @Eq.{1} Nat (std_nat_add n m) (std_nat_add m n) :=
+  @Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} Nat (std_nat_add n m) (std_nat_add m n)) (fun (m : Nat) => @eq_symm.{1} Nat (std_nat_add m Nat.zero) m (std_nat_add_zero_right m)) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} Nat (std_nat_add n m) (std_nat_add m n)) => fun (m : Nat) => @eq_trans.{1} Nat (Nat.succ (std_nat_add n m)) (Nat.succ (std_nat_add m n)) (std_nat_add m (Nat.succ n)) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_add n m) (std_nat_add m n) (ih m)) (@eq_symm.{1} Nat (std_nat_add m (Nat.succ n)) (Nat.succ (std_nat_add m n)) (std_nat_add_succ_right m n)))
+
+theorem std_nat_add_left_comm :
+  forall (a : Nat), forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_add a (std_nat_add b c)) (std_nat_add b (std_nat_add a c)) :=
+  fun a => fun b => fun c => @eq_calc3.{1} Nat (std_nat_add a (std_nat_add b c)) (std_nat_add (std_nat_add a b) c) (std_nat_add (std_nat_add b a) c) (std_nat_add b (std_nat_add a c)) (@eq_symm.{1} Nat (std_nat_add (std_nat_add a b) c) (std_nat_add a (std_nat_add b c)) (std_nat_add_assoc a b c)) (@eq_congr_arg.{1,1} Nat Nat (fun (head : Nat) => std_nat_add head c) (std_nat_add a b) (std_nat_add b a) (std_nat_add_comm a b)) (std_nat_add_assoc b a c)
+
+theorem std_nat_mul_zero_left :
+  forall (m : Nat), @Eq.{1} Nat (std_nat_mul Nat.zero m) Nat.zero :=
+  fun m => @Eq.refl.{1} Nat Nat.zero
+
+theorem std_nat_mul_succ_left :
+  forall (n : Nat), forall (m : Nat), @Eq.{1} Nat (std_nat_mul (Nat.succ n) m) (std_nat_add m (std_nat_mul n m)) :=
+  fun n => fun m => @Eq.refl.{1} Nat (std_nat_add m (std_nat_mul n m))
+
+theorem std_nat_mul_zero_right :
+  forall (n : Nat), @Eq.{1} Nat (std_nat_mul n Nat.zero) Nat.zero :=
+  @Nat.rec.{0} (fun (n : Nat) => @Eq.{1} Nat (std_nat_mul n Nat.zero) Nat.zero) (@Eq.refl.{1} Nat Nat.zero) (fun (n : Nat) => fun (ih : @Eq.{1} Nat (std_nat_mul n Nat.zero) Nat.zero) => ih)
+
+theorem std_nat_mul_one_left :
+  forall (n : Nat), @Eq.{1} Nat (std_nat_mul (Nat.succ Nat.zero) n) n :=
+  fun n => std_nat_add_zero_right n
+
+theorem std_nat_mul_one_right :
+  forall (n : Nat), @Eq.{1} Nat (std_nat_mul n (Nat.succ Nat.zero)) n :=
+  @Nat.rec.{0} (fun (n : Nat) => @Eq.{1} Nat (std_nat_mul n (Nat.succ Nat.zero)) n) (@Eq.refl.{1} Nat Nat.zero) (fun (n : Nat) => fun (ih : @Eq.{1} Nat (std_nat_mul n (Nat.succ Nat.zero)) n) => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_mul n (Nat.succ Nat.zero)) n ih)
+
+theorem std_nat_mul_succ_right :
+  forall (n : Nat), forall (m : Nat), @Eq.{1} Nat (std_nat_mul n (Nat.succ m)) (std_nat_add n (std_nat_mul n m)) :=
+  @Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} Nat (std_nat_mul n (Nat.succ m)) (std_nat_add n (std_nat_mul n m))) (fun (m : Nat) => @Eq.refl.{1} Nat Nat.zero) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} Nat (std_nat_mul n (Nat.succ m)) (std_nat_add n (std_nat_mul n m))) => fun (m : Nat) => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_add m (std_nat_mul n (Nat.succ m))) (std_nat_add n (std_nat_add m (std_nat_mul n m))) (@eq_trans.{1} Nat (std_nat_add m (std_nat_mul n (Nat.succ m))) (std_nat_add m (std_nat_add n (std_nat_mul n m))) (std_nat_add n (std_nat_add m (std_nat_mul n m))) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_add m tail) (std_nat_mul n (Nat.succ m)) (std_nat_add n (std_nat_mul n m)) (ih m)) (std_nat_add_left_comm m n (std_nat_mul n m))))
+
+theorem std_nat_mul_comm :
+  forall (n : Nat), forall (m : Nat), @Eq.{1} Nat (std_nat_mul n m) (std_nat_mul m n) :=
+  @Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} Nat (std_nat_mul n m) (std_nat_mul m n)) (fun (m : Nat) => @eq_symm.{1} Nat (std_nat_mul m Nat.zero) Nat.zero (std_nat_mul_zero_right m)) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} Nat (std_nat_mul n m) (std_nat_mul m n)) => fun (m : Nat) => @eq_trans.{1} Nat (std_nat_add m (std_nat_mul n m)) (std_nat_add m (std_nat_mul m n)) (std_nat_mul m (Nat.succ n)) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_add m tail) (std_nat_mul n m) (std_nat_mul m n) (ih m)) (@eq_symm.{1} Nat (std_nat_mul m (Nat.succ n)) (std_nat_add m (std_nat_mul m n)) (std_nat_mul_succ_right m n)))
+
+theorem std_nat_mul_add_left :
+  forall (a : Nat), forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul (std_nat_add a b) c) (std_nat_add (std_nat_mul a c) (std_nat_mul b c)) :=
+  @Nat.rec.{0} (fun (a : Nat) => forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul (std_nat_add a b) c) (std_nat_add (std_nat_mul a c) (std_nat_mul b c))) (fun (b : Nat) => fun (c : Nat) => @Eq.refl.{1} Nat (std_nat_mul b c)) (fun (a : Nat) => fun (ih : forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul (std_nat_add a b) c) (std_nat_add (std_nat_mul a c) (std_nat_mul b c))) => fun (b : Nat) => fun (c : Nat) => @eq_trans.{1} Nat (std_nat_add c (std_nat_mul (std_nat_add a b) c)) (std_nat_add c (std_nat_add (std_nat_mul a c) (std_nat_mul b c))) (std_nat_add (std_nat_add c (std_nat_mul a c)) (std_nat_mul b c)) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_add c tail) (std_nat_mul (std_nat_add a b) c) (std_nat_add (std_nat_mul a c) (std_nat_mul b c)) (ih b c)) (@eq_symm.{1} Nat (std_nat_add (std_nat_add c (std_nat_mul a c)) (std_nat_mul b c)) (std_nat_add c (std_nat_add (std_nat_mul a c) (std_nat_mul b c))) (std_nat_add_assoc c (std_nat_mul a c) (std_nat_mul b c))))
+
+theorem std_nat_mul_add_right :
+  forall (a : Nat), forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul a (std_nat_add b c)) (std_nat_add (std_nat_mul a b) (std_nat_mul a c)) :=
+  fun a => fun b => fun c => @eq_calc3.{1} Nat (std_nat_mul a (std_nat_add b c)) (std_nat_mul (std_nat_add b c) a) (std_nat_add (std_nat_mul b a) (std_nat_mul c a)) (std_nat_add (std_nat_mul a b) (std_nat_mul a c)) (std_nat_mul_comm a (std_nat_add b c)) (std_nat_mul_add_left b c a) (@eq_congr2.{1,1,1} Nat Nat Nat std_nat_add (std_nat_mul b a) (std_nat_mul a b) (std_nat_mul c a) (std_nat_mul a c) (std_nat_mul_comm b a) (std_nat_mul_comm c a))
+
+theorem std_nat_mul_assoc :
+  forall (a : Nat), forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul (std_nat_mul a b) c) (std_nat_mul a (std_nat_mul b c)) :=
+  @Nat.rec.{0} (fun (a : Nat) => forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul (std_nat_mul a b) c) (std_nat_mul a (std_nat_mul b c))) (fun (b : Nat) => fun (c : Nat) => @Eq.refl.{1} Nat Nat.zero) (fun (a : Nat) => fun (ih : forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul (std_nat_mul a b) c) (std_nat_mul a (std_nat_mul b c))) => fun (b : Nat) => fun (c : Nat) => @eq_trans.{1} Nat (std_nat_mul (std_nat_add b (std_nat_mul a b)) c) (std_nat_add (std_nat_mul b c) (std_nat_mul (std_nat_mul a b) c)) (std_nat_add (std_nat_mul b c) (std_nat_mul a (std_nat_mul b c))) (std_nat_mul_add_left b (std_nat_mul a b) c) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_add (std_nat_mul b c) tail) (std_nat_mul (std_nat_mul a b) c) (std_nat_mul a (std_nat_mul b c)) (ih b c)))
+
+theorem std_nat_pow_zero :
+  forall (base : Nat), @Eq.{1} Nat (std_nat_pow base Nat.zero) (Nat.succ Nat.zero) :=
+  fun base => @Eq.refl.{1} Nat (Nat.succ Nat.zero)
+
+theorem std_nat_pow_succ :
+  forall (base : Nat), forall (n : Nat), @Eq.{1} Nat (std_nat_pow base (Nat.succ n)) (std_nat_mul base (std_nat_pow base n)) :=
+  fun base => fun n => @Eq.refl.{1} Nat (std_nat_mul base (std_nat_pow base n))
+
+theorem std_nat_pow_add :
+  forall (base : Nat), forall (n : Nat), forall (m : Nat), @Eq.{1} Nat (std_nat_pow base (std_nat_add n m)) (std_nat_mul (std_nat_pow base n) (std_nat_pow base m)) :=
+  fun base => @Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} Nat (std_nat_pow base (std_nat_add n m)) (std_nat_mul (std_nat_pow base n) (std_nat_pow base m))) (fun (m : Nat) => @eq_symm.{1} Nat (std_nat_mul (Nat.succ Nat.zero) (std_nat_pow base m)) (std_nat_pow base m) (std_nat_mul_one_left (std_nat_pow base m))) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} Nat (std_nat_pow base (std_nat_add n m)) (std_nat_mul (std_nat_pow base n) (std_nat_pow base m))) => fun (m : Nat) => @eq_trans.{1} Nat (std_nat_mul base (std_nat_pow base (std_nat_add n m))) (std_nat_mul base (std_nat_mul (std_nat_pow base n) (std_nat_pow base m))) (std_nat_mul (std_nat_mul base (std_nat_pow base n)) (std_nat_pow base m)) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_mul base tail) (std_nat_pow base (std_nat_add n m)) (std_nat_mul (std_nat_pow base n) (std_nat_pow base m)) (ih m)) (@eq_symm.{1} Nat (std_nat_mul (std_nat_mul base (std_nat_pow base n)) (std_nat_pow base m)) (std_nat_mul base (std_nat_mul (std_nat_pow base n) (std_nat_pow base m))) (std_nat_mul_assoc base (std_nat_pow base n) (std_nat_pow base m))))
+
+theorem std_nat_pow_mul :
+  forall (base : Nat), forall (n : Nat), forall (m : Nat), @Eq.{1} Nat (std_nat_pow base (std_nat_mul n m)) (std_nat_pow (std_nat_pow base n) m) :=
+  fun base => fun n => @Nat.rec.{0} (fun (m : Nat) => @Eq.{1} Nat (std_nat_pow base (std_nat_mul n m)) (std_nat_pow (std_nat_pow base n) m)) (@eq_trans.{1} Nat (std_nat_pow base (std_nat_mul n Nat.zero)) (std_nat_pow base Nat.zero) (Nat.succ Nat.zero) (@eq_congr_arg.{1,1} Nat Nat (fun (exponent : Nat) => std_nat_pow base exponent) (std_nat_mul n Nat.zero) Nat.zero (std_nat_mul_zero_right n)) (std_nat_pow_zero base)) (fun (m : Nat) => fun (ih : @Eq.{1} Nat (std_nat_pow base (std_nat_mul n m)) (std_nat_pow (std_nat_pow base n) m)) => @eq_calc3.{1} Nat (std_nat_pow base (std_nat_mul n (Nat.succ m))) (std_nat_pow base (std_nat_add n (std_nat_mul n m))) (std_nat_mul (std_nat_pow base n) (std_nat_pow base (std_nat_mul n m))) (std_nat_mul (std_nat_pow base n) (std_nat_pow (std_nat_pow base n) m)) (@eq_congr_arg.{1,1} Nat Nat (fun (exponent : Nat) => std_nat_pow base exponent) (std_nat_mul n (Nat.succ m)) (std_nat_add n (std_nat_mul n m)) (std_nat_mul_succ_right n m)) (std_nat_pow_add base n (std_nat_mul n m)) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_mul (std_nat_pow base n) tail) (std_nat_pow base (std_nat_mul n m)) (std_nat_pow (std_nat_pow base n) m) ih))
+
+theorem std_nat_pow_mul_commuted :
+  forall (base : Nat), forall (n : Nat), forall (m : Nat), @Eq.{1} Nat (std_nat_pow base (std_nat_mul n m)) (std_nat_pow (std_nat_pow base m) n) :=
+  fun base => fun n => fun m => @eq_trans.{1} Nat (std_nat_pow base (std_nat_mul n m)) (std_nat_pow base (std_nat_mul m n)) (std_nat_pow (std_nat_pow base m) n) (@eq_congr_arg.{1,1} Nat Nat (fun (exponent : Nat) => std_nat_pow base exponent) (std_nat_mul n m) (std_nat_mul m n) (std_nat_mul_comm n m)) (std_nat_pow_mul base m n)
+
+theorem std_nat_pow_one :
+  forall (base : Nat), @Eq.{1} Nat (std_nat_pow base (Nat.succ Nat.zero)) base :=
+  fun base => std_nat_mul_one_right base
+
+theorem std_nat_pow_two :
+  forall (base : Nat), @Eq.{1} Nat (std_nat_pow base (Nat.succ (Nat.succ Nat.zero))) (std_nat_mul base base) :=
+  fun base => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_mul base tail) (std_nat_pow base (Nat.succ Nat.zero)) base (std_nat_pow_one base)
+
+theorem std_nat_pow_three :
+  forall (base : Nat), @Eq.{1} Nat (std_nat_pow base (Nat.succ (Nat.succ (Nat.succ Nat.zero)))) (std_nat_mul base (std_nat_mul base base)) :=
+  fun base => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_mul base tail) (std_nat_pow base (Nat.succ (Nat.succ Nat.zero))) (std_nat_mul base base) (std_nat_pow_two base)
+
+theorem std_nat_positive_succ :
+  forall (n : Nat), StdNatPositive (Nat.succ n) :=
+  fun n => StdNatPositive.positive_succ n
+
+theorem std_nat_one_positive :
+  StdNatPositive (Nat.succ Nat.zero) :=
+  StdNatPositive.positive_succ Nat.zero
+
+theorem std_nat_add_positive_left :
+  forall (n : Nat), forall (m : Nat), StdNatPositive n -> StdNatPositive (std_nat_add n m) :=
+  fun n => fun m => fun positive_n => @StdNatPositive.rec (fun (n : Nat) => fun (positive_n : StdNatPositive n) => StdNatPositive (std_nat_add n m)) (fun (k : Nat) => StdNatPositive.positive_succ (std_nat_add k m)) n positive_n
+
+theorem std_nat_add_positive_right :
+  forall (n : Nat), forall (m : Nat), StdNatPositive m -> StdNatPositive (std_nat_add n m) :=
+  @Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), StdNatPositive m -> StdNatPositive (std_nat_add n m)) (fun (m : Nat) => fun (positive_m : StdNatPositive m) => positive_m) (fun (n : Nat) => fun (ih : forall (m : Nat), StdNatPositive m -> StdNatPositive (std_nat_add n m)) => fun (m : Nat) => fun (positive_m : StdNatPositive m) => StdNatPositive.positive_succ (std_nat_add n m))
+
+theorem std_nat_mul_positive :
+  forall (n : Nat), forall (m : Nat), StdNatPositive n -> StdNatPositive m -> StdNatPositive (std_nat_mul n m) :=
+  fun n => fun m => fun positive_n => fun positive_m => @StdNatPositive.rec (fun (n : Nat) => fun (positive_n : StdNatPositive n) => StdNatPositive (std_nat_mul n m)) (fun (k : Nat) => std_nat_add_positive_left m (std_nat_mul k m) positive_m) n positive_n
+
+theorem std_nat_pow_positive :
+  forall (base : Nat), forall (exponent : Nat), StdNatPositive base -> StdNatPositive (std_nat_pow base exponent) :=
+  fun base => @Nat.rec.{0} (fun (exponent : Nat) => StdNatPositive base -> StdNatPositive (std_nat_pow base exponent)) (fun (positive_base : StdNatPositive base) => std_nat_one_positive) (fun (exponent : Nat) => fun (ih : StdNatPositive base -> StdNatPositive (std_nat_pow base exponent)) => fun (positive_base : StdNatPositive base) => std_nat_mul_positive base (std_nat_pow base exponent) positive_base (ih positive_base))
+
+theorem std_nat_pow_succ_base_positive :
+  forall (base : Nat), forall (exponent : Nat), StdNatPositive (std_nat_pow (Nat.succ base) exponent) :=
+  fun base => fun exponent => std_nat_pow_positive (Nat.succ base) exponent (std_nat_positive_succ base)

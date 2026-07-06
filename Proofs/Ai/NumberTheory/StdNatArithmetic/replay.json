@@ -1,0 +1,192 @@
+{
+  "schema": "npa-ai-proof-replay-v0.1",
+  "module": "Proofs.Ai.NumberTheory.StdNatArithmetic",
+  "trusted": false,
+  "profile": "explicit_term_source_certificate_handoff",
+  "steps": [
+    {
+      "declaration": "StdNatPositive",
+      "source_kind": "inductive_decl",
+      "term": "inductive StdNatPositive : forall (value : Nat), Prop where | positive_succ : forall (n : Nat), StdNatPositive (Nat.succ n)"
+    },
+    {
+      "declaration": "std_nat_add",
+      "source_kind": "explicit_def_value",
+      "term": "fun n => fun m => @Nat.rec.{1} (fun (k : Nat) => Nat) m (fun (k : Nat) => fun (ih : Nat) => Nat.succ ih) n"
+    },
+    {
+      "declaration": "std_nat_mul",
+      "source_kind": "explicit_def_value",
+      "term": "fun n => fun m => @Nat.rec.{1} (fun (k : Nat) => Nat) Nat.zero (fun (k : Nat) => fun (ih : Nat) => std_nat_add m ih) n"
+    },
+    {
+      "declaration": "std_nat_pow",
+      "source_kind": "explicit_def_value",
+      "term": "fun base => fun exponent => @Nat.rec.{1} (fun (k : Nat) => Nat) (Nat.succ Nat.zero) (fun (k : Nat) => fun (ih : Nat) => std_nat_mul base ih) exponent"
+    },
+    {
+      "declaration": "std_nat_add_zero_left",
+      "source_kind": "explicit_term",
+      "term": "fun m => @Eq.refl.{1} Nat m"
+    },
+    {
+      "declaration": "std_nat_add_succ_left",
+      "source_kind": "explicit_term",
+      "term": "fun n => fun m => @Eq.refl.{1} Nat (Nat.succ (std_nat_add n m))"
+    },
+    {
+      "declaration": "std_nat_add_zero_right",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} Nat (std_nat_add n Nat.zero) n) (@Eq.refl.{1} Nat Nat.zero) (fun (n : Nat) => fun (ih : @Eq.{1} Nat (std_nat_add n Nat.zero) n) => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_add n Nat.zero) n ih)"
+    },
+    {
+      "declaration": "std_nat_add_succ_right",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} Nat (std_nat_add n (Nat.succ m)) (Nat.succ (std_nat_add n m))) (fun (m : Nat) => @Eq.refl.{1} Nat (Nat.succ m)) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} Nat (std_nat_add n (Nat.succ m)) (Nat.succ (std_nat_add n m))) => fun (m : Nat) => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_add n (Nat.succ m)) (Nat.succ (std_nat_add n m)) (ih m))"
+    },
+    {
+      "declaration": "std_nat_add_assoc",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (a : Nat) => forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_add (std_nat_add a b) c) (std_nat_add a (std_nat_add b c))) (fun (b : Nat) => fun (c : Nat) => @Eq.refl.{1} Nat (std_nat_add b c)) (fun (a : Nat) => fun (ih : forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_add (std_nat_add a b) c) (std_nat_add a (std_nat_add b c))) => fun (b : Nat) => fun (c : Nat) => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_add (std_nat_add a b) c) (std_nat_add a (std_nat_add b c)) (ih b c))"
+    },
+    {
+      "declaration": "std_nat_add_comm",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} Nat (std_nat_add n m) (std_nat_add m n)) (fun (m : Nat) => @eq_symm.{1} Nat (std_nat_add m Nat.zero) m (std_nat_add_zero_right m)) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} Nat (std_nat_add n m) (std_nat_add m n)) => fun (m : Nat) => @eq_trans.{1} Nat (Nat.succ (std_nat_add n m)) (Nat.succ (std_nat_add m n)) (std_nat_add m (Nat.succ n)) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_add n m) (std_nat_add m n) (ih m)) (@eq_symm.{1} Nat (std_nat_add m (Nat.succ n)) (Nat.succ (std_nat_add m n)) (std_nat_add_succ_right m n)))"
+    },
+    {
+      "declaration": "std_nat_add_left_comm",
+      "source_kind": "explicit_term",
+      "term": "fun a => fun b => fun c => @eq_calc3.{1} Nat (std_nat_add a (std_nat_add b c)) (std_nat_add (std_nat_add a b) c) (std_nat_add (std_nat_add b a) c) (std_nat_add b (std_nat_add a c)) (@eq_symm.{1} Nat (std_nat_add (std_nat_add a b) c) (std_nat_add a (std_nat_add b c)) (std_nat_add_assoc a b c)) (@eq_congr_arg.{1,1} Nat Nat (fun (head : Nat) => std_nat_add head c) (std_nat_add a b) (std_nat_add b a) (std_nat_add_comm a b)) (std_nat_add_assoc b a c)"
+    },
+    {
+      "declaration": "std_nat_mul_zero_left",
+      "source_kind": "explicit_term",
+      "term": "fun m => @Eq.refl.{1} Nat Nat.zero"
+    },
+    {
+      "declaration": "std_nat_mul_succ_left",
+      "source_kind": "explicit_term",
+      "term": "fun n => fun m => @Eq.refl.{1} Nat (std_nat_add m (std_nat_mul n m))"
+    },
+    {
+      "declaration": "std_nat_mul_zero_right",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} Nat (std_nat_mul n Nat.zero) Nat.zero) (@Eq.refl.{1} Nat Nat.zero) (fun (n : Nat) => fun (ih : @Eq.{1} Nat (std_nat_mul n Nat.zero) Nat.zero) => ih)"
+    },
+    {
+      "declaration": "std_nat_mul_one_left",
+      "source_kind": "explicit_term",
+      "term": "fun n => std_nat_add_zero_right n"
+    },
+    {
+      "declaration": "std_nat_mul_one_right",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (n : Nat) => @Eq.{1} Nat (std_nat_mul n (Nat.succ Nat.zero)) n) (@Eq.refl.{1} Nat Nat.zero) (fun (n : Nat) => fun (ih : @Eq.{1} Nat (std_nat_mul n (Nat.succ Nat.zero)) n) => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_mul n (Nat.succ Nat.zero)) n ih)"
+    },
+    {
+      "declaration": "std_nat_mul_succ_right",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} Nat (std_nat_mul n (Nat.succ m)) (std_nat_add n (std_nat_mul n m))) (fun (m : Nat) => @Eq.refl.{1} Nat Nat.zero) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} Nat (std_nat_mul n (Nat.succ m)) (std_nat_add n (std_nat_mul n m))) => fun (m : Nat) => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => Nat.succ tail) (std_nat_add m (std_nat_mul n (Nat.succ m))) (std_nat_add n (std_nat_add m (std_nat_mul n m))) (@eq_trans.{1} Nat (std_nat_add m (std_nat_mul n (Nat.succ m))) (std_nat_add m (std_nat_add n (std_nat_mul n m))) (std_nat_add n (std_nat_add m (std_nat_mul n m))) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_add m tail) (std_nat_mul n (Nat.succ m)) (std_nat_add n (std_nat_mul n m)) (ih m)) (std_nat_add_left_comm m n (std_nat_mul n m))))"
+    },
+    {
+      "declaration": "std_nat_mul_comm",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} Nat (std_nat_mul n m) (std_nat_mul m n)) (fun (m : Nat) => @eq_symm.{1} Nat (std_nat_mul m Nat.zero) Nat.zero (std_nat_mul_zero_right m)) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} Nat (std_nat_mul n m) (std_nat_mul m n)) => fun (m : Nat) => @eq_trans.{1} Nat (std_nat_add m (std_nat_mul n m)) (std_nat_add m (std_nat_mul m n)) (std_nat_mul m (Nat.succ n)) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_add m tail) (std_nat_mul n m) (std_nat_mul m n) (ih m)) (@eq_symm.{1} Nat (std_nat_mul m (Nat.succ n)) (std_nat_add m (std_nat_mul m n)) (std_nat_mul_succ_right m n)))"
+    },
+    {
+      "declaration": "std_nat_mul_add_left",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (a : Nat) => forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul (std_nat_add a b) c) (std_nat_add (std_nat_mul a c) (std_nat_mul b c))) (fun (b : Nat) => fun (c : Nat) => @Eq.refl.{1} Nat (std_nat_mul b c)) (fun (a : Nat) => fun (ih : forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul (std_nat_add a b) c) (std_nat_add (std_nat_mul a c) (std_nat_mul b c))) => fun (b : Nat) => fun (c : Nat) => @eq_trans.{1} Nat (std_nat_add c (std_nat_mul (std_nat_add a b) c)) (std_nat_add c (std_nat_add (std_nat_mul a c) (std_nat_mul b c))) (std_nat_add (std_nat_add c (std_nat_mul a c)) (std_nat_mul b c)) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_add c tail) (std_nat_mul (std_nat_add a b) c) (std_nat_add (std_nat_mul a c) (std_nat_mul b c)) (ih b c)) (@eq_symm.{1} Nat (std_nat_add (std_nat_add c (std_nat_mul a c)) (std_nat_mul b c)) (std_nat_add c (std_nat_add (std_nat_mul a c) (std_nat_mul b c))) (std_nat_add_assoc c (std_nat_mul a c) (std_nat_mul b c))))"
+    },
+    {
+      "declaration": "std_nat_mul_add_right",
+      "source_kind": "explicit_term",
+      "term": "fun a => fun b => fun c => @eq_calc3.{1} Nat (std_nat_mul a (std_nat_add b c)) (std_nat_mul (std_nat_add b c) a) (std_nat_add (std_nat_mul b a) (std_nat_mul c a)) (std_nat_add (std_nat_mul a b) (std_nat_mul a c)) (std_nat_mul_comm a (std_nat_add b c)) (std_nat_mul_add_left b c a) (@eq_congr2.{1,1,1} Nat Nat Nat std_nat_add (std_nat_mul b a) (std_nat_mul a b) (std_nat_mul c a) (std_nat_mul a c) (std_nat_mul_comm b a) (std_nat_mul_comm c a))"
+    },
+    {
+      "declaration": "std_nat_mul_assoc",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (a : Nat) => forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul (std_nat_mul a b) c) (std_nat_mul a (std_nat_mul b c))) (fun (b : Nat) => fun (c : Nat) => @Eq.refl.{1} Nat Nat.zero) (fun (a : Nat) => fun (ih : forall (b : Nat), forall (c : Nat), @Eq.{1} Nat (std_nat_mul (std_nat_mul a b) c) (std_nat_mul a (std_nat_mul b c))) => fun (b : Nat) => fun (c : Nat) => @eq_trans.{1} Nat (std_nat_mul (std_nat_add b (std_nat_mul a b)) c) (std_nat_add (std_nat_mul b c) (std_nat_mul (std_nat_mul a b) c)) (std_nat_add (std_nat_mul b c) (std_nat_mul a (std_nat_mul b c))) (std_nat_mul_add_left b (std_nat_mul a b) c) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_add (std_nat_mul b c) tail) (std_nat_mul (std_nat_mul a b) c) (std_nat_mul a (std_nat_mul b c)) (ih b c)))"
+    },
+    {
+      "declaration": "std_nat_pow_zero",
+      "source_kind": "explicit_term",
+      "term": "fun base => @Eq.refl.{1} Nat (Nat.succ Nat.zero)"
+    },
+    {
+      "declaration": "std_nat_pow_succ",
+      "source_kind": "explicit_term",
+      "term": "fun base => fun n => @Eq.refl.{1} Nat (std_nat_mul base (std_nat_pow base n))"
+    },
+    {
+      "declaration": "std_nat_pow_add",
+      "source_kind": "explicit_term",
+      "term": "fun base => @Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), @Eq.{1} Nat (std_nat_pow base (std_nat_add n m)) (std_nat_mul (std_nat_pow base n) (std_nat_pow base m))) (fun (m : Nat) => @eq_symm.{1} Nat (std_nat_mul (Nat.succ Nat.zero) (std_nat_pow base m)) (std_nat_pow base m) (std_nat_mul_one_left (std_nat_pow base m))) (fun (n : Nat) => fun (ih : forall (m : Nat), @Eq.{1} Nat (std_nat_pow base (std_nat_add n m)) (std_nat_mul (std_nat_pow base n) (std_nat_pow base m))) => fun (m : Nat) => @eq_trans.{1} Nat (std_nat_mul base (std_nat_pow base (std_nat_add n m))) (std_nat_mul base (std_nat_mul (std_nat_pow base n) (std_nat_pow base m))) (std_nat_mul (std_nat_mul base (std_nat_pow base n)) (std_nat_pow base m)) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_mul base tail) (std_nat_pow base (std_nat_add n m)) (std_nat_mul (std_nat_pow base n) (std_nat_pow base m)) (ih m)) (@eq_symm.{1} Nat (std_nat_mul (std_nat_mul base (std_nat_pow base n)) (std_nat_pow base m)) (std_nat_mul base (std_nat_mul (std_nat_pow base n) (std_nat_pow base m))) (std_nat_mul_assoc base (std_nat_pow base n) (std_nat_pow base m))))"
+    },
+    {
+      "declaration": "std_nat_pow_mul",
+      "source_kind": "explicit_term",
+      "term": "fun base => fun n => @Nat.rec.{0} (fun (m : Nat) => @Eq.{1} Nat (std_nat_pow base (std_nat_mul n m)) (std_nat_pow (std_nat_pow base n) m)) (@eq_trans.{1} Nat (std_nat_pow base (std_nat_mul n Nat.zero)) (std_nat_pow base Nat.zero) (Nat.succ Nat.zero) (@eq_congr_arg.{1,1} Nat Nat (fun (exponent : Nat) => std_nat_pow base exponent) (std_nat_mul n Nat.zero) Nat.zero (std_nat_mul_zero_right n)) (std_nat_pow_zero base)) (fun (m : Nat) => fun (ih : @Eq.{1} Nat (std_nat_pow base (std_nat_mul n m)) (std_nat_pow (std_nat_pow base n) m)) => @eq_calc3.{1} Nat (std_nat_pow base (std_nat_mul n (Nat.succ m))) (std_nat_pow base (std_nat_add n (std_nat_mul n m))) (std_nat_mul (std_nat_pow base n) (std_nat_pow base (std_nat_mul n m))) (std_nat_mul (std_nat_pow base n) (std_nat_pow (std_nat_pow base n) m)) (@eq_congr_arg.{1,1} Nat Nat (fun (exponent : Nat) => std_nat_pow base exponent) (std_nat_mul n (Nat.succ m)) (std_nat_add n (std_nat_mul n m)) (std_nat_mul_succ_right n m)) (std_nat_pow_add base n (std_nat_mul n m)) (@eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_mul (std_nat_pow base n) tail) (std_nat_pow base (std_nat_mul n m)) (std_nat_pow (std_nat_pow base n) m) ih))"
+    },
+    {
+      "declaration": "std_nat_pow_mul_commuted",
+      "source_kind": "explicit_term",
+      "term": "fun base => fun n => fun m => @eq_trans.{1} Nat (std_nat_pow base (std_nat_mul n m)) (std_nat_pow base (std_nat_mul m n)) (std_nat_pow (std_nat_pow base m) n) (@eq_congr_arg.{1,1} Nat Nat (fun (exponent : Nat) => std_nat_pow base exponent) (std_nat_mul n m) (std_nat_mul m n) (std_nat_mul_comm n m)) (std_nat_pow_mul base m n)"
+    },
+    {
+      "declaration": "std_nat_pow_one",
+      "source_kind": "explicit_term",
+      "term": "fun base => std_nat_mul_one_right base"
+    },
+    {
+      "declaration": "std_nat_pow_two",
+      "source_kind": "explicit_term",
+      "term": "fun base => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_mul base tail) (std_nat_pow base (Nat.succ Nat.zero)) base (std_nat_pow_one base)"
+    },
+    {
+      "declaration": "std_nat_pow_three",
+      "source_kind": "explicit_term",
+      "term": "fun base => @eq_congr_arg.{1,1} Nat Nat (fun (tail : Nat) => std_nat_mul base tail) (std_nat_pow base (Nat.succ (Nat.succ Nat.zero))) (std_nat_mul base base) (std_nat_pow_two base)"
+    },
+    {
+      "declaration": "std_nat_positive_succ",
+      "source_kind": "explicit_term",
+      "term": "fun n => StdNatPositive.positive_succ n"
+    },
+    {
+      "declaration": "std_nat_one_positive",
+      "source_kind": "explicit_term",
+      "term": "StdNatPositive.positive_succ Nat.zero"
+    },
+    {
+      "declaration": "std_nat_add_positive_left",
+      "source_kind": "explicit_term",
+      "term": "fun n => fun m => fun positive_n => @StdNatPositive.rec (fun (n : Nat) => fun (positive_n : StdNatPositive n) => StdNatPositive (std_nat_add n m)) (fun (k : Nat) => StdNatPositive.positive_succ (std_nat_add k m)) n positive_n"
+    },
+    {
+      "declaration": "std_nat_add_positive_right",
+      "source_kind": "explicit_term",
+      "term": "@Nat.rec.{0} (fun (n : Nat) => forall (m : Nat), StdNatPositive m -> StdNatPositive (std_nat_add n m)) (fun (m : Nat) => fun (positive_m : StdNatPositive m) => positive_m) (fun (n : Nat) => fun (ih : forall (m : Nat), StdNatPositive m -> StdNatPositive (std_nat_add n m)) => fun (m : Nat) => fun (positive_m : StdNatPositive m) => StdNatPositive.positive_succ (std_nat_add n m))"
+    },
+    {
+      "declaration": "std_nat_mul_positive",
+      "source_kind": "explicit_term",
+      "term": "fun n => fun m => fun positive_n => fun positive_m => @StdNatPositive.rec (fun (n : Nat) => fun (positive_n : StdNatPositive n) => StdNatPositive (std_nat_mul n m)) (fun (k : Nat) => std_nat_add_positive_left m (std_nat_mul k m) positive_m) n positive_n"
+    },
+    {
+      "declaration": "std_nat_pow_positive",
+      "source_kind": "explicit_term",
+      "term": "fun base => @Nat.rec.{0} (fun (exponent : Nat) => StdNatPositive base -> StdNatPositive (std_nat_pow base exponent)) (fun (positive_base : StdNatPositive base) => std_nat_one_positive) (fun (exponent : Nat) => fun (ih : StdNatPositive base -> StdNatPositive (std_nat_pow base exponent)) => fun (positive_base : StdNatPositive base) => std_nat_mul_positive base (std_nat_pow base exponent) positive_base (ih positive_base))"
+    },
+    {
+      "declaration": "std_nat_pow_succ_base_positive",
+      "source_kind": "explicit_term",
+      "term": "fun base => fun exponent => std_nat_pow_positive (Nat.succ base) exponent (std_nat_positive_succ base)"
+    }
+  ],
+  "acceptance": {
+    "required": ["decode_module_cert", "verify_module_cert"],
+    "accepted_artifact": "Proofs/Ai/NumberTheory/StdNatArithmetic/certificate.npcert"
+  }
+}

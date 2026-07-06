@@ -1,0 +1,24 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.Modularity.LevelLowering",
+  "source": "Proofs/Ai/Modularity/LevelLowering/source.npa",
+  "certificate": "Proofs/Ai/Modularity/LevelLowering/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:88bf754c456ab2b82d1095aa53308b33926d32d72eb8ae6d96694ef4c96201c6",
+  "certificate_file_sha256": "sha256:4cccddf8f12cfc450b17ee7be90aaa510adb21149a8dd92319838ed15484cba5",
+  "export_hash": "sha256:bb19e97c18af74c522f575410ad4bb35f8965d2156c0d6517ab12903c53765d7",
+  "axiom_report_hash": "sha256:70b2d0f35f9ebfff46bdf399b80487f0c76ffd6460ab930f733af1f889d2fc65",
+  "certificate_hash": "sha256:fbd5c5bb780f985e6866b36955e0f1192af9328a9e7079d31ac6c7e64618fc76",
+  "imports": ["Std.Logic.Eq"],
+  "axioms": [],
+  "declarations": [
+    { "name": "LevelLoweringData", "kind": "def" },
+    { "name": "level_lowering_data_intro", "kind": "theorem" },
+    { "name": "level_lowering_conductor_newform_dependency_map_surface", "kind": "theorem" },
+    { "name": "level_lowering_conclusion_from_dependency_map", "kind": "theorem" },
+    { "name": "level_lowering_conclusion_from_data", "kind": "theorem" },
+    { "name": "level_lowering_non_frey_representation_reuse", "kind": "theorem" }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

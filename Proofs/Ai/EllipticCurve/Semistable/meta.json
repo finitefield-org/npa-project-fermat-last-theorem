@@ -1,0 +1,26 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.EllipticCurve.Semistable",
+  "source": "Proofs/Ai/EllipticCurve/Semistable/source.npa",
+  "certificate": "Proofs/Ai/EllipticCurve/Semistable/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:87339d0885136e8e788c1318dc97f9c39c7123a799a75791c69ad4f0a56c01cf",
+  "certificate_file_sha256": "sha256:2e35c3a9c0f20c9df571ec8e1139f18f05c283b2bc98b10be4543308d6cffc1c",
+  "export_hash": "sha256:ffb6a715a72add9df2bb037f585948b22f6cbde7ddc523b4bd5cff6f1a2dae13",
+  "axiom_report_hash": "sha256:fc1362a9dc3edba66b0970deaeffe74335bb3490e59532e77f1dbe96cd5e1839",
+  "certificate_hash": "sha256:f4f5491a17d5037e09c4ac9415fbffb2db8d92c3b397ced4ec64ba5f2a209d40",
+  "imports": ["Std.Logic.Eq", "Proofs.Ai.EllipticCurve.Reduction"],
+  "axioms": [],
+  "declarations": [
+    { "name": "EllipticSemistabilityData", "kind": "def" },
+    { "name": "elliptic_semistability_data_intro", "kind": "theorem" },
+    { "name": "elliptic_semistability_reduction_data", "kind": "theorem" },
+    { "name": "elliptic_semistable_reduction_type", "kind": "theorem" },
+    { "name": "semistability_general_elliptic_curve_predicate", "kind": "theorem" },
+    { "name": "semistability_not_frey_specific", "kind": "theorem" },
+    { "name": "semistability_reduction_compatibility", "kind": "theorem" },
+    { "name": "elliptic_tate_curve_uniformization_l2_derived_certificate_statement", "kind": "theorem" }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.LocalField",
+  "source": "Proofs/Ai/NumberTheory/LocalField/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/LocalField/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:2038d229858545f5edb5677d88f6364e821c026d7a7fe720cc8478f7a1c8a614",
+  "certificate_file_sha256": "sha256:becb9230be67a4052305b6208b0e99ae56030d1ec3cc9e0952009c90d79dea74",
+  "export_hash": "sha256:b57e2efbfd618dcac4f83bc18cd836f2a1f806abfc2b560686b0670b6daa9115",
+  "axiom_report_hash": "sha256:1b1a79456ee1ba2bc13de73e311a14ccd977b26904fabc748558b5350010ab1b",
+  "certificate_hash": "sha256:0d4160518c57c091e0319676877ba641920e3fe0613e08b303400ce9d85346bd",
+  "imports": ["Std.Logic.Eq", "Proofs.Ai.NumberTheory.Valuation", "Proofs.Ai.NumberTheory.Padic"],
+  "axioms": [],
+  "declarations": [
+    { "name": "ostrowski_dvr_valuation_completion_dependency_surface", "kind": "theorem" },
+    { "name": "ramification_vocabulary_shared_with_galois_representation_surface", "kind": "theorem" }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.EllipticCurve.Reduction",
+  "source": "Proofs/Ai/EllipticCurve/Reduction/source.npa",
+  "certificate": "Proofs/Ai/EllipticCurve/Reduction/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:fa726e1a0432f16eb7397c16394a8348cfbd4548b898d57f3832b3cf27c89660",
+  "certificate_file_sha256": "sha256:f5a29784651bd5ae8d5f142b3f25161be3f9a101c24419a7e1c87d6b152d6017",
+  "export_hash": "sha256:98cce3639cf36fd481b05b6beedb97e2a862ce6737d38a76ba1d88da5d04062b",
+  "axiom_report_hash": "sha256:b65968f642fe1a611c9011a9d688ada7e060a16ae1485b479d59ba1a52594699",
+  "certificate_hash": "sha256:afe0ca47c7fecbf59caa0cb0f75efd9eb3eff38b02040ec50bab2e6536b5676f",
+  "imports": ["Std.Logic.Eq", "Proofs.Ai.NumberTheory.LocalField"],
+  "axioms": [],
+  "declarations": [
+    { "name": "LocalFieldValuationInput", "kind": "def" },
+    { "name": "EllipticReductionData", "kind": "def" },
+    { "name": "local_field_valuation_input_intro", "kind": "theorem" },
+    { "name": "local_field_valuation_input_local_field", "kind": "theorem" },
+    { "name": "local_field_valuation_input_valuation", "kind": "theorem" },
+    { "name": "elliptic_reduction_data_intro", "kind": "theorem" },
+    { "name": "elliptic_reduction_local_valuation_input", "kind": "theorem" },
+    { "name": "elliptic_reduction_local_field_dependency", "kind": "theorem" },
+    { "name": "elliptic_reduction_valuation_dependency", "kind": "theorem" },
+    { "name": "elliptic_reduction_conductor", "kind": "theorem" },
+    { "name": "elliptic_reduction_type", "kind": "theorem" },
+    { "name": "elliptic_minimal_model", "kind": "theorem" },
+    { "name": "elliptic_reduction_compatibility", "kind": "theorem" },
+    { "name": "elliptic_neron_model_proper_mapping_l2_derived_certificate_statement", "kind": "theorem" }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

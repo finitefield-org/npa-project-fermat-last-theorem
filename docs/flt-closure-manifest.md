@@ -1,0 +1,115 @@
+# Fermat Last Theorem Closure Manifest
+
+Generated from `/Users/kazuyoshitoshiya/ff/npa/proofs/Proofs/Ai/NumberTheory/FermatLastTheorem` imports.
+
+- Copied `Proofs.Ai.*` modules: 104
+- FLT project modules: 82
+- External `Std.*` imports: Std.Logic.Eq, Std.Nat.Basic
+- Missing imports: none
+
+## Copied Modules
+
+- `Proofs.Ai.Algebra.AbstractField`
+- `Proofs.Ai.Algebra.AbstractOrderedField`
+- `Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge`
+- `Proofs.Ai.Algebra.AbstractRing`
+- `Proofs.Ai.Algebra.AbstractSquareNormalize`
+- `Proofs.Ai.Analysis.AbstractFixedPoint`
+- `Proofs.Ai.Analysis.AbstractMetricTopology`
+- `Proofs.Ai.Analysis.AbstractNormedSpace`
+- `Proofs.Ai.EllipticCurve.Reduction`
+- `Proofs.Ai.EllipticCurve.Semistable`
+- `Proofs.Ai.EqReasoning`
+- `Proofs.Ai.Logic.Iff`
+- `Proofs.Ai.Modularity.LevelLowering`
+- `Proofs.Ai.Modularity.Lifting`
+- `Proofs.Ai.Modularity.Ribet`
+- `Proofs.Ai.Modularity.Semistable`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.GlobalEliminationPart63`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.GlobalEliminationPart67`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.GlobalEliminationPart68`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.GlobalEliminationPart74`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart04`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart23`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart27`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart31`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart34`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart35`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart44`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart49`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart50`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart56`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart62`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart65`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart69`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPart71`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart05`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart24`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart25`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart26`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart29`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart43`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart47`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart51`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart58`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart70`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart73`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositivePart75`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotPrimitiveNormalizationPart08`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotRawPart09`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.NotRawPart45`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveArithmeticPart40`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveArithmeticPart48`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveArithmeticPart60`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationPart33`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationPart36`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationPart39`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationPart46`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationPart54`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationPart59`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart10`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart12`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart14`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart16`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart18`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart22`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart28`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart30`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart32`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart37`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart41`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart52`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart57`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart66`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerPart78`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionPart03`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionPart55`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionPart61`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionPart72`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionPart76`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.RawEliminationProviderPart11`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.RouteModularityLawPart13`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositivePart06`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositivePart15`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositivePart17`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositivePart19`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositivePart21`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositivePart42`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositivePart53`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositivePart64`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositivePart77`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositivePart81`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.SolutionRawPart20`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.StdIntPart02`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatPart01`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatPart07`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatPart38`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatPart79`
+- `Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatPart80`
+- `Proofs.Ai.NumberTheory.LocalField`
+- `Proofs.Ai.NumberTheory.Padic`
+- `Proofs.Ai.NumberTheory.StdIntArithmetic`
+- `Proofs.Ai.NumberTheory.StdNatArithmetic`
+- `Proofs.Ai.NumberTheory.Valuation`
+- `Proofs.Ai.Vector.AbstractSpace`
