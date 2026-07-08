@@ -1,0 +1,2 @@
+/proofs/generated/*.json
+!/proofs/generated/README.md
