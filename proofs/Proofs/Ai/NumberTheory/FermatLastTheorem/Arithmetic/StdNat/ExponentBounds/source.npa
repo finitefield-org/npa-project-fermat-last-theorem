@@ -1,0 +1,28 @@
+import Std.Logic.Eq
+import Std.Nat.Basic
+import Proofs.Ai.Logic.Iff
+import Proofs.Ai.NumberTheory.FermatLastTheorem
+
+theorem fermat_std_nat_at_least_three_intro :
+  forall (n : Nat), forall (k : Nat), forall (eq_n : @Eq.{1} Nat n (FermatStdNatThreePlus k)), FermatStdNatAtLeastThree n :=
+  fun n => fun k => fun eq_n => fun (Q : Prop) => fun (mk : forall (k : Nat), forall (eq_n : @Eq.{1} Nat n (FermatStdNatThreePlus k)), Q) => mk k eq_n
+
+theorem fermat_std_nat_at_least_three_of_three_successors :
+  forall (k : Nat), FermatStdNatAtLeastThree (Nat.succ (Nat.succ (Nat.succ k))) :=
+  fun k => @fermat_std_nat_at_least_three_intro (Nat.succ (Nat.succ (Nat.succ k))) k (@Eq.refl.{1} Nat (Nat.succ (Nat.succ (Nat.succ k))))
+
+theorem fermat_std_nat_three_plus_at_least_three :
+  forall (k : Nat), FermatStdNatAtLeastThree (FermatStdNatThreePlus k) :=
+  fun k => @fermat_std_nat_at_least_three_intro (FermatStdNatThreePlus k) k (@Eq.refl.{1} Nat (FermatStdNatThreePlus k))
+
+theorem fermat_std_nat_three_at_least_three :
+  FermatStdNatAtLeastThree (Nat.succ (Nat.succ (Nat.succ Nat.zero))) :=
+  @fermat_std_nat_at_least_three_of_three_successors Nat.zero
+
+theorem fermat_std_nat_four_at_least_three :
+  FermatStdNatAtLeastThree (Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero)))) :=
+  @fermat_std_nat_at_least_three_of_three_successors (Nat.succ Nat.zero)
+
+theorem fermat_std_nat_at_least_three_elim :
+  forall (n : Nat), forall (ge_three : FermatStdNatAtLeastThree n), forall (Q : Prop), forall (mk : forall (k : Nat), forall (eq_n : @Eq.{1} Nat n (FermatStdNatThreePlus k)), Q), Q :=
+  fun n => fun ge_three => fun Q => fun mk => ge_three Q mk

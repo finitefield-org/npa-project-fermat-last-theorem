@@ -1,0 +1,25 @@
+{
+  "schema": "npa-ai-proof-replay-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentMul",
+  "trusted": false,
+  "profile": "explicit_term_source_certificate_handoff",
+  "steps": [
+    {
+      "declaration": "fermat_std_nat_equation_from_exponent_mul_factor_left",
+      "source_kind": "explicit_term",
+      "term": "fun x => fun y => fun z => fun n => fun m => fun fermat_equation => @eq_trans.{1} Nat (std_nat_add (std_nat_pow (std_nat_pow x n) m) (std_nat_pow (std_nat_pow y n) m)) (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_pow (std_nat_pow z n) m) (@eq_symm.{1} Nat (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_add (std_nat_pow (std_nat_pow x n) m) (std_nat_pow (std_nat_pow y n) m)) (@eq_congr2.{1,1,1} Nat Nat Nat std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow (std_nat_pow x n) m) (std_nat_pow y (std_nat_mul n m)) (std_nat_pow (std_nat_pow y n) m) (std_nat_pow_mul x n m) (std_nat_pow_mul y n m))) (@eq_trans.{1} Nat (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_pow z (std_nat_mul n m)) (std_nat_pow (std_nat_pow z n) m) fermat_equation (std_nat_pow_mul z n m))"
+    },
+    {
+      "declaration": "fermat_std_nat_equation_from_exponent_mul_factor_right",
+      "source_kind": "explicit_term",
+      "term": "fun x => fun y => fun z => fun n => fun m => fun fermat_equation => @eq_trans.{1} Nat (std_nat_add (std_nat_pow (std_nat_pow x m) n) (std_nat_pow (std_nat_pow y m) n)) (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_pow (std_nat_pow z m) n) (@eq_symm.{1} Nat (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_add (std_nat_pow (std_nat_pow x m) n) (std_nat_pow (std_nat_pow y m) n)) (@eq_congr2.{1,1,1} Nat Nat Nat std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow (std_nat_pow x m) n) (std_nat_pow y (std_nat_mul n m)) (std_nat_pow (std_nat_pow y m) n) (std_nat_pow_mul_commuted x n m) (std_nat_pow_mul_commuted y n m))) (@eq_trans.{1} Nat (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_pow z (std_nat_mul n m)) (std_nat_pow (std_nat_pow z m) n) fermat_equation (std_nat_pow_mul_commuted z n m))"
+    }
+  ],
+  "acceptance": {
+    "required": [
+      "decode_module_cert",
+      "verify_module_cert"
+    ],
+    "accepted_artifact": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/StdNat/ExponentMul/certificate.npcert"
+  }
+}

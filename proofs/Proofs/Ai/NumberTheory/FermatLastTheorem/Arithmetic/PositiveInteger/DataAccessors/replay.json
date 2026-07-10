@@ -1,0 +1,55 @@
+{
+  "schema": "npa-ai-proof-replay-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.DataAccessors",
+  "trusted": false,
+  "profile": "explicit_term_source_certificate_handoff",
+  "steps": [
+    {
+      "declaration": "fermat_positive_integer_solution_positive_x",
+      "source_kind": "explicit_term",
+      "term": "fun NatCarrier => fun Int => fun Pow => fun Add => fun EqualInt => fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun solution => solution (Positive x) (fun (positive_x : Positive x) => fun (positive_y : Positive y) => fun (positive_z : Positive z) => fun (nonzero_x : Nonzero x) => fun (nonzero_y : Nonzero y) => fun (nonzero_z : Nonzero z) => fun (exponent_large : ExponentAtLeastThree n) => fun (fermat_equation : EqualInt (Add (Pow x n) (Pow y n)) (Pow z n)) => positive_x)"
+    },
+    {
+      "declaration": "fermat_positive_integer_solution_positive_y",
+      "source_kind": "explicit_term",
+      "term": "fun NatCarrier => fun Int => fun Pow => fun Add => fun EqualInt => fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun solution => solution (Positive y) (fun (positive_x : Positive x) => fun (positive_y : Positive y) => fun (positive_z : Positive z) => fun (nonzero_x : Nonzero x) => fun (nonzero_y : Nonzero y) => fun (nonzero_z : Nonzero z) => fun (exponent_large : ExponentAtLeastThree n) => fun (fermat_equation : EqualInt (Add (Pow x n) (Pow y n)) (Pow z n)) => positive_y)"
+    },
+    {
+      "declaration": "fermat_positive_integer_solution_positive_z",
+      "source_kind": "explicit_term",
+      "term": "fun NatCarrier => fun Int => fun Pow => fun Add => fun EqualInt => fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun solution => solution (Positive z) (fun (positive_x : Positive x) => fun (positive_y : Positive y) => fun (positive_z : Positive z) => fun (nonzero_x : Nonzero x) => fun (nonzero_y : Nonzero y) => fun (nonzero_z : Nonzero z) => fun (exponent_large : ExponentAtLeastThree n) => fun (fermat_equation : EqualInt (Add (Pow x n) (Pow y n)) (Pow z n)) => positive_z)"
+    },
+    {
+      "declaration": "fermat_positive_integer_solution_nonzero_x",
+      "source_kind": "explicit_term",
+      "term": "fun NatCarrier => fun Int => fun Pow => fun Add => fun EqualInt => fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun solution => solution (Nonzero x) (fun (positive_x : Positive x) => fun (positive_y : Positive y) => fun (positive_z : Positive z) => fun (nonzero_x : Nonzero x) => fun (nonzero_y : Nonzero y) => fun (nonzero_z : Nonzero z) => fun (exponent_large : ExponentAtLeastThree n) => fun (fermat_equation : EqualInt (Add (Pow x n) (Pow y n)) (Pow z n)) => nonzero_x)"
+    },
+    {
+      "declaration": "fermat_positive_integer_solution_nonzero_y",
+      "source_kind": "explicit_term",
+      "term": "fun NatCarrier => fun Int => fun Pow => fun Add => fun EqualInt => fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun solution => solution (Nonzero y) (fun (positive_x : Positive x) => fun (positive_y : Positive y) => fun (positive_z : Positive z) => fun (nonzero_x : Nonzero x) => fun (nonzero_y : Nonzero y) => fun (nonzero_z : Nonzero z) => fun (exponent_large : ExponentAtLeastThree n) => fun (fermat_equation : EqualInt (Add (Pow x n) (Pow y n)) (Pow z n)) => nonzero_y)"
+    },
+    {
+      "declaration": "fermat_positive_integer_solution_nonzero_z",
+      "source_kind": "explicit_term",
+      "term": "fun NatCarrier => fun Int => fun Pow => fun Add => fun EqualInt => fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun solution => solution (Nonzero z) (fun (positive_x : Positive x) => fun (positive_y : Positive y) => fun (positive_z : Positive z) => fun (nonzero_x : Nonzero x) => fun (nonzero_y : Nonzero y) => fun (nonzero_z : Nonzero z) => fun (exponent_large : ExponentAtLeastThree n) => fun (fermat_equation : EqualInt (Add (Pow x n) (Pow y n)) (Pow z n)) => nonzero_z)"
+    },
+    {
+      "declaration": "fermat_positive_integer_solution_exponent_at_least_three",
+      "source_kind": "explicit_term",
+      "term": "fun NatCarrier => fun Int => fun Pow => fun Add => fun EqualInt => fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun solution => solution (ExponentAtLeastThree n) (fun (positive_x : Positive x) => fun (positive_y : Positive y) => fun (positive_z : Positive z) => fun (nonzero_x : Nonzero x) => fun (nonzero_y : Nonzero y) => fun (nonzero_z : Nonzero z) => fun (exponent_large : ExponentAtLeastThree n) => fun (fermat_equation : EqualInt (Add (Pow x n) (Pow y n)) (Pow z n)) => exponent_large)"
+    },
+    {
+      "declaration": "fermat_positive_integer_solution_equation",
+      "source_kind": "explicit_term",
+      "term": "fun NatCarrier => fun Int => fun Pow => fun Add => fun EqualInt => fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun solution => solution (EqualInt (Add (Pow x n) (Pow y n)) (Pow z n)) (fun (positive_x : Positive x) => fun (positive_y : Positive y) => fun (positive_z : Positive z) => fun (nonzero_x : Nonzero x) => fun (nonzero_y : Nonzero y) => fun (nonzero_z : Nonzero z) => fun (exponent_large : ExponentAtLeastThree n) => fun (fermat_equation : EqualInt (Add (Pow x n) (Pow y n)) (Pow z n)) => fermat_equation)"
+    }
+  ],
+  "acceptance": {
+    "required": [
+      "decode_module_cert",
+      "verify_module_cert"
+    ],
+    "accepted_artifact": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/DataAccessors/certificate.npcert"
+  }
+}

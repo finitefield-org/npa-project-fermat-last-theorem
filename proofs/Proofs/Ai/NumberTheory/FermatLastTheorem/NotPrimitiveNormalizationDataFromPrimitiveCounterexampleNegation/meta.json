@@ -1,0 +1,290 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPrimitiveNormalizationDataFromPrimitiveCounterexampleNegation",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/NotPrimitiveNormalizationDataFromPrimitiveCounterexampleNegation/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/NotPrimitiveNormalizationDataFromPrimitiveCounterexampleNegation/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:833e8fdd918b6a807708e27d52a47e6a95d1f8ab00d2c097820bdfbac472fe39",
+  "certificate_file_sha256": "sha256:dd4239bc4d97bb99213747347e1b8857123e99a7383eb75262fff6a0deee4fe9",
+  "export_hash": "sha256:47136c12cbd504187059a0453a0f9e39b2ce3604bf856f2794364a1deb6ba31d",
+  "axiom_report_hash": "sha256:e23033f3e7cee125ddf5642bb63545431c8ff9af4868e67a51275c5bdf078057",
+  "certificate_hash": "sha256:a35085c9b5ab5532613426f3bc6c46e7f6d94b7589c7677469d3577b2263bc9a",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.Algebra.AbstractField",
+    "Proofs.Ai.Algebra.AbstractOrderedField",
+    "Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge",
+    "Proofs.Ai.Modularity.LevelLowering",
+    "Proofs.Ai.Modularity.Ribet",
+    "Proofs.Ai.Modularity.Lifting",
+    "Proofs.Ai.Modularity.Semistable",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ThreePlusRoute",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatAtLeastThreeIntro",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdIntNotPositiveIntegerSolutionFromMulFactorRightRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionDataFromIntegerEmbedding",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremFromIntegerEmbeddingAndAmbientPositiveNonzeroNoPositiveSolution",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveArithmeticSolutionStdNatExponentFromPositiveIntegerSolutionDataNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawFromOrderedFieldPositiveIntegerRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatPositiveIntegerSolutionFromMulFactorLeft"
+  ],
+  "axioms": [],
+  "declarations": [
+    {
+      "name": "fermat_not_primitive_normalization_data_from_primitive_counterexample_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_frey_model_data_intro",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_frey_model_builds_curve",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_frey_model_discriminant_control",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_frey_model_conductor_control",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_frey_model_minimal_model",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_frey_model_galois_representation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_frey_semistability_from_model_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_frey_model_data_false_from_semistability_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_frey_model_data_from_semistability_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_wiles_ribet_route_data_intro",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_level_two_obstruction_data_intro",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_counterexample_data_intro",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_level_two_obstruction_data_level_two_obstruction_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_level_two_obstruction_data_contradiction_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_counterexample_data_counterexample_contradicted_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_counterexample_data_no_counterexample_from_contradicted_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_level_two_contradiction_from_level_two_obstruction_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_counterexample_from_no_counterexample_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_counterexample_from_obstruction_and_no_counterexample_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_wiles_ribet_route_data_from_modularity_level_lowering_and_contradiction_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_route_frey_semistability",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_route_semistable_modularity",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_route_no_bridge_axiom_dependency",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_route_ribet_level_lowering",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_route_level_two_contradiction",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_route_no_counterexample_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_counterexample_from_wiles_ribet_route",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_counterexample_from_frey_model_route",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_frey_model_data_false_from_no_counterexample_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_frey_model_data_from_no_counterexample_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_semistable_modular_from_frey_model_route",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_bridge_axiom_from_frey_model_route",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_ribet_lowering_from_frey_model_route",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_level_two_contradiction_from_frey_model_route",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_primitive_frey_route_data_intro",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_primitive_frey_route_primitive_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_primitive_frey_route_realizes",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_primitive_frey_route_frey_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_primitive_frey_route_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_semistable_modular_from_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_bridge_axiom_from_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_ribet_lowering_from_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_level_two_contradiction_from_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_counterexample_from_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_primitive_frey_route_data_false_from_no_counterexample_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_primitive_frey_route_data_from_no_counterexample_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_primitive_frey_route_data_intro",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_primitive_frey_route_normalization_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_primitive_frey_route_primitive_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_primitive_frey_route_realizes_primitive",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_primitive_frey_route_frey_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_primitive_frey_route_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_semistable_modular_from_raw_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_bridge_axiom_from_raw_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_ribet_lowering_from_raw_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_primitive_counterexample_from_raw_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_level_two_contradiction_from_raw_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_no_counterexample_from_raw_primitive_frey_route_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_primitive_frey_route_data_false_from_no_counterexample_refutation",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

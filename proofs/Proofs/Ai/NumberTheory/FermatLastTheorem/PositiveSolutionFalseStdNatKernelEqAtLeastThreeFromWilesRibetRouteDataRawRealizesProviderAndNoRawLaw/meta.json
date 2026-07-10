@@ -1,0 +1,339 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionFalseStdNatKernelEqAtLeastThreeFromWilesRibetRouteDataRawRealizesProviderAndNoRawLaw",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/PositiveSolutionFalseStdNatKernelEqAtLeastThreeFromWilesRibetRouteDataRawRealizesProviderAndNoRawLaw/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/PositiveSolutionFalseStdNatKernelEqAtLeastThreeFromWilesRibetRouteDataRawRealizesProviderAndNoRawLaw/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:414b45cc5649a657237ffcad255f9de08c4bf451eb053bdbec6a292886a674de",
+  "certificate_file_sha256": "sha256:11e670a34af291ceced19ce2d3a063108a9781e88d8294c1bf179b2c783853a6",
+  "export_hash": "sha256:685174588c03aaed6932e3cb68c76739d15f46928f5052f8118c64f52d7ee3ba",
+  "axiom_report_hash": "sha256:68d2d0f8f4785a32c990f342ca66f42909f5de4966e98ff2c4c164eba1211ac1",
+  "certificate_hash": "sha256:5f619eb63f9cdd758a15e0e35400bb4bedadbb313b74d7f8a4131d622d367948",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.Algebra.AbstractField",
+    "Proofs.Ai.Algebra.AbstractOrderedField",
+    "Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge",
+    "Proofs.Ai.Modularity.LevelLowering",
+    "Proofs.Ai.Modularity.Ribet",
+    "Proofs.Ai.Modularity.Lifting",
+    "Proofs.Ai.Modularity.Semistable",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ThreePlusRoute",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatAtLeastThreeIntro",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdIntNotPositiveIntegerSolutionFromMulFactorRightRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionDataFromIntegerEmbedding",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremFromIntegerEmbeddingAndAmbientPositiveNonzeroNoPositiveSolution",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveArithmeticSolutionStdNatExponentFromPositiveIntegerSolutionDataNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawFromOrderedFieldPositiveIntegerRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatPositiveIntegerSolutionFromMulFactorLeft",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPrimitiveNormalizationDataFromPrimitiveCounterexampleNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotRawPrimitiveFreyRouteDataFromNoCounterexampleNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseFromSolutionRawPrimitiveFreyRouteProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.RawEliminationProviderFromRawPrimitiveFreyRouteProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerEquationFalseFromPrimitiveNormalizationProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.RouteModularityLawFromSemistableModularityData",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerEquationFalseFromGlobalRawRefutationDataAndRouteData",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawStdNatExponentFromSolutionRawEliminationProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseStdNatKernelEqAtLeastThreeFromSolutionFreyModelAndRouteLawsAndSelectedNoRawFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawStdNatKernelEqAtLeastThreeFromSolutionNormalizationLawsBuildsCurveAndRouteLawsAndSelectedNoRawFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseStdNatKernelEqAtLeastThreeFromSolutionNormalizationLawsBuildsCurveAndSemistableLevelLoweringObstructionDataAndSelectedRawFalseFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawStdNatKernelEqAtLeastThreeFromSolutionNormalizationLawsBuildsCurveAndSemistableModularityLawsAndSelectedNoRawFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SolutionRawPrimitiveFreyRouteProviderStdNatKernelEqAtLeastThreeFromSolutionNormalizationLawsBuildsCurveAndMinimalModularityLiftingCoreIdentityAndSelectedRawRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawStdNatKernelEqAtLeastThreeFromSolutionNormalizationLawsBuildsCurveAndMinimalModularityLiftingCoreIdentityAndSelectedRawRefutationViaRawFalseFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseStdNatExponentFromSolutionNormalizationAndPrimitiveRouteProviderAndSelectedRawRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremStdNatExponentFromSolutionFreyModelAndRouteData",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveIntegerSolutionStdNatKernelEqAtLeastThreeFromOrderedFieldSolutionBuildsCurveAndFreyModelLawsAndRouteDataAndGlobalRawRefutationData",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveSolutionStdNatKernelEqAtLeastThreeFromOrderedFieldSolutionBuildsCurveAndFreyModelLawsAndRouteDataAndGlobalRawEliminationProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveSolutionStdNatExponentFromSolutionBuildsCurveAndFreyModelLawsAndRouteDataAndGlobalRawRefutationData",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPositiveIntegerStdNatExponentFromOrderedFieldSolutionNormalizationLawsBuildsCurveAndRouteDataAndGlobalRawRefutationData",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerEquationNotStdNatExponentFromOrderedFieldSolutionNormalizationLawsBuildsCurveAndRouteLawsAndGlobalRawRefutationData",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveIntegerSolutionStdNatExponentFromSolutionNormalizationLawsBuildsCurveAndRouteLawsAndGlobalRawEliminationProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseStdNatExponentFromRouteDataAndSelectedRawRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPositiveArithmeticFromNoCounterexampleLawsBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerGlobalEliminationDataStdNatExponentFromOrderedFieldNoCounterexampleLawsBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationFalseStdNatKernelEqAtLeastThreeFromOrderedFieldLevelTwoObstructionLawsBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPositiveArithmeticFromOrderedFieldLevelLoweringLawsBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPositiveIntegerFromOrderedFieldSemistableModularityLawsBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationNotStdNatKernelEqAtLeastThreeFromModularityLiftingLawsBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerEquationFalseStdNatKernelEqAtLeastThreeFromModularityLiftingLawsLevelLoweringLawsContradictionLawsRawRealizesProviderAndNoRawLaw",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatEquationFalseFromStdIntEmbeddingPreservationAndOrderedFieldModularityLiftingLawsLevelLoweringLawsContradictionLawsAndSelectedRawRefutationThreePlus",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationFalseStdNatExponentFromModularityConclusionLawsBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveArithmeticSolutionFalseStdNatExponentFromSemistableAssumptionsIdentityBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerGlobalEliminationDataStdNatExponentFromSemistableRouteIdentityBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawStdNatKernelEqAtLeastThreeFromOrderedFieldLevelLoweringCoreLawsBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveIntegerSolutionStdNatKernelEqAtLeastThreeFromOrderedFieldMinimalModularityLiftingCoreBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremFromSelectedRawCounterexampleFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotRawCounterexampleStdNatKernelEqAtLeastThreeFromSelectedRouteFactsContradictionFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationNotStdNatKernelEqAtLeastThreeFromSelectedLevelTwoFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveSolutionStdNatKernelEqAtLeastThreeFromSelectedNoRawFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveArithmeticSolutionFalseStdNatExponentFromOrderedFieldGlobalRawRefutationDataViaSelectedNoRaw",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremStdNatKernelEqAtLeastThreeFromSelectedRawFalseFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremPositiveIntegerStdNatExponentFromSelectedRawArithmeticFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveIntegerSolutionViaSelectedGlobalEliminationDataFromSelectedRawFalseFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseStdNatKernelEqAtLeastThreeFromOrderedFieldNoCounterexampleDataBridgeFree",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawStdNatKernelEqAtLeastThreeFromThreePlusRoute",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveEquationNotStdNatKernelEqAtLeastThreeFromGlobalEliminationData"
+  ],
+  "axioms": [
+    "Eq.rec"
+  ],
+  "declarations": [
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_ordered_field_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_ordered_field_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_false_from_std_int_embedding_and_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_not_from_std_int_embedding_and_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_false_from_std_int_embedding_and_ordered_field_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_not_from_std_int_embedding_and_ordered_field_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_false_from_std_int_embedding_and_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_not_from_std_int_embedding_and_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_false_from_std_int_embedding_and_ordered_field_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_not_from_std_int_embedding_and_ordered_field_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_false_from_std_int_embedding_preservation_and_ordered_field_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_derived_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_not_from_std_int_embedding_preservation_and_ordered_field_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_derived_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_false_from_std_int_embedding_preservation_and_ordered_field_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_derived_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_not_from_std_int_embedding_preservation_and_ordered_field_wiles_ribet_route_data_raw_realizes_provider_and_no_raw_law_derived_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_global_elimination_data_std_nat_kernel_eq_at_least_three_from_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_global_elimination_data_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_and_global_raw_refutation_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_global_elimination_data_std_nat_kernel_eq_at_least_three_from_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_global_elimination_data_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_ordered_field_route_data_raw_realizes_provider_and_no_raw_law",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_ordered_field_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_ordered_field_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_ordered_field_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_ordered_field_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_ordered_field_global_normalization_laws_builds_curve_and_route_laws",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

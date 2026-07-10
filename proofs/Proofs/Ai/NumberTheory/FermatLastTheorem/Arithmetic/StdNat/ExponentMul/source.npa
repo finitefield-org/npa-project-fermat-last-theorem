@@ -1,0 +1,14 @@
+import Std.Logic.Eq
+import Std.Nat.Basic
+import Proofs.Ai.Logic.Iff
+import Proofs.Ai.EqReasoning
+import Proofs.Ai.NumberTheory.StdNatArithmetic
+import Proofs.Ai.NumberTheory.FermatLastTheorem
+
+theorem fermat_std_nat_equation_from_exponent_mul_factor_left :
+  forall (x : Nat), forall (y : Nat), forall (z : Nat), forall (n : Nat), forall (m : Nat), forall (fermat_equation : @Eq.{1} Nat (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_pow z (std_nat_mul n m))), @Eq.{1} Nat (std_nat_add (std_nat_pow (std_nat_pow x n) m) (std_nat_pow (std_nat_pow y n) m)) (std_nat_pow (std_nat_pow z n) m) :=
+  fun x => fun y => fun z => fun n => fun m => fun fermat_equation => @eq_trans.{1} Nat (std_nat_add (std_nat_pow (std_nat_pow x n) m) (std_nat_pow (std_nat_pow y n) m)) (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_pow (std_nat_pow z n) m) (@eq_symm.{1} Nat (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_add (std_nat_pow (std_nat_pow x n) m) (std_nat_pow (std_nat_pow y n) m)) (@eq_congr2.{1,1,1} Nat Nat Nat std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow (std_nat_pow x n) m) (std_nat_pow y (std_nat_mul n m)) (std_nat_pow (std_nat_pow y n) m) (std_nat_pow_mul x n m) (std_nat_pow_mul y n m))) (@eq_trans.{1} Nat (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_pow z (std_nat_mul n m)) (std_nat_pow (std_nat_pow z n) m) fermat_equation (std_nat_pow_mul z n m))
+
+theorem fermat_std_nat_equation_from_exponent_mul_factor_right :
+  forall (x : Nat), forall (y : Nat), forall (z : Nat), forall (n : Nat), forall (m : Nat), forall (fermat_equation : @Eq.{1} Nat (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_pow z (std_nat_mul n m))), @Eq.{1} Nat (std_nat_add (std_nat_pow (std_nat_pow x m) n) (std_nat_pow (std_nat_pow y m) n)) (std_nat_pow (std_nat_pow z m) n) :=
+  fun x => fun y => fun z => fun n => fun m => fun fermat_equation => @eq_trans.{1} Nat (std_nat_add (std_nat_pow (std_nat_pow x m) n) (std_nat_pow (std_nat_pow y m) n)) (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_pow (std_nat_pow z m) n) (@eq_symm.{1} Nat (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_add (std_nat_pow (std_nat_pow x m) n) (std_nat_pow (std_nat_pow y m) n)) (@eq_congr2.{1,1,1} Nat Nat Nat std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow (std_nat_pow x m) n) (std_nat_pow y (std_nat_mul n m)) (std_nat_pow (std_nat_pow y m) n) (std_nat_pow_mul_commuted x n m) (std_nat_pow_mul_commuted y n m))) (@eq_trans.{1} Nat (std_nat_add (std_nat_pow x (std_nat_mul n m)) (std_nat_pow y (std_nat_mul n m))) (std_nat_pow z (std_nat_mul n m)) (std_nat_pow (std_nat_pow z m) n) fermat_equation (std_nat_pow_mul_commuted z n m))

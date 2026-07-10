@@ -1,0 +1,20 @@
+{
+  "schema": "npa-ai-proof-replay-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+  "trusted": false,
+  "profile": "explicit_term_source_certificate_handoff",
+  "steps": [
+    {
+      "declaration": "fermat_positive_integer_solution_data_intro",
+      "source_kind": "explicit_term",
+      "term": "fun NatCarrier => fun Int => fun Pow => fun Add => fun EqualInt => fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun positive_x => fun positive_y => fun positive_z => fun nonzero_x => fun nonzero_y => fun nonzero_z => fun exponent_large => fun fermat_equation => fun (Q : Prop) => fun (mk : forall (positive_x : Positive x), forall (positive_y : Positive y), forall (positive_z : Positive z), forall (nonzero_x : Nonzero x), forall (nonzero_y : Nonzero y), forall (nonzero_z : Nonzero z), forall (exponent_large : ExponentAtLeastThree n), forall (fermat_equation : EqualInt (Add (Pow x n) (Pow y n)) (Pow z n)), Q) => mk positive_x positive_y positive_z nonzero_x nonzero_y nonzero_z exponent_large fermat_equation"
+    }
+  ],
+  "acceptance": {
+    "required": [
+      "decode_module_cert",
+      "verify_module_cert"
+    ],
+    "accepted_artifact": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/Core/certificate.npcert"
+  }
+}

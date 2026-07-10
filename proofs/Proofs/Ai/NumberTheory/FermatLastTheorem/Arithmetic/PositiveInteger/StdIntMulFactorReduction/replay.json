@@ -1,0 +1,35 @@
+{
+  "schema": "npa-ai-proof-replay-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntMulFactorReduction",
+  "trusted": false,
+  "profile": "explicit_term_source_certificate_handoff",
+  "steps": [
+    {
+      "declaration": "fermat_std_int_positive_integer_solution_from_mul_factor_left",
+      "source_kind": "explicit_term",
+      "term": "fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun m => fun source => fun positive_reduced_x => fun positive_reduced_y => fun positive_reduced_z => fun nonzero_reduced_x => fun nonzero_reduced_y => fun nonzero_reduced_z => fun exponent_large_reduced => @fermat_positive_integer_solution_data_intro Nat StdInt std_int_pow std_int_add (fun (left : StdInt) => fun (right : StdInt) => @Eq.{1} StdInt left right) Positive Nonzero ExponentAtLeastThree (std_int_pow x n) (std_int_pow y n) (std_int_pow z n) m positive_reduced_x positive_reduced_y positive_reduced_z nonzero_reduced_x nonzero_reduced_y nonzero_reduced_z exponent_large_reduced (@fermat_std_int_equation_from_exponent_mul_factor_left x y z n m (source (@Eq.{1} StdInt (std_int_add (std_int_pow x (std_nat_mul n m)) (std_int_pow y (std_nat_mul n m))) (std_int_pow z (std_nat_mul n m))) (fun (positive_x : Positive x) => fun (positive_y : Positive y) => fun (positive_z : Positive z) => fun (nonzero_x : Nonzero x) => fun (nonzero_y : Nonzero y) => fun (nonzero_z : Nonzero z) => fun (exponent_large : ExponentAtLeastThree (std_nat_mul n m)) => fun (fermat_equation : @Eq.{1} StdInt (std_int_add (std_int_pow x (std_nat_mul n m)) (std_int_pow y (std_nat_mul n m))) (std_int_pow z (std_nat_mul n m))) => fermat_equation)))"
+    },
+    {
+      "declaration": "fermat_std_int_positive_integer_solution_from_mul_factor_right",
+      "source_kind": "explicit_term",
+      "term": "fun Positive => fun Nonzero => fun ExponentAtLeastThree => fun x => fun y => fun z => fun n => fun m => fun source => fun positive_reduced_x => fun positive_reduced_y => fun positive_reduced_z => fun nonzero_reduced_x => fun nonzero_reduced_y => fun nonzero_reduced_z => fun exponent_large_reduced => @fermat_positive_integer_solution_data_intro Nat StdInt std_int_pow std_int_add (fun (left : StdInt) => fun (right : StdInt) => @Eq.{1} StdInt left right) Positive Nonzero ExponentAtLeastThree (std_int_pow x m) (std_int_pow y m) (std_int_pow z m) n positive_reduced_x positive_reduced_y positive_reduced_z nonzero_reduced_x nonzero_reduced_y nonzero_reduced_z exponent_large_reduced (@fermat_std_int_equation_from_exponent_mul_factor_right x y z n m (source (@Eq.{1} StdInt (std_int_add (std_int_pow x (std_nat_mul n m)) (std_int_pow y (std_nat_mul n m))) (std_int_pow z (std_nat_mul n m))) (fun (positive_x : Positive x) => fun (positive_y : Positive y) => fun (positive_z : Positive z) => fun (nonzero_x : Nonzero x) => fun (nonzero_y : Nonzero y) => fun (nonzero_z : Nonzero z) => fun (exponent_large : ExponentAtLeastThree (std_nat_mul n m)) => fun (fermat_equation : @Eq.{1} StdInt (std_int_add (std_int_pow x (std_nat_mul n m)) (std_int_pow y (std_nat_mul n m))) (std_int_pow z (std_nat_mul n m))) => fermat_equation)))"
+    },
+    {
+      "declaration": "fermat_std_int_positive_integer_solution_from_mul_factor_left_source_positive",
+      "source_kind": "explicit_term",
+      "term": "fun x => fun y => fun z => fun n => fun m => fun source => fun exponent_large_reduced => source (@FermatPositiveIntegerSolutionData Nat StdInt std_int_pow std_int_add (fun (left : StdInt) => fun (right : StdInt) => @Eq.{1} StdInt left right) StdIntPositive StdIntNonzero FermatStdNatAtLeastThree (std_int_pow x n) (std_int_pow y n) (std_int_pow z n) m) (fun (positive_x : StdIntPositive x) => fun (positive_y : StdIntPositive y) => fun (positive_z : StdIntPositive z) => fun (nonzero_x : StdIntNonzero x) => fun (nonzero_y : StdIntNonzero y) => fun (nonzero_z : StdIntNonzero z) => fun (exponent_large_source : FermatStdNatAtLeastThree (std_nat_mul n m)) => fun (fermat_equation : @Eq.{1} StdInt (std_int_add (std_int_pow x (std_nat_mul n m)) (std_int_pow y (std_nat_mul n m))) (std_int_pow z (std_nat_mul n m))) => @fermat_std_int_positive_integer_solution_from_mul_factor_left StdIntPositive StdIntNonzero FermatStdNatAtLeastThree x y z n m source (std_int_pow_positive x n positive_x) (std_int_pow_positive y n positive_y) (std_int_pow_positive z n positive_z) (std_int_pow_nonzero x n positive_x) (std_int_pow_nonzero y n positive_y) (std_int_pow_nonzero z n positive_z) exponent_large_reduced)"
+    },
+    {
+      "declaration": "fermat_std_int_positive_integer_solution_from_mul_factor_right_source_positive",
+      "source_kind": "explicit_term",
+      "term": "fun x => fun y => fun z => fun n => fun m => fun source => fun exponent_large_reduced => source (@FermatPositiveIntegerSolutionData Nat StdInt std_int_pow std_int_add (fun (left : StdInt) => fun (right : StdInt) => @Eq.{1} StdInt left right) StdIntPositive StdIntNonzero FermatStdNatAtLeastThree (std_int_pow x m) (std_int_pow y m) (std_int_pow z m) n) (fun (positive_x : StdIntPositive x) => fun (positive_y : StdIntPositive y) => fun (positive_z : StdIntPositive z) => fun (nonzero_x : StdIntNonzero x) => fun (nonzero_y : StdIntNonzero y) => fun (nonzero_z : StdIntNonzero z) => fun (exponent_large_source : FermatStdNatAtLeastThree (std_nat_mul n m)) => fun (fermat_equation : @Eq.{1} StdInt (std_int_add (std_int_pow x (std_nat_mul n m)) (std_int_pow y (std_nat_mul n m))) (std_int_pow z (std_nat_mul n m))) => @fermat_std_int_positive_integer_solution_from_mul_factor_right StdIntPositive StdIntNonzero FermatStdNatAtLeastThree x y z n m source (std_int_pow_positive x m positive_x) (std_int_pow_positive y m positive_y) (std_int_pow_positive z m positive_z) (std_int_pow_nonzero x m positive_x) (std_int_pow_nonzero y m positive_y) (std_int_pow_nonzero z m positive_z) exponent_large_reduced)"
+    }
+  ],
+  "acceptance": {
+    "required": [
+      "decode_module_cert",
+      "verify_module_cert"
+    ],
+    "accepted_artifact": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/StdIntMulFactorReduction/certificate.npcert"
+  }
+}

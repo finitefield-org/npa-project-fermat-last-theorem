@@ -1,0 +1,63 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.DataAccessors",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/Counterexample/Raw/DataAccessors/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/Counterexample/Raw/DataAccessors/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:fe957e050967e6f5dfeff820f3dd66d91f2de597e0aa9fceb04b31c18ab32e69",
+  "certificate_file_sha256": "sha256:80360a30f355dfbe42fb7e0a2b8edb86c096d46107cb43136d5d152689152b94",
+  "export_hash": "sha256:5b123749eb831d99a7f85b8fc75484120cefc8ea85fe06af4d8d9b18e7cb9d19",
+  "axiom_report_hash": "sha256:62bfad969579b3e09333231edd401e81c960bf9b7175a186a2d3d4f510452522",
+  "certificate_hash": "sha256:1c9ed061c893dbf448655561b71df869e6a588e7db56db5e37c26514f21472c2",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem"
+  ],
+  "axioms": [],
+  "declarations": [
+    {
+      "name": "fermat_raw_counterexample_data_intro",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_positive_x",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_positive_y",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_positive_z",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_nonzero_x",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_nonzero_y",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_nonzero_z",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_exponent_at_least_three",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_equation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_from_positive_solution_data",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

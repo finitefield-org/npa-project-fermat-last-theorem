@@ -1,0 +1,49 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentBounds",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/StdNat/ExponentBounds/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/StdNat/ExponentBounds/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:ecb936bf4066aebef8c4dd62ce62ec7d9dccbe9fe2bb84344b156338cb17bec1",
+  "certificate_file_sha256": "sha256:026a1165a13fff4f2d386aa11cb82e66d916b30374ea2420fed4fe21d37b80fb",
+  "export_hash": "sha256:e6f5b23f9970a7e57a9bb5156446bbebcdb9a1b2a394c2a1731186a42ec6cdb8",
+  "axiom_report_hash": "sha256:70b2d0f35f9ebfff46bdf399b80487f0c76ffd6460ab930f733af1f889d2fc65",
+  "certificate_hash": "sha256:2e66cd58bab9044302f35da2273a435ff02838cd26a7f8f2e25d604704624f2c",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem"
+  ],
+  "axioms": [
+    "Eq.rec"
+  ],
+  "declarations": [
+    {
+      "name": "fermat_std_nat_at_least_three_intro",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_at_least_three_of_three_successors",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_three_plus_at_least_three",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_three_at_least_three",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_four_at_least_three",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_at_least_three_elim",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

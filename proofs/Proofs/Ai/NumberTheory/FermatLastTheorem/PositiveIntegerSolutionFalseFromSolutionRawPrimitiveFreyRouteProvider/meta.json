@@ -1,0 +1,293 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseFromSolutionRawPrimitiveFreyRouteProvider",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/PositiveIntegerSolutionFalseFromSolutionRawPrimitiveFreyRouteProvider/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/PositiveIntegerSolutionFalseFromSolutionRawPrimitiveFreyRouteProvider/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:0fad101bd66bde842cb7ee96c243510ff0638540c37ebbc95b81f7b19c7c30b2",
+  "certificate_file_sha256": "sha256:9f646493125ad97319c37a95681cc0e6d77baedc0ebb76b19e51d1390ee6e8f5",
+  "export_hash": "sha256:e2d32d74b29b4aebd7ef65e1d2d22ebf5f2f9d53eb0e4fa8f38e11bc02f5b863",
+  "axiom_report_hash": "sha256:e23033f3e7cee125ddf5642bb63545431c8ff9af4868e67a51275c5bdf078057",
+  "certificate_hash": "sha256:6fc0869c16ef6771dfd6a917c0fdf6c0e29e174ed58caff44e0782dd503f911a",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.Algebra.AbstractField",
+    "Proofs.Ai.Algebra.AbstractOrderedField",
+    "Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge",
+    "Proofs.Ai.Modularity.LevelLowering",
+    "Proofs.Ai.Modularity.Ribet",
+    "Proofs.Ai.Modularity.Lifting",
+    "Proofs.Ai.Modularity.Semistable",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ThreePlusRoute",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatAtLeastThreeIntro",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdIntNotPositiveIntegerSolutionFromMulFactorRightRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionDataFromIntegerEmbedding",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremFromIntegerEmbeddingAndAmbientPositiveNonzeroNoPositiveSolution",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveArithmeticSolutionStdNatExponentFromPositiveIntegerSolutionDataNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawFromOrderedFieldPositiveIntegerRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatPositiveIntegerSolutionFromMulFactorLeft",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPrimitiveNormalizationDataFromPrimitiveCounterexampleNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotRawPrimitiveFreyRouteDataFromNoCounterexampleNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveSolution.DataAccessors"
+  ],
+  "axioms": [],
+  "declarations": [
+    {
+      "name": "fermat_positive_integer_solution_false_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_false_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_not_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_global_not_positive_integer_solution_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_raw_elimination_provider_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_intro",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_from_solution_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_from_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_global_elimination_data_std_nat_exponent_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_exponent_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_exponent_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_exponent_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_exponent_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_exponent_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_exponent_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_exponent_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_exponent_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_exponent_from_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_global_elimination_data_std_nat_exponent_from_ordered_field_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_exponent_from_ordered_field_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_exponent_from_ordered_field_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_exponent_from_ordered_field_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_exponent_from_ordered_field_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_exponent_from_ordered_field_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_exponent_from_ordered_field_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_exponent_from_ordered_field_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_exponent_from_ordered_field_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_exponent_from_ordered_field_positive_solution_data_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_raw_of_solution",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_solution_to_raw_counterexample",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_from_positive_integer_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_from_positive_integer_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_false_from_positive_integer_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_not_from_positive_integer_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_from_positive_integer_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_from_positive_integer_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_from_positive_integer_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_from_positive_integer_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_from_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_from_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_from_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_false_from_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_not_from_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_from_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_from_positive_integer_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_from_global_elimination_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_global_elimination_data_from_not_raw_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_from_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_from_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_from_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_from_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_from_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_false_from_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_not_from_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_elimination_provider_from_primitive_frey_route_provider",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

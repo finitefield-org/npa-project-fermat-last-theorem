@@ -1,0 +1,27 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/Core/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/Core/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:3b5c96d573bfdbae0219440007481b937ca53f9dfde44cdf15fb2d1d2503b52e",
+  "certificate_file_sha256": "sha256:8c664ea71a1b94918989da0dd780811a7146ed373fd04a92e4705efc3d328173",
+  "export_hash": "sha256:261fdd66719f1b7ee541093ffff14cabc48e4051886ef149c0542062c2bfab36",
+  "axiom_report_hash": "sha256:a1ef77782ab68d41aede3e412c79174432934c3cac66c319dd2d406cf514f40e",
+  "certificate_hash": "sha256:936955240f55852cb3cd7713a43b424c026796dce2fce177cf12fe80c422c20a",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem"
+  ],
+  "axioms": [],
+  "declarations": [
+    {
+      "name": "fermat_positive_integer_solution_data_intro",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

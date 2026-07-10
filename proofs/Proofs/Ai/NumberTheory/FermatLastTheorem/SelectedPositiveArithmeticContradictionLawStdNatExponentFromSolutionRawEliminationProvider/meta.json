@@ -1,0 +1,297 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawStdNatExponentFromSolutionRawEliminationProvider",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/SelectedPositiveArithmeticContradictionLawStdNatExponentFromSolutionRawEliminationProvider/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/SelectedPositiveArithmeticContradictionLawStdNatExponentFromSolutionRawEliminationProvider/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:404dbbab47b1a7b82f72bbea2ee74e2ed8f8e6f65f5ea0ef494f2d242d53e172",
+  "certificate_file_sha256": "sha256:73bd7a8434a2e01ec19542805ef94b0300b14876de71657ffc7c41c75eddfbae",
+  "export_hash": "sha256:a61e835e81fe1b70c4014e65f3cefaa9d0682fd575649e386bde5bf9fffdfe73",
+  "axiom_report_hash": "sha256:e23033f3e7cee125ddf5642bb63545431c8ff9af4868e67a51275c5bdf078057",
+  "certificate_hash": "sha256:5e4c69d58b07f0282fb9af466fddbf1af456fcd2a4f1fe2ad068e923c320b7f1",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.Algebra.AbstractField",
+    "Proofs.Ai.Algebra.AbstractOrderedField",
+    "Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge",
+    "Proofs.Ai.Modularity.LevelLowering",
+    "Proofs.Ai.Modularity.Ribet",
+    "Proofs.Ai.Modularity.Lifting",
+    "Proofs.Ai.Modularity.Semistable",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ThreePlusRoute",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatAtLeastThreeIntro",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdIntNotPositiveIntegerSolutionFromMulFactorRightRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionDataFromIntegerEmbedding",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremFromIntegerEmbeddingAndAmbientPositiveNonzeroNoPositiveSolution",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveArithmeticSolutionStdNatExponentFromPositiveIntegerSolutionDataNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawFromOrderedFieldPositiveIntegerRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatPositiveIntegerSolutionFromMulFactorLeft",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPrimitiveNormalizationDataFromPrimitiveCounterexampleNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotRawPrimitiveFreyRouteDataFromNoCounterexampleNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseFromSolutionRawPrimitiveFreyRouteProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.RawEliminationProviderFromRawPrimitiveFreyRouteProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerEquationFalseFromPrimitiveNormalizationProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.RouteModularityLawFromSemistableModularityData",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerEquationFalseFromGlobalRawRefutationDataAndRouteData"
+  ],
+  "axioms": [],
+  "declarations": [
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_exponent_from_solution_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_exponent_from_solution_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_exponent_from_solution_raw_elimination_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_raw_elimination_provider_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_raw_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_raw_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_solution_raw_primitive_frey_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_solution_normalization_and_primitive_route_provider_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_normalization_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_raw_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_normalization_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_data_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_wiles_ribet_route_data_std_nat_kernel_eq_at_least_three_from_route_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_false_std_nat_kernel_eq_at_least_three_from_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_raw_counterexample_false_law_std_nat_kernel_eq_at_least_three_from_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_wiles_ribet_route_data_std_nat_kernel_eq_at_least_three_from_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_wiles_ribet_route_data_std_nat_kernel_eq_at_least_three_from_route_laws_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_raw_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_raw_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_solution_frey_model_and_route_laws_and_selected_no_raw_facts",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

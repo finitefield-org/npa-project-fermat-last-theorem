@@ -1,0 +1,20 @@
+{
+  "schema": "npa-ai-proof-replay-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ThreePlusRoute",
+  "trusted": false,
+  "profile": "explicit_term_source_certificate_handoff",
+  "steps": [
+    {
+      "declaration": "fermat_std_int_equation_from_nat_equation_three_plus",
+      "source_kind": "explicit_term",
+      "term": "fun x => fun y => fun z => fun k => fun nat_fermat_equation => @eq_trans.{1} StdInt (std_int_add (std_int_pow (std_int_of_nat x) (FermatStdNatThreePlus k)) (std_int_pow (std_int_of_nat y) (FermatStdNatThreePlus k))) (std_int_add (std_int_of_nat (std_nat_pow x (FermatStdNatThreePlus k))) (std_int_of_nat (std_nat_pow y (FermatStdNatThreePlus k)))) (std_int_pow (std_int_of_nat z) (FermatStdNatThreePlus k)) (@eq_congr2.{1,1,1} StdInt StdInt StdInt std_int_add (std_int_pow (std_int_of_nat x) (FermatStdNatThreePlus k)) (std_int_of_nat (std_nat_pow x (FermatStdNatThreePlus k))) (std_int_pow (std_int_of_nat y) (FermatStdNatThreePlus k)) (std_int_of_nat (std_nat_pow y (FermatStdNatThreePlus k))) (std_int_of_nat_pow x (FermatStdNatThreePlus k)) (std_int_of_nat_pow y (FermatStdNatThreePlus k))) (@eq_trans.{1} StdInt (std_int_add (std_int_of_nat (std_nat_pow x (FermatStdNatThreePlus k))) (std_int_of_nat (std_nat_pow y (FermatStdNatThreePlus k)))) (std_int_of_nat (std_nat_add (std_nat_pow x (FermatStdNatThreePlus k)) (std_nat_pow y (FermatStdNatThreePlus k)))) (std_int_pow (std_int_of_nat z) (FermatStdNatThreePlus k)) (std_int_of_nat_add (std_nat_pow x (FermatStdNatThreePlus k)) (std_nat_pow y (FermatStdNatThreePlus k))) (@eq_trans.{1} StdInt (std_int_of_nat (std_nat_add (std_nat_pow x (FermatStdNatThreePlus k)) (std_nat_pow y (FermatStdNatThreePlus k)))) (std_int_of_nat (std_nat_pow z (FermatStdNatThreePlus k))) (std_int_pow (std_int_of_nat z) (FermatStdNatThreePlus k)) (@eq_congr_arg.{1,1} Nat StdInt std_int_of_nat (std_nat_add (std_nat_pow x (FermatStdNatThreePlus k)) (std_nat_pow y (FermatStdNatThreePlus k))) (std_nat_pow z (FermatStdNatThreePlus k)) nat_fermat_equation) (@eq_symm.{1} StdInt (std_int_pow (std_int_of_nat z) (FermatStdNatThreePlus k)) (std_int_of_nat (std_nat_pow z (FermatStdNatThreePlus k))) (std_int_of_nat_pow z (FermatStdNatThreePlus k)))))"
+    }
+  ],
+  "acceptance": {
+    "required": [
+      "decode_module_cert",
+      "verify_module_cert"
+    ],
+    "accepted_artifact": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/StdInt/ThreePlusRoute/certificate.npcert"
+  }
+}

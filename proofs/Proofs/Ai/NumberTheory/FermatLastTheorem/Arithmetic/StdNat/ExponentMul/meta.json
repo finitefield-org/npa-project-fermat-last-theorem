@@ -1,0 +1,35 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentMul",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/StdNat/ExponentMul/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/StdNat/ExponentMul/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:816f9bb9906122ecd4add7e37322668964110066752c7b8f1916b15ba81088fd",
+  "certificate_file_sha256": "sha256:c10d915e8d3238a5501580eb94395b539e53b92d87de9f60d9826eaa7961d38e",
+  "export_hash": "sha256:43620a43933e76294be1099fb3404460041f62433609908d42f2fc236580f5cc",
+  "axiom_report_hash": "sha256:5bd7339ac208646efb0ed11ff2499737a45b42195bb28180b5685aed4560bbe3",
+  "certificate_hash": "sha256:35516720c0e3debfd8d8abe24931de709f157aa1a3675c912a572c48d7cb5fb0",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem"
+  ],
+  "axioms": [
+    "Eq.rec"
+  ],
+  "declarations": [
+    {
+      "name": "fermat_std_nat_equation_from_exponent_mul_factor_left",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_from_exponent_mul_factor_right",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

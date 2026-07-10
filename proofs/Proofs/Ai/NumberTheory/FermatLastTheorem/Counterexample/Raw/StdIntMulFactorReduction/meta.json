@@ -1,0 +1,46 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.StdIntMulFactorReduction",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/Counterexample/Raw/StdIntMulFactorReduction/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/Counterexample/Raw/StdIntMulFactorReduction/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:1706f76a940b1bedeba1e8638102dd9b05abb527fd57042746e1216dbf87ee39",
+  "certificate_file_sha256": "sha256:c0d02b29528b986319a490edffcf2315b96ca0399a67b4927f623e7f94a0b687",
+  "export_hash": "sha256:d332c6dfdcd275aebf1bb6674a41e3d651bce20cc051dc25443defda428cb2b7",
+  "axiom_report_hash": "sha256:4bdab5d49fa29b13e26ee048cba680a5fcbd17490e26df4c753c5e63b4234240",
+  "certificate_hash": "sha256:ef01dc51df4f3a2623a4848dbe4ee00e5b4838c6fb65146295dcd514681094e7",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ExponentMul"
+  ],
+  "axioms": [
+    "Eq.rec"
+  ],
+  "declarations": [
+    {
+      "name": "fermat_std_int_raw_counterexample_from_mul_factor_left",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_raw_counterexample_from_mul_factor_right",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_raw_counterexample_from_mul_factor_left_source_positive",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_raw_counterexample_from_mul_factor_right_source_positive",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

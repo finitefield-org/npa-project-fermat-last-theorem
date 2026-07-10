@@ -1,0 +1,55 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.DataAccessors",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/DataAccessors/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/DataAccessors/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:2756d30a3a91077e55445c71cd0f0efec2387e49a24e8030e619b6dd93690a70",
+  "certificate_file_sha256": "sha256:783826b80c0aa19ba4dd43591c65634253317b0e1fda54fe5209c563cd17de0d",
+  "export_hash": "sha256:e45fe83c4456d1e08a8d0bd887704ddf41caae76794020585327ba50f1ea0c6c",
+  "axiom_report_hash": "sha256:fc1362a9dc3edba66b0970deaeffe74335bb3490e59532e77f1dbe96cd5e1839",
+  "certificate_hash": "sha256:034c1edebda8a8fa6fa952346096d1cfee7f4694eeb5e68d0a4da08a4ec41d95",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem"
+  ],
+  "axioms": [],
+  "declarations": [
+    {
+      "name": "fermat_positive_integer_solution_positive_x",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_positive_y",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_positive_z",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_nonzero_x",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_nonzero_y",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_nonzero_z",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_exponent_at_least_three",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_equation",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

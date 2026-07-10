@@ -10,30 +10,108 @@
   "export_hash": "sha256:74a539794d7ff5aefee6b197b71a8c22e4be78be2449a66d8187a6a4e62a83f6",
   "axiom_report_hash": "sha256:4ce54129453ca5f2cc9726d9e809e739b6640402d7515115c64b8169ae6c93a6",
   "certificate_hash": "sha256:562a074c1ac2d786886dd31e9ea7defdee44d4ed61546a850419983ac245e80a",
-  "imports": ["Std.Logic.Eq", "Std.Nat.Basic", "Proofs.Ai.Logic.Iff", "Proofs.Ai.Algebra.AbstractRing", "Proofs.Ai.Algebra.AbstractField", "Proofs.Ai.Algebra.AbstractOrderedField", "Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge", "Proofs.Ai.Modularity.LevelLowering", "Proofs.Ai.Modularity.Ribet", "Proofs.Ai.Modularity.Lifting", "Proofs.Ai.Modularity.Semistable", "Proofs.Ai.EqReasoning", "Proofs.Ai.NumberTheory.StdNatArithmetic", "Proofs.Ai.NumberTheory.StdIntArithmetic"],
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.Algebra.AbstractField",
+    "Proofs.Ai.Algebra.AbstractOrderedField",
+    "Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge",
+    "Proofs.Ai.Modularity.LevelLowering",
+    "Proofs.Ai.Modularity.Ribet",
+    "Proofs.Ai.Modularity.Lifting",
+    "Proofs.Ai.Modularity.Semistable",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic"
+  ],
   "axioms": [],
   "declarations": [
-    { "name": "FermatRawCounterexampleData", "kind": "def" },
-    { "name": "FermatPositiveSolutionData", "kind": "def" },
-    { "name": "FermatPositiveIntegerSolutionData", "kind": "def" },
-    { "name": "FermatPositiveArithmeticSolutionData", "kind": "def" },
-    { "name": "FermatStdNatThreePlus", "kind": "def" },
-    { "name": "FermatStdNatAtLeastThree", "kind": "def" },
-    { "name": "FermatPrimitiveCounterexampleData", "kind": "def" },
-    { "name": "FermatExponentReductionData", "kind": "def" },
-    { "name": "FermatPrimitiveNormalizationData", "kind": "def" },
-    { "name": "FermatFreyModelData", "kind": "def" },
-    { "name": "FermatWilesRibetRouteData", "kind": "def" },
-    { "name": "FermatLevelTwoObstructionData", "kind": "def" },
-    { "name": "FermatNoCounterexampleData", "kind": "def" },
-    { "name": "FermatGlobalRawRefutationData", "kind": "def" },
-    { "name": "FermatPrimitiveFreyRouteData", "kind": "def" },
-    { "name": "FermatRawPrimitiveFreyRouteData", "kind": "def" },
-    { "name": "FermatRawCounterexampleEliminationData", "kind": "def" },
-    { "name": "FermatGlobalEliminationData", "kind": "def" },
-    { "name": "FermatPositiveIntegerGlobalEliminationData", "kind": "def" },
-    { "name": "FermatSelectedRawCounterexampleRealizes", "kind": "def" },
-    { "name": "FermatSelectedNoRawCounterexample", "kind": "def" }
+    {
+      "name": "FermatRawCounterexampleData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatPositiveSolutionData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatPositiveIntegerSolutionData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatPositiveArithmeticSolutionData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatStdNatThreePlus",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatStdNatAtLeastThree",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatPrimitiveCounterexampleData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatExponentReductionData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatPrimitiveNormalizationData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatFreyModelData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatWilesRibetRouteData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatLevelTwoObstructionData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatNoCounterexampleData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatGlobalRawRefutationData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatPrimitiveFreyRouteData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatRawPrimitiveFreyRouteData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatRawCounterexampleEliminationData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatGlobalEliminationData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatPositiveIntegerGlobalEliminationData",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatSelectedRawCounterexampleRealizes",
+      "kind": "definition"
+    },
+    {
+      "name": "FermatSelectedNoRawCounterexample",
+      "kind": "definition"
+    }
   ],
   "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
 }

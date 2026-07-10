@@ -1,0 +1,35 @@
+{
+  "schema": "npa-ai-proof-replay-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntReduction",
+  "trusted": false,
+  "profile": "explicit_term_source_certificate_handoff",
+  "steps": [
+    {
+      "declaration": "fermat_std_int_positive_integer_solution_data_from_of_nat_succ_three_plus",
+      "source_kind": "explicit_term",
+      "term": "fun x => fun y => fun z => fun k => fun fermat_equation => @fermat_positive_integer_solution_data_intro Nat StdInt std_int_pow std_int_add (fun (left : StdInt) => fun (right : StdInt) => @Eq.{1} StdInt left right) StdIntPositive StdIntNonzero FermatStdNatAtLeastThree (std_int_of_nat (Nat.succ x)) (std_int_of_nat (Nat.succ y)) (std_int_of_nat (Nat.succ z)) (FermatStdNatThreePlus k) (std_int_of_nat_succ_positive x) (std_int_of_nat_succ_positive y) (std_int_of_nat_succ_positive z) (std_int_of_nat_succ_nonzero x) (std_int_of_nat_succ_nonzero y) (std_int_of_nat_succ_nonzero z) (@fermat_std_nat_three_plus_at_least_three k) fermat_equation"
+    },
+    {
+      "declaration": "fermat_std_int_positive_integer_solution_data_from_positive_nat_three_plus",
+      "source_kind": "explicit_term",
+      "term": "fun x => fun y => fun z => fun k => fun positive_x => fun positive_y => fun positive_z => fun fermat_equation => @fermat_positive_integer_solution_data_intro Nat StdInt std_int_pow std_int_add (fun (left : StdInt) => fun (right : StdInt) => @Eq.{1} StdInt left right) StdIntPositive StdIntNonzero FermatStdNatAtLeastThree (std_int_of_nat x) (std_int_of_nat y) (std_int_of_nat z) (FermatStdNatThreePlus k) (std_int_of_nat_positive x positive_x) (std_int_of_nat_positive y positive_y) (std_int_of_nat_positive z positive_z) (std_int_of_nat_nonzero x positive_x) (std_int_of_nat_nonzero y positive_y) (std_int_of_nat_nonzero z positive_z) (@fermat_std_nat_three_plus_at_least_three k) fermat_equation"
+    },
+    {
+      "declaration": "fermat_std_int_positive_integer_solution_data_from_positive_nat_equation_three_plus",
+      "source_kind": "explicit_term",
+      "term": "fun x => fun y => fun z => fun k => fun positive_x => fun positive_y => fun positive_z => fun nat_fermat_equation => @fermat_std_int_positive_integer_solution_data_from_positive_nat_three_plus x y z k positive_x positive_y positive_z (@fermat_std_int_equation_from_nat_equation_three_plus x y z k nat_fermat_equation)"
+    },
+    {
+      "declaration": "fermat_std_int_positive_integer_solution_data_from_std_nat_equation_three_plus",
+      "source_kind": "explicit_term",
+      "term": "fun x => fun y => fun z => fun k => fun nat_fermat_equation => @fermat_std_int_positive_integer_solution_data_from_of_nat_succ_three_plus x y z k (@fermat_std_int_equation_from_nat_equation_three_plus (Nat.succ x) (Nat.succ y) (Nat.succ z) k nat_fermat_equation)"
+    }
+  ],
+  "acceptance": {
+    "required": [
+      "decode_module_cert",
+      "verify_module_cert"
+    ],
+    "accepted_artifact": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/StdIntReduction/certificate.npcert"
+  }
+}

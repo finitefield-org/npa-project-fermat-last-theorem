@@ -1,0 +1,302 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseStdNatKernelEqAtLeastThreeFromSolutionNormalizationLawsBuildsCurveAndSemistableLevelLoweringObstructionDataAndSelectedRawFalseFacts",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/PositiveIntegerSolutionFalseStdNatKernelEqAtLeastThreeFromSolutionNormalizationLawsBuildsCurveAndSemistableLevelLoweringObstructionDataAndSelectedRawFalseFacts/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/PositiveIntegerSolutionFalseStdNatKernelEqAtLeastThreeFromSolutionNormalizationLawsBuildsCurveAndSemistableLevelLoweringObstructionDataAndSelectedRawFalseFacts/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:680bc2f258870644e1e8f3d94ee32b20e080c9c91bae2423161899b3ae78014e",
+  "certificate_file_sha256": "sha256:af746f6d2e416b96314d65e1d987e89c85319ebd1ec3e88d3bae597ceb18a76b",
+  "export_hash": "sha256:c3f13d156cb09e99ad7ea32e1190472a6fe493a056f498a16a802107f284320a",
+  "axiom_report_hash": "sha256:09fc4d436ee3d0b2ab0477d84adfbb6c0d3c7e392f71f43011253ea667520f37",
+  "certificate_hash": "sha256:8fd0711a63f3945083f237e17d65a6fa010be9fbb2da728c144ef194fb228707",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.Algebra.AbstractField",
+    "Proofs.Ai.Algebra.AbstractOrderedField",
+    "Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge",
+    "Proofs.Ai.Modularity.LevelLowering",
+    "Proofs.Ai.Modularity.Ribet",
+    "Proofs.Ai.Modularity.Lifting",
+    "Proofs.Ai.Modularity.Semistable",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ThreePlusRoute",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatAtLeastThreeIntro",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdIntNotPositiveIntegerSolutionFromMulFactorRightRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionDataFromIntegerEmbedding",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremFromIntegerEmbeddingAndAmbientPositiveNonzeroNoPositiveSolution",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPositiveArithmeticSolutionStdNatExponentFromPositiveIntegerSolutionDataNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawFromOrderedFieldPositiveIntegerRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatPositiveIntegerSolutionFromMulFactorLeft",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotPrimitiveNormalizationDataFromPrimitiveCounterexampleNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.NotRawPrimitiveFreyRouteDataFromNoCounterexampleNegation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseFromSolutionRawPrimitiveFreyRouteProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.RawEliminationProviderFromRawPrimitiveFreyRouteProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerEquationFalseFromPrimitiveNormalizationProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.RouteModularityLawFromSemistableModularityData",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerEquationFalseFromGlobalRawRefutationDataAndRouteData",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawStdNatExponentFromSolutionRawEliminationProvider",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveIntegerSolutionFalseStdNatKernelEqAtLeastThreeFromSolutionFreyModelAndRouteLawsAndSelectedNoRawFacts",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.SelectedPositiveArithmeticContradictionLawStdNatKernelEqAtLeastThreeFromSolutionNormalizationLawsBuildsCurveAndRouteLawsAndSelectedNoRawFacts"
+  ],
+  "axioms": [
+    "Eq.rec"
+  ],
+  "declarations": [
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_raw_false_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_raw_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_level_lowering_obstruction_data_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_false_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_not_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_false_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_not_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_false_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_not_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_false_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_not_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_false_from_std_int_embedding_preservation_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_not_from_std_int_embedding_preservation_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_false_from_std_int_embedding_preservation_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_not_from_std_int_embedding_preservation_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_raw_false_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_false_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_not_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_false_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_not_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_false_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_not_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_false_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_not_from_std_int_embedding_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_false_from_std_int_embedding_preservation_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_not_from_std_int_embedding_preservation_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_false_from_std_int_embedding_preservation_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_not_from_std_int_embedding_preservation_and_solution_normalization_laws_builds_curve_semistable_level_lowering_obstruction_data_selected_no_raw_facts_positive_nonzero_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_raw_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_selected_positive_arithmetic_contradiction_law_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_raw_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_solution_raw_primitive_frey_route_provider_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_global_elimination_data_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_positive_integer_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_no_raw_facts",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_solution_normalization_laws_builds_curve_and_semistable_modularity_laws_and_selected_no_raw_facts",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

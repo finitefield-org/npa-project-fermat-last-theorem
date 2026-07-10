@@ -1,0 +1,48 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntReduction",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/StdIntReduction/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/StdIntReduction/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:08b8d657c8f97c34da800cd99fd6efeb112f9b0186a70bf52f1936b0fef4f5db",
+  "certificate_file_sha256": "sha256:193fd4e1f593d68fa3e8cd14d96660ab1ace38b00d9213baf34b310da09bfb31",
+  "export_hash": "sha256:cb6ec3c1f4ed1e54f7060148b180bc54c33ce3ca0284a2d203f735389acc3034",
+  "axiom_report_hash": "sha256:6e6e4624c971b2744b2f6d9525861097f3405d604779db17bba2e09bafe8a2dc",
+  "certificate_hash": "sha256:14be794a94165898fb62cfaea07f99f4bcb934b3203d6f7c75badf3ec743e0c8",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentBounds",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ThreePlusRoute"
+  ],
+  "axioms": [
+    "Eq.rec"
+  ],
+  "declarations": [
+    {
+      "name": "fermat_std_int_positive_integer_solution_data_from_of_nat_succ_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_integer_solution_data_from_positive_nat_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_integer_solution_data_from_positive_nat_equation_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_integer_solution_data_from_std_nat_equation_three_plus",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

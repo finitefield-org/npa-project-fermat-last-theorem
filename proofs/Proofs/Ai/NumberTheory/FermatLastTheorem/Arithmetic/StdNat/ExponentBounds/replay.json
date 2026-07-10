@@ -1,0 +1,38 @@
+{
+  "schema": "npa-ai-proof-replay-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentBounds",
+  "trusted": false,
+  "profile": "explicit_term_source_certificate_handoff",
+  "steps": [
+    {
+      "declaration": "fermat_std_nat_at_least_three_intro",
+      "source_kind": "explicit_term",
+      "term": "fun n => fun k => fun eq_n => fun (Q : Prop) => fun (mk : forall (k : Nat), forall (eq_n : @Eq.{1} Nat n (FermatStdNatThreePlus k)), Q) => mk k eq_n"
+    },
+    {
+      "declaration": "fermat_std_nat_at_least_three_of_three_successors",
+      "source_kind": "explicit_term",
+      "term": "fun k => @fermat_std_nat_at_least_three_intro (Nat.succ (Nat.succ (Nat.succ k))) k (@Eq.refl.{1} Nat (Nat.succ (Nat.succ (Nat.succ k))))"
+    },
+    {
+      "declaration": "fermat_std_nat_three_plus_at_least_three",
+      "source_kind": "explicit_term",
+      "term": "fun k => @fermat_std_nat_at_least_three_intro (FermatStdNatThreePlus k) k (@Eq.refl.{1} Nat (FermatStdNatThreePlus k))"
+    },
+    {
+      "declaration": "fermat_std_nat_three_at_least_three",
+      "source_kind": "explicit_term",
+      "term": "@fermat_std_nat_at_least_three_of_three_successors Nat.zero"
+    },
+    {
+      "declaration": "fermat_std_nat_four_at_least_three",
+      "source_kind": "explicit_term",
+      "term": "@fermat_std_nat_at_least_three_of_three_successors (Nat.succ Nat.zero)"
+    },
+    {
+      "declaration": "fermat_std_nat_at_least_three_elim",
+      "source_kind": "explicit_term",
+      "term": "fun n => fun ge_three => fun Q => fun mk => ge_three Q mk"
+    }
+  ]
+}

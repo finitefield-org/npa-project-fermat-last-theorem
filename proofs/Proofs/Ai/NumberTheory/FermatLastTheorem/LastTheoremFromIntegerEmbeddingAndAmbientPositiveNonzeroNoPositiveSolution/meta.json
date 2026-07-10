@@ -1,0 +1,290 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.LastTheoremFromIntegerEmbeddingAndAmbientPositiveNonzeroNoPositiveSolution",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/LastTheoremFromIntegerEmbeddingAndAmbientPositiveNonzeroNoPositiveSolution/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/LastTheoremFromIntegerEmbeddingAndAmbientPositiveNonzeroNoPositiveSolution/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:24f80513ee93fc8f6204b7b62b4c4befb4fa57f1ea591781d4b018ac21c12328",
+  "certificate_file_sha256": "sha256:aa0750a322aaa7aa19c2fb05734278f3b94c8ddc203e5de784ffba9c6611dca9",
+  "export_hash": "sha256:90804c62af29ff6c927c6f5071cbb9884b78d1ba03066b9e78a32b0e3f8808fa",
+  "axiom_report_hash": "sha256:9ec02d169e02a9de9557baf452b0b78a9c3b1959dc055ecf3d1637031a9f0462",
+  "certificate_hash": "sha256:1095f82452becd04d1a382bb96a5f81230a4d349bd080457dd0b7fff7bd14e5a",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.Algebra.AbstractField",
+    "Proofs.Ai.Algebra.AbstractOrderedField",
+    "Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge",
+    "Proofs.Ai.Modularity.LevelLowering",
+    "Proofs.Ai.Modularity.Ribet",
+    "Proofs.Ai.Modularity.Lifting",
+    "Proofs.Ai.Modularity.Semistable",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentBounds",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ThreePlusRoute",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatAtLeastThreeIntro",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.StdIntNotPositiveIntegerSolutionFromMulFactorRightRefutation",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.PositiveSolutionDataFromIntegerEmbedding",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveSolution.DataAccessors"
+  ],
+  "axioms": [
+    "Eq.rec"
+  ],
+  "declarations": [
+    {
+      "name": "fermat_last_theorem_from_integer_embedding_and_ambient_positive_nonzero_no_positive_solution",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_from_integer_embedding_and_ambient_no_positive_arithmetic_solution",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_last_theorem_std_nat_kernel_eq_at_least_three_from_three_plus_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_raw_counterexample_false_std_nat_kernel_eq_at_least_three_from_three_plus_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_three_plus_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_three_plus_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_raw_counterexample_std_nat_kernel_eq_at_least_three_from_three_plus_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_false_std_nat_kernel_eq_at_least_three_from_three_plus_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_not_std_nat_kernel_eq_at_least_three_from_three_plus_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_three_plus_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_three_plus_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_data_from_positive_solution_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_data_std_nat_kernel_eq_at_least_three_from_positive_solution_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_data_std_nat_exponent_from_positive_solution_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_from_positive_integer_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_from_positive_integer_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_positive_integer_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_positive_integer_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_exponent_from_positive_integer_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_exponent_from_positive_integer_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_from_positive_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_from_positive_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_positive_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_positive_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_exponent_from_positive_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_exponent_from_positive_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_false_from_std_int_positive_solution_data_negation_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_equation_not_from_std_int_positive_solution_data_negation_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_false_from_std_int_positive_solution_data_negation_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_nat_positive_equation_not_from_std_int_positive_solution_data_negation_three_plus",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_kernel_eq_at_least_three_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_kernel_eq_at_least_three_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_false_std_nat_exponent_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_solution_std_nat_exponent_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_data_std_nat_exponent_from_positive_integer_solution",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_false_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_not_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_false_std_nat_kernel_eq_at_least_three_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_not_std_nat_kernel_eq_at_least_three_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_false_std_nat_exponent_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_equation_not_std_nat_exponent_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_kernel_eq_at_least_three_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_kernel_eq_at_least_three_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_false_std_nat_exponent_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_integer_solution_std_nat_exponent_from_positive_arithmetic_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_data_from_positive_arithmetic_solution",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_integer_solution_data_std_nat_exponent_from_positive_arithmetic_solution",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_data_iff_positive_integer_solution_data",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_data_iff_positive_integer_solution_data_std_nat_kernel_eq_at_least_three",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_data_iff_positive_integer_solution_data_std_nat_exponent",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_data_iff_positive_integer_solution_data_std_nat_exponent_from_ordered_field_bridge",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_from_positive_integer_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_arithmetic_solution_from_positive_integer_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_kernel_eq_at_least_three_from_positive_integer_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_not_positive_arithmetic_solution_std_nat_kernel_eq_at_least_three_from_positive_integer_solution_data_negation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_arithmetic_solution_false_std_nat_exponent_from_positive_integer_solution_data_negation",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.StdNatAtLeastThreeIntro",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/StdNatAtLeastThreeIntro/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/StdNatAtLeastThreeIntro/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:b4d49932af77062d5f39de849353c3fa0ab7089fc78d865908a1d5d291a5242f",
+  "certificate_file_sha256": "sha256:18ff4cb484f610ee857fa5cf52b35ba7766e73f16e4a75d8b5127637e9408579",
+  "export_hash": "sha256:38a72eb91404130ba148cb8e74a377b37bcccd52d2ecc24140acafe6e0f9dd1c",
+  "axiom_report_hash": "sha256:0a5f27bc88c1e9ab4b2e8fa413e1f0e2ea8299315339f16b222119d5e1afa1b1",
+  "certificate_hash": "sha256:cdf0f1ce470f2dc1fe69fabc063650080db38108c9fe0c92dd7b4051a65167af",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.Algebra.AbstractField",
+    "Proofs.Ai.Algebra.AbstractOrderedField",
+    "Proofs.Ai.Algebra.AbstractOrderedFieldFieldBridge",
+    "Proofs.Ai.Modularity.LevelLowering",
+    "Proofs.Ai.Modularity.Ribet",
+    "Proofs.Ai.Modularity.Lifting",
+    "Proofs.Ai.Modularity.Semistable",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentBounds",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Counterexample.Raw.StdIntMulFactorReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveSolution.DataAccessors",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ThreePlusRoute",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntReduction",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdNat.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ExponentMul",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntMulFactorReduction"
+  ],
+  "axioms": [
+    "Eq.rec"
+  ],
+  "declarations": [
+    {
+      "name": "fermat_std_int_positive_solution_from_mul_factor_left",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_solution_from_mul_factor_right",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_solution_from_mul_factor_left_source_positive",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_solution_from_mul_factor_right_source_positive",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_integer_solution_false_from_mul_factor_left_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_integer_solution_false_from_mul_factor_right_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_integer_solution_false_from_mul_factor_left_source_positive_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_integer_solution_false_from_mul_factor_right_source_positive_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_raw_counterexample_false_from_mul_factor_left_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_raw_counterexample_false_from_mul_factor_right_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_solution_false_from_mul_factor_left_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_solution_false_from_mul_factor_right_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_raw_counterexample_false_from_mul_factor_left_source_positive_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_raw_counterexample_false_from_mul_factor_right_source_positive_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_solution_false_from_mul_factor_left_source_positive_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_solution_false_from_mul_factor_right_source_positive_refutation",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_not_positive_integer_solution_from_mul_factor_left_refutation",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

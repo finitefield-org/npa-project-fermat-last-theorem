@@ -1,19 +1,19 @@
 # npa-project-fermat-last-theorem
 
 Standalone [NPA](https://github.com/finitefield-org/npa-core) proof package for the
-[Fermat Last Theorem](proofs/Proofs/Ai/NumberTheory/FermatLastTheorem/PositiveIntegerPart52/source.npa#L236)
+[Fermat Last Theorem](proofs/Proofs/Ai/NumberTheory/FermatLastTheorem/PositiveIntegerSolutionFalseStdNatKernelEqAtLeastThreeFromOrderedFieldNoCounterexampleDataBridgeFree/source.npa#L246)
 proof closure, maintained by [Finite Field K.K.](https://finitefield.org/en/).
 
-This package was split out from the staging proof corpus. The first split
-intentionally preserves the original `Proofs.Ai.*` module names to avoid
-certificate churn.
+This package was split out from the staging proof corpus. It keeps the
+`Proofs.Ai.*` namespace used by the corpus, while the Fermat Last Theorem
+submodules use semantic names rather than generation-order batch names.
 
 ## Package Contents
 
 - package: `npa-project-fermat-last-theorem`
 - version: `0.1.0`
-- copied `Proofs.Ai.*` modules: 104
-- Fermat Last Theorem project modules: 82
+- copied `Proofs.Ai.*` modules: 115
+- Fermat Last Theorem project modules: 93
 - external imports: `Std.Logic.Eq`, `Std.Nat.Basic`
 
 The copied closure is listed in

@@ -1,0 +1,33 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ThreePlusRoute",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/StdInt/ThreePlusRoute/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/StdInt/ThreePlusRoute/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:c6123fdcbeef9116b92809cf201b18719939fe5d5b5691faf383cfea9d94934c",
+  "certificate_file_sha256": "sha256:026e51be13f5e4ca7368b8ab4cd89882dbeb32d26881793f6afe57313bc744b8",
+  "export_hash": "sha256:bcc306376e26669b35264c568b1e29343a4a5da4d76959152ac4d44d37732868",
+  "axiom_report_hash": "sha256:f5256bf35f9e2e0e8dce219f32faf81b992fdade65fed2defa8d81b4bd5bf5f9",
+  "certificate_hash": "sha256:e9d813d3c864a1c865e656803040e941b1d6b1921fcb51eaac3989bab6040fa9",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.EqReasoning",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem"
+  ],
+  "axioms": [
+    "Eq.rec"
+  ],
+  "declarations": [
+    {
+      "name": "fermat_std_int_equation_from_nat_equation_three_plus",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

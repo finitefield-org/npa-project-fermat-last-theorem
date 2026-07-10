@@ -1,0 +1,59 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveSolution.DataAccessors",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveSolution/DataAccessors/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveSolution/DataAccessors/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:9a3447ce28c36e5ef6ae2c903e608561689b6d52c8859647ea0e7e6ea25033eb",
+  "certificate_file_sha256": "sha256:54674e0f662f8f06e912562e6bfcc3924acb44992e84f6574b0855244c47474e",
+  "export_hash": "sha256:b373fd6b97033f86575a661fac24e8ed963735c4bab05fc34e1c39324282b96f",
+  "axiom_report_hash": "sha256:c94182a358767e0d7e1bb5c488e82696570a5f6d442295c34fe105cf99c73a36",
+  "certificate_hash": "sha256:e9e29fbd942f57d89f7a276bc538cde2090fdfeaa97574427a29705900f8e146",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem"
+  ],
+  "axioms": [],
+  "declarations": [
+    {
+      "name": "fermat_positive_solution_data_intro",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_positive_x",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_positive_y",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_positive_z",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_nonzero_x",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_nonzero_y",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_nonzero_z",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_exponent_at_least_three",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_positive_solution_equation",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "npa-ai-proof-meta-v0.1",
+  "module": "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.StdIntMulFactorReduction",
+  "source": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/StdIntMulFactorReduction/source.npa",
+  "certificate": "Proofs/Ai/NumberTheory/FermatLastTheorem/Arithmetic/PositiveInteger/StdIntMulFactorReduction/certificate.npcert",
+  "producer_profile": "human-surface-explicit-term",
+  "trusted_status": "verified_by_certificate",
+  "source_sha256": "sha256:56a479ade3e1cc10e4faac5fba4791284726009f4c028fa149bae3e78ea25bfb",
+  "certificate_file_sha256": "sha256:6d4b0b0f7791da0317fdbd02f537fa86ceceed6a5e698219db58ef8474bc14fa",
+  "export_hash": "sha256:843d26d6b113e6459743f3ae29f4ba22c783b588a722d21a8120d01e4bfeda26",
+  "axiom_report_hash": "sha256:4bdab5d49fa29b13e26ee048cba680a5fcbd17490e26df4c753c5e63b4234240",
+  "certificate_hash": "sha256:ffd5215c34504b2c23dfb5144dd6f130a45441c9b8af95c6027648823c1a92e7",
+  "imports": [
+    "Std.Logic.Eq",
+    "Std.Nat.Basic",
+    "Proofs.Ai.Logic.Iff",
+    "Proofs.Ai.Algebra.AbstractRing",
+    "Proofs.Ai.NumberTheory.StdNatArithmetic",
+    "Proofs.Ai.NumberTheory.StdIntArithmetic",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.PositiveInteger.Core",
+    "Proofs.Ai.NumberTheory.FermatLastTheorem.Arithmetic.StdInt.ExponentMul"
+  ],
+  "axioms": [
+    "Eq.rec"
+  ],
+  "declarations": [
+    {
+      "name": "fermat_std_int_positive_integer_solution_from_mul_factor_left",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_integer_solution_from_mul_factor_right",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_integer_solution_from_mul_factor_left_source_positive",
+      "kind": "theorem"
+    },
+    {
+      "name": "fermat_std_int_positive_integer_solution_from_mul_factor_right_source_positive",
+      "kind": "theorem"
+    }
+  ],
+  "trust_boundary": "source, replay, and metadata are non-trusted sidecars; only the canonical certificate verified by npa-cert is accepted"
+}
